@@ -7,6 +7,7 @@ dependencies = [
     "anthropic>=2.15,<3",
     "pydantic>=2.7",
     "python-dotenv>=1.0",
+    "numpy>=1.26",
 ]
 
 [project.optional-dependencies]
@@ -16,7 +17,7 @@ dev = ["pytest>=8", "ruff>=0.6"]
 packages = ["common"]
 
 [tool.pytest.ini_options]
-testpaths = ["tests", "01-prompt-engineering"]
+testpaths = ["tests", "01-prompt-engineering", "02-tool-calling", "03-rag"]
 pythonpath = ["."]
 
 [tool.ruff]
@@ -28,3 +29,5 @@ select = ["E", "F", "I", "UP", "B"]
 
 [tool.ruff.lint.per-file-ignores]
 "**/prompts.py" = ["E501"]  # prompt text reads better unwrapped
+"02-tool-calling/concierge.py" = ["E501"]  # system prompt text
+"03-rag/docsqa.py" = ["E501"]  # system prompt text

@@ -15,8 +15,8 @@ All projects share one fictional product, **Nimbus Cloud**: a job-scheduling Saa
 | # | Topic | Project | Key concepts | Status |
 |---|---|---|---|---|
 | 1 | [Prompt Engineering](01-prompt-engineering) | **Ticket Triage** | system prompts, zero vs few-shot, structured outputs, context budgets | 🧪 |
-| 2 | [Tool Calling](02-tool-calling) | **Ops Concierge** | hand-written tool loop, JSON schemas, parallel calls, tool errors | 🔜 |
-| 3 | [RAG](03-rag) | **DocsQA** | chunking, embeddings, hybrid BM25 + vector, reranking, recall@k / MRR | 🔜 |
+| 2 | [Tool Calling](02-tool-calling) | **Ops Concierge** | hand-written tool loop, JSON schemas, parallel calls, tool errors | 🧪 |
+| 3 | [RAG](03-rag) | **DocsQA** | chunking, embeddings, hybrid BM25 + vector, reranking, recall@k / MRR | 🧪 |
 | 4 | [AI Agents](04-ai-agents) | **Research Agent** | ReAct loop, planning, memory, state, multi-agent orchestration | 🔜 |
 | 5 | [Agent Frameworks](05-agent-frameworks) | **One task, three ways** | OpenAI Agents SDK, LangGraph, MCP server | 🔜 |
 | 6 | [Evals & Guardrails](06-evals-guardrails) | **Eval Harness** | golden sets, LLM-as-judge, groundedness, guardrails, CI evals | 🔜 |
