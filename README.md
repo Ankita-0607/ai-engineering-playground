@@ -14,9 +14,9 @@ All projects share one fictional product, **Nimbus Cloud**: a job-scheduling Saa
 
 | # | Topic | Project | Key concepts | Status |
 |---|---|---|---|---|
-| 1 | [Prompt Engineering](01-prompt-engineering) | **Ticket Triage** | system prompts, zero vs few-shot, structured outputs, context budgets | 🔜 |
-| 2 | [Tool Calling](02-tool-calling) | **Ops Concierge** | hand-written tool loop, JSON schemas, parallel calls, tool errors | 🔜 |
-| 3 | [RAG](03-rag) | **DocsQA** | chunking, embeddings, hybrid BM25 + vector, reranking, recall@k / MRR | 🔜 |
+| 1 | [Prompt Engineering](01-prompt-engineering) | **Ticket Triage** | system prompts, zero vs few-shot, structured outputs, context budgets | ✅ |
+| 2 | [Tool Calling](02-tool-calling) | **Ops Concierge** | hand-written tool loop, JSON schemas, parallel calls, tool errors | ✅ |
+| 3 | [RAG](03-rag) | **DocsQA** | chunking, embeddings, hybrid BM25 + vector, reranking, recall@k / MRR | ✅ |
 | 4 | [AI Agents](04-ai-agents) | **Research Agent** | ReAct loop, planning, memory, state, multi-agent orchestration | 🔜 |
 | 5 | [Agent Frameworks](05-agent-frameworks) | **One task, three ways** | OpenAI Agents SDK, LangGraph, MCP server | 🔜 |
 | 6 | [Evals & Guardrails](06-evals-guardrails) | **Eval Harness** | golden sets, LLM-as-judge, groundedness, guardrails, CI evals | 🔜 |
@@ -59,10 +59,10 @@ Every project calls Claude through [`common/llm.py`](common/llm.py), a thin wrap
 ```python
 from common import LLM
 
-llm = LLM(log_name="demo")                      # logs every call to .runs/demo.jsonl
+llm = LLM(log_name="demo")  # logs every call to .runs/demo.jsonl
 r = llm.complete("Classify: 'I was charged twice'", model="fast")
 print(r.text, r.cost_usd, r.latency_s)
-print(llm.tracker.summary())                    # calls, tokens, total cost, p50/p95 latency
+print(llm.tracker.summary())  # calls, tokens, total cost, p50/p95 latency
 ```
 
 - **Model tiers:** `smart` (Claude Opus 5.5), `balanced` (Claude Sonnet 5.5) and `fast` (Claude Haiku 5.5). Projects route by tier, so a cost/quality experiment is a one-line change.
