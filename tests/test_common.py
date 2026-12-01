@@ -71,3 +71,18 @@ def test_dataset_loads():
     assert len(docs) >= 9 and all(d.title for d in docs)
     assert len(tickets) == 40
     assert {t.category for t in tickets} == {"billing", "technical", "account", "feature_request", "security"}
+
+
+def test_api_key_prefers_anthropic_then_falls_back(monkeypatch):
+    from common.llm import resolve_api_key
+
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "primary")
+    monkeypatch.setenv("PLAYGROUND_ANTHROPIC_API_KEY", "fallback")
+    assert resolve_api_key() == "primary"
+
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "")
+    assert resolve_api_key() == "fallback"
+
+    monkeypatch.delenv("ANTHROPIC_API_KEY")
+    monkeypatch.delenv("PLAYGROUND_ANTHROPIC_API_KEY")
+    assert resolve_api_key() is None

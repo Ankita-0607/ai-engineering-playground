@@ -19,6 +19,7 @@ Usage:
 from __future__ import annotations
 
 import json
+import os
 import time
 from dataclasses import asdict, dataclass, field
 from datetime import UTC, datetime
@@ -30,6 +31,19 @@ from pydantic import BaseModel
 from common.config import FALLBACK_BETA, FALLBACK_CAPABLE, RUNS_DIR, cost_usd, resolve_model
 
 T = TypeVar("T", bound=BaseModel)
+
+# Checked in order; the first non-empty one wins. The fallback exists because
+# some hosts (e.g. Claude Code cloud sessions) keep ANTHROPIC_API_KEY out of
+# the shell, so the project key is stored under a different name.
+API_KEY_ENV_VARS = ("ANTHROPIC_API_KEY", "PLAYGROUND_ANTHROPIC_API_KEY")
+
+
+def resolve_api_key() -> str | None:
+    """Return the first API key found in API_KEY_ENV_VARS, or None."""
+    for name in API_KEY_ENV_VARS:
+        if key := os.environ.get(name):
+            return key
+    return None
 
 
 class RefusalError(RuntimeError):
@@ -117,7 +131,7 @@ class LLM:
         if client is None:
             import anthropic
 
-            client = anthropic.Anthropic()  # resolves credentials from env
+            client = anthropic.Anthropic(api_key=resolve_api_key())
         self.client = client
         self.use_fallbacks = use_fallbacks
         log_file = RUNS_DIR / f"{log_name}.jsonl" if log_name else None
