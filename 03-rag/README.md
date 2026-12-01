@@ -96,21 +96,21 @@ Measured with `make p3` (retrieval = heading + BM25, k = 5): 37 questions (33 an
 
 #### Variant: fixed-120 chunks + hybrid + LLM rerank
 
-Measured with `python 03-rag/run_docsqa.py --chunking fixed-120 --retriever hybrid --rerank --out 03-rag/results/docsqa_fixed120_rerank.json` (k = 5, same 37 questions × 3 tiers, 0 errors). Total spend: **$0.54**.
+Measured with `python 03-rag/run_docsqa.py --chunking fixed-120 --retriever hybrid --rerank --out 03-rag/results/docsqa_fixed120_rerank.json` (k = 5, same 37 questions × 3 tiers, 0 errors). Total spend: **$0.55**.
 
-| Model | Answer accuracy | Citation accuracy | Abstention (unanswerable) | Answer $ / 1K questions | Answer p50 s | Answer p95 s |
-|---|---|---|---|---|---|---|
-| claude-haiku-5-5 | 97% | 97% | 100% | $0.22 | 0.84 | 1.47 |
-| claude-sonnet-5-5 | 97% | 97% | 100% | $4.47 | 1.44 | 1.85 |
-| claude-opus-5-5 | 97% | 97% | 100% | $9.09 | 1.71 | 2.05 |
+| Model | Answer accuracy | Citation accuracy | Abstention (unanswerable) | $ / 1K questions | of which rerank | p50 s | p95 s |
+|---|---|---|---|---|---|---|---|
+| claude-haiku-5-5 | 97% | 97% | 100% | $0.53 | $0.30 | 2.02 | 3.08 |
+| claude-sonnet-5-5 | 97% | 97% | 100% | $4.75 | $0.30 | 2.38 | 2.95 |
+| claude-opus-5-5 | 97% | 97% | 100% | $9.46 | $0.30 | 2.64 | 3.22 |
 
-The $ and latency columns cover the answer call only. The rerank stage (fast tier, top 10 hybrid candidates) runs once per question and is measured separately from the run log: 111 calls, $0.033 in total, **$0.30 per 1K questions**, p50 1.11 s and p95 1.40 s per call.
+Cost and latency are end to end per question: the rerank call (fast tier, top 10 hybrid candidates), then the answer call. They compare directly with the baseline table above, which has no rerank call.
 
 **What the numbers say** (n = 33 answerable, so one question is 3 points; gaps under ~6 points are noise):
-- **It fixed the two targeted misses and lost one.** Every tier now answers and cites Q09 and Q28 correctly, but misses Q06, the one question this retrieval setup does not find (see the retrieval table). The net change is +1 answer (31 → 32/33) and +2 citations (30 → 32/33): within noise for answers, at the edge of it for citations.
+- **It fixed the two targeted misses and lost one.** Every tier now answers and cites Q09 and Q28 correctly, but misses Q06, the one question this retrieval setup does not find (see the retrieval table). The net change is +1 answer (31 → 32/33) and +2 citations (30 → 32/33): within noise for answers, at the edge of it for citations. A repeat run gave exactly the same per-question results.
 - **Abstention held** at 4/4 on every tier.
 - **The tiers are still identical**, so retrieval still sets the ceiling.
-- **It costs more and is slower.** With Haiku, the answer call costs 1.5× more ($0.22 vs $0.15 per 1K, from the longer chunks), and adding the rerank brings the total to about $0.52 per 1K questions, ~3.5× the baseline. The rerank also adds a ~1.1 s (p50) sequential call before every answer.
+- **It costs more and is slower.** With Haiku, a question costs $0.53 per 1K instead of $0.15 (~3.6×): $0.30 of that is the rerank, and the answer call itself costs 1.5× more because the chunks are longer. On Sonnet and Opus the rerank is a small share and the total rises ~1.5–1.6×. Median latency rises by about 1 s on every tier (Haiku 0.96 → 2.02 s), because the rerank call runs before the answer.
 
 ---
 
@@ -121,7 +121,7 @@ The $ and latency columns cover the answer call only. The rerank stage (fast tie
 |---|---|---|---|
 | Chunking | fixed windows / heading-aware | **Heading-aware** | MRR 0.79 vs 0.69 against size-matched fixed windows; ~2.8× fewer prompt tokens than 120-word windows at equal recall@5 |
 | First-stage retriever | BM25 / dense / hybrid | **BM25 now; re-test hybrid with neural embeddings** | Hybrid did not beat BM25 here (recall@5 88% vs 91%, within noise). Don't pay for an embedding pipeline until it wins on your own eval |
-| Reranking | none / LLM / cross-encoder | **None by default; fixed-120 + LLM rerank as an opt-in where citations must be right** | Measured end to end: fixed-120 + rerank lifts answers 31 → 32/33 and citations 30 → 32/33 on every tier (fixes Q09 and Q28, loses Q06). The answer gain is within noise for n = 33. It costs ~3.5× more per question with Haiku ($0.15 → ~$0.52 per 1K) and adds a ~1.1 s rerank call. On heading chunks, rerank alone does not fix Q09 or Q28, so it is not worth adding there |
+| Reranking | none / LLM / cross-encoder | **None by default; fixed-120 + LLM rerank as an opt-in where citations must be right** | Measured end to end: fixed-120 + rerank lifts answers 31 → 32/33 and citations 30 → 32/33 on every tier (fixes Q09 and Q28, loses Q06). The answer gain is within noise for n = 33. It costs ~3.6× more per question with Haiku ($0.15 → $0.53 per 1K) and adds about 1 s to median latency (0.96 → 2.02 s). On heading chunks, rerank alone does not fix Q09 or Q28, so it is not worth adding there |
 | Answer model | Haiku / Sonnet / Opus | **Haiku** | Same answer accuracy (31/33), citation accuracy (30/33) and abstention (4/4) as Sonnet and Opus, at $0.15 / 1K questions vs $2.98 and $6.21, and the lowest p95 (1.4 s) |
 | Build vs buy | Custom RAG / managed search + RAG product | Custom when retrieval quality *is* the product or data can't leave; buy for a generic internal-docs bot |
 
