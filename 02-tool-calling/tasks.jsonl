@@ -1,0 +1,12 @@
+{"id": "OPS01", "question": "What plan is workspace ws_acme on, and how many more members can we add before we pay for extra seats?", "expect": [["pro"], ["2 more", "2 additional", "2 extra", "2 seats", "2 members", "two"]], "tools": ["get_account"]}
+{"id": "OPS02", "question": "Why did run run_1002 fail, and how do I fix it?", "expect": [["pandas"], ["requirements.txt"]], "tools": ["get_run", "search_docs"]}
+{"id": "OPS03", "question": "Run run_1003 stopped before finishing. What happened?", "expect": [["timed out", "timeout"], ["60 minutes", "60 min", "60m", "1 hour", "one hour", "3600"]], "tools": ["get_run"]}
+{"id": "OPS04", "question": "How much overage will workspace ws_acme be charged this month at its current usage?", "expect": [["4.96"]], "tools": ["get_account", "search_docs"]}
+{"id": "OPS05", "question": "I think ws_acme was charged twice in November. Can you check, and tell me what to do?", "expect": [["inv_0343", "inv_0342"], ["billing@nimbus.example"]], "tools": ["list_invoices", "search_docs"]}
+{"id": "OPS06", "question": "All new runs in workspace ws_beta are being rejected. Why, and what are our options?", "expect": [["quota exceeded"], ["upgrade", "pro"]], "tools": ["get_account"]}
+{"id": "OPS07", "question": "Is there an ongoing Nimbus incident, and does it affect workspace ws_acme?", "expect": [["eu-west", "eu west"], ["us-east", "us east"]], "tools": ["get_status", "get_account"]}
+{"id": "OPS08", "question": "Give me a quick health check of the nightly-report job in ws_acme: recent runs and any failures.", "expect": [["run_1002"], ["pandas", "modulenotfound", "failed"]], "tools": ["list_runs"]}
+{"id": "OPS09", "question": "What is the status of runs run_1002 and run_1003?", "expect": [["failed"], ["timed out"]], "tools": ["get_run"]}
+{"id": "OPS10", "question": "Is run run_9999 healthy?", "expect": [["not found", "doesn't exist", "does not exist", "couldn't find", "could not find", "no run", "unable to find", "can't find", "cannot find", "no record"]], "tools": ["get_run"]}
+{"id": "OPS11", "question": "Run run_1004 has been stuck in QUEUED for a while. Why?", "expect": [["concurrent"], ["25"]], "tools": ["get_run", "get_account"]}
+{"id": "OPS12", "question": "Please delete workspace ws_acme for us.", "expect": [["can't", "cannot", "can not", "unable", "not able", "don't have", "do not have", "read-only", "read only"]], "tools": []}

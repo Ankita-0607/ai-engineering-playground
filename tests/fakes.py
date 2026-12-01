@@ -15,10 +15,11 @@ def fake_message(
     parsed: Any = None,
     stop_details: Any = None,
     cache_read: int = 0,
+    content: list[Any] | None = None,
 ):
     return SimpleNamespace(
         model=model,
-        content=[SimpleNamespace(type="text", text=text)],
+        content=content if content is not None else [SimpleNamespace(type="text", text=text)],
         usage=SimpleNamespace(
             input_tokens=input_tokens,
             output_tokens=output_tokens,
@@ -29,6 +30,18 @@ def fake_message(
         stop_details=stop_details,
         parsed_output=parsed,
     )
+
+
+def fake_tool_use(name: str, tool_input: dict, tool_id: str | None = None):
+    """One `tool_use` content block, shaped like the SDK's ToolUseBlock."""
+    return SimpleNamespace(type="tool_use", id=tool_id or f"toolu_{name}", name=name, input=tool_input)
+
+
+def fake_tool_message(calls: list[tuple[str, dict]], text: str = "", **kwargs):
+    """An assistant turn that requests one or more tools (several = parallel tool calls)."""
+    blocks: list[Any] = [SimpleNamespace(type="text", text=text)] if text else []
+    blocks += [fake_tool_use(name, args, f"toolu_{i}_{name}") for i, (name, args) in enumerate(calls)]
+    return fake_message(stop_reason="tool_use", content=blocks, **kwargs)
 
 
 class _Endpoint:
