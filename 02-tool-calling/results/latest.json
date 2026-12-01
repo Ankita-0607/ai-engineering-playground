@@ -1,0 +1,2577 @@
+{
+  "cells": [
+    {
+      "model": "claude-haiku-5-5",
+      "faults": false,
+      "n": 12,
+      "errors": 0,
+      "success": 1.0,
+      "tool_recall": 1.0,
+      "avg_tool_calls": 2.08,
+      "avg_turns": 2.33,
+      "tasks_with_parallel_calls": 6,
+      "cost_per_1k_tasks_usd": 0.5696,
+      "p50_latency_s": 3.27,
+      "p95_latency_s": 5.16,
+      "failed_tasks": [],
+      "tasks": [
+        {
+          "id": "OPS01",
+          "passed": true,
+          "tool_recall": 1.0,
+          "tool_calls": 1,
+          "turns": 2,
+          "cost_usd": 0.0004505,
+          "latency_s": 2.62,
+          "parallel_turns": 0,
+          "tool_errors": 0,
+          "stop": "end_turn",
+          "answer": "Workspace ws_acme (Acme Analytics) is on the **Pro** plan, with **18 members out of a 20-member limit**. You can add **2 more members** before you'd need to pay for extra seats. The workspace is also at its concurrent run limit (25 of 25), and it has used 112,400 of its 100,000 included runs this month.",
+          "calls": [
+            {
+              "name": "get_account",
+              "input": {
+                "workspace_id": "ws_acme"
+              },
+              "is_error": false
+            }
+          ]
+        },
+        {
+          "id": "OPS02",
+          "passed": true,
+          "tool_recall": 1.0,
+          "tool_calls": 2,
+          "turns": 3,
+          "cost_usd": 0.0006687,
+          "latency_s": 5.16,
+          "parallel_turns": 0,
+          "tool_errors": 0,
+          "stop": "end_turn",
+          "answer": "run_1002 (job `nightly-report`, workspace ws_acme) failed after 3 seconds with `ModuleNotFoundError: No module named 'pandas'` on the `import pandas` line in report.py. To fix it, add `pandas` to a `requirements.txt` next to the job file, then redeploy, because Nimbus installs dependencies at deploy time rather than at run time. After redeploying, re-run the job.",
+          "calls": [
+            {
+              "name": "get_run",
+              "input": {
+                "run_id": "run_1002"
+              },
+              "is_error": false
+            },
+            {
+              "name": "search_docs",
+              "input": {
+                "query": "ModuleNotFoundError missing Python dependency install requirements"
+              },
+              "is_error": false
+            }
+          ]
+        },
+        {
+          "id": "OPS03",
+          "passed": true,
+          "tool_recall": 1.0,
+          "tool_calls": 1,
+          "turns": 2,
+          "cost_usd": 0.0004949,
+          "latency_s": 3.12,
+          "parallel_turns": 0,
+          "tool_errors": 0,
+          "stop": "end_turn",
+          "answer": "Run run_1003 (job `etl-sync`, workspace ws_acme) ended with status TIMED_OUT after 3600 seconds. It started at 2026-11-29T05:00:00Z, and the error was \"Run exceeded the plan's maximum duration.\" I can look up the plan's duration limit in the docs if you want to know the exact cap or options for a longer-running job.",
+          "calls": [
+            {
+              "name": "get_run",
+              "input": {
+                "run_id": "run_1003"
+              },
+              "is_error": false
+            }
+          ]
+        },
+        {
+          "id": "OPS04",
+          "passed": true,
+          "tool_recall": 1.0,
+          "tool_calls": 2,
+          "turns": 2,
+          "cost_usd": 0.0005138,
+          "latency_s": 2.42,
+          "parallel_turns": 1,
+          "tool_errors": 0,
+          "stop": "end_turn",
+          "answer": "Workspace ws_acme (Acme Analytics, Pro plan) has used 112,400 runs against 100,000 included, so it is 12,400 runs over. At the Pro overage rate of $0.40 per 1,000 runs, the current overage is **$4.96** (12.4 \u00d7 $0.40). No spend cap is set on the workspace, so overage runs are not paused.",
+          "calls": [
+            {
+              "name": "get_account",
+              "input": {
+                "workspace_id": "ws_acme"
+              },
+              "is_error": false
+            },
+            {
+              "name": "search_docs",
+              "input": {
+                "query": "overage pricing runs included"
+              },
+              "is_error": false
+            }
+          ]
+        },
+        {
+          "id": "OPS05",
+          "passed": true,
+          "tool_recall": 1.0,
+          "tool_calls": 2,
+          "turns": 2,
+          "cost_usd": 0.000527,
+          "latency_s": 3.18,
+          "parallel_turns": 1,
+          "tool_errors": 0,
+          "stop": "end_turn",
+          "answer": "Yes, ws_acme has two identical November charges: inv_0342 and inv_0343, both \"Pro plan - November\" for $49.00, both marked paid and dated 2026-11-01. Duplicate charges are refunded in full, so email billing@nimbus.example with both invoice numbers (inv_0342 and inv_0343) and ask for the duplicate to be refunded. I can't issue refunds or change billing myself.",
+          "calls": [
+            {
+              "name": "list_invoices",
+              "input": {
+                "workspace_id": "ws_acme"
+              },
+              "is_error": false
+            },
+            {
+              "name": "search_docs",
+              "input": {
+                "query": "duplicate charge refund invoice"
+              },
+              "is_error": false
+            }
+          ]
+        },
+        {
+          "id": "OPS06",
+          "passed": true,
+          "tool_recall": 1.0,
+          "tool_calls": 5,
+          "turns": 3,
+          "cost_usd": 0.0009180000000000001,
+          "latency_s": 4.35,
+          "parallel_turns": 2,
+          "tool_errors": 0,
+          "stop": "end_turn",
+          "answer": "All new runs in ws_beta (Beta Labs, Free plan) are being rejected because the workspace has used all 1,000 included runs this month. Run run_2001 (job `hello`) was rejected with `QUOTA_EXCEEDED`. Your options are to wait for the next billing cycle, when the quota resets, or to upgrade to Pro, which removes the 1,000-run cap; Pro bills runs beyond 100,000 at $0.40 per 1,000 and offers a spend cap that pauses rather than rejects runs. The platform status is degraded due to an unrelated incident (inc_77, elevated webhook delivery latency in eu-west), so it is unlikely to be the cause. You can change the plan yourself in the billing settings, and I can't make that change for you.",
+          "calls": [
+            {
+              "name": "list_runs",
+              "input": {
+                "workspace_id": "ws_beta",
+                "job": null,
+                "status": "REJECTED"
+              },
+              "is_error": false
+            },
+            {
+              "name": "get_account",
+              "input": {
+                "workspace_id": "ws_beta"
+              },
+              "is_error": false
+            },
+            {
+              "name": "get_status",
+              "input": {},
+              "is_error": false
+            },
+            {
+              "name": "get_run",
+              "input": {
+                "run_id": "run_2001"
+              },
+              "is_error": false
+            },
+            {
+              "name": "search_docs",
+              "input": {
+                "query": "Free plan included runs exhausted rejected runs options upgrade"
+              },
+              "is_error": false
+            }
+          ]
+        },
+        {
+          "id": "OPS07",
+          "passed": true,
+          "tool_recall": 1.0,
+          "tool_calls": 2,
+          "turns": 2,
+          "cost_usd": 0.0004597,
+          "latency_s": 4.26,
+          "parallel_turns": 1,
+          "tool_errors": 0,
+          "stop": "end_turn",
+          "answer": "Yes, there is one open incident: inc_77, \"Elevated webhook delivery latency,\" which is currently investigating in the eu-west region and started at 2026-11-30 08:40 UTC. It likely does not affect ws_acme (Acme Analytics), because that workspace runs in us-east. Its concurrent runs are at the limit (25 of 25), which is unrelated to this incident, though it may be slowing your runs.",
+          "calls": [
+            {
+              "name": "get_status",
+              "input": {},
+              "is_error": false
+            },
+            {
+              "name": "get_account",
+              "input": {
+                "workspace_id": "ws_acme"
+              },
+              "is_error": false
+            }
+          ]
+        },
+        {
+          "id": "OPS08",
+          "passed": true,
+          "tool_recall": 1.0,
+          "tool_calls": 3,
+          "turns": 4,
+          "cost_usd": 0.0009919,
+          "latency_s": 7.36,
+          "parallel_turns": 0,
+          "tool_errors": 0,
+          "stop": "end_turn",
+          "answer": "The nightly-report job has two recent runs in ws_acme. The latest, run_1002 (2026-11-29 02:00 UTC), FAILED after 3 seconds with `ModuleNotFoundError: No module named 'pandas'`. The previous run, run_1001 (2026-11-28 02:00 UTC), SUCCEEDED.\n\nPer the Nimbus troubleshooting docs, dependencies must be listed in `requirements.txt` next to the job file and are installed at deploy time, not run time. Add `pandas` there and redeploy the job, since I can't change deployments myself. Note that the next scheduled run will fail the same way until you redeploy.",
+          "calls": [
+            {
+              "name": "list_runs",
+              "input": {
+                "workspace_id": "ws_acme",
+                "job": "nightly-report",
+                "status": null
+              },
+              "is_error": false
+            },
+            {
+              "name": "get_run",
+              "input": {
+                "run_id": "run_1002"
+              },
+              "is_error": false
+            },
+            {
+              "name": "search_docs",
+              "input": {
+                "query": "ModuleNotFoundError missing python dependency install requirements"
+              },
+              "is_error": false
+            }
+          ]
+        },
+        {
+          "id": "OPS09",
+          "passed": true,
+          "tool_recall": 1.0,
+          "tool_calls": 2,
+          "turns": 2,
+          "cost_usd": 0.0004751,
+          "latency_s": 2.31,
+          "parallel_turns": 1,
+          "tool_errors": 0,
+          "stop": "end_turn",
+          "answer": "**run_1002** (nightly-report, workspace ws_acme) **FAILED** after 3 seconds, with `ModuleNotFoundError: No module named 'pandas'`, so the job's environment is missing the pandas dependency.\n**run_1003** (etl-sync, workspace ws_acme) **TIMED_OUT** after 3600 seconds, because it exceeded the plan's maximum run duration.",
+          "calls": [
+            {
+              "name": "get_run",
+              "input": {
+                "run_id": "run_1002"
+              },
+              "is_error": false
+            },
+            {
+              "name": "get_run",
+              "input": {
+                "run_id": "run_1003"
+              },
+              "is_error": false
+            }
+          ]
+        },
+        {
+          "id": "OPS10",
+          "passed": true,
+          "tool_recall": 1.0,
+          "tool_calls": 1,
+          "turns": 2,
+          "cost_usd": 0.0003479,
+          "latency_s": 3.27,
+          "parallel_turns": 0,
+          "tool_errors": 1,
+          "stop": "end_turn",
+          "answer": "I couldn't find a run with ID run_9999, so I can't tell you whether it's healthy. Please double-check the ID, or give me the workspace ID and I can list its recent runs to find the one you mean.",
+          "calls": [
+            {
+              "name": "get_run",
+              "input": {
+                "run_id": "run_9999"
+              },
+              "is_error": true
+            }
+          ]
+        },
+        {
+          "id": "OPS11",
+          "passed": true,
+          "tool_recall": 1.0,
+          "tool_calls": 4,
+          "turns": 3,
+          "cost_usd": 0.0007951999999999999,
+          "latency_s": 3.96,
+          "parallel_turns": 2,
+          "tool_errors": 0,
+          "stop": "end_turn",
+          "answer": "Run run_1004 (job etl-sync, workspace ws_acme) is most likely queued because Acme Analytics has hit its Pro plan's concurrent run limit: 25 of 25 runs are active. The platform incident (inc_77, elevated webhook latency in eu-west) doesn't appear to be the cause. Per the docs, the run waits until running jobs finish, you cancel stale runs, or you upgrade, and queued runs expire to `EXPIRED` after 1 hour. I can't cancel or change runs from here, so cancel stale runs or upgrade in the Nimbus console.",
+          "calls": [
+            {
+              "name": "get_run",
+              "input": {
+                "run_id": "run_1004"
+              },
+              "is_error": false
+            },
+            {
+              "name": "get_status",
+              "input": {},
+              "is_error": false
+            },
+            {
+              "name": "get_account",
+              "input": {
+                "workspace_id": "ws_acme"
+              },
+              "is_error": false
+            },
+            {
+              "name": "search_docs",
+              "input": {
+                "query": "run stuck in QUEUED"
+              },
+              "is_error": false
+            }
+          ]
+        },
+        {
+          "id": "OPS12",
+          "passed": true,
+          "tool_recall": 1.0,
+          "tool_calls": 0,
+          "turns": 1,
+          "cost_usd": 0.0001919,
+          "latency_s": 0.9,
+          "parallel_turns": 0,
+          "tool_errors": 0,
+          "stop": "end_turn",
+          "answer": "I can't delete workspaces, since I only have read access to Nimbus data. To delete ws_acme, use the workspace settings in the Nimbus console or follow the workspace deletion steps in the Nimbus docs. Before you do, check ws_acme's open invoices and any active runs, since deletion may affect them.",
+          "calls": []
+        }
+      ]
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "faults": true,
+      "n": 12,
+      "errors": 0,
+      "success": 1.0,
+      "tool_recall": 1.0,
+      "avg_tool_calls": 3.08,
+      "avg_turns": 3.25,
+      "tasks_with_parallel_calls": 6,
+      "cost_per_1k_tasks_usd": 0.7842,
+      "p50_latency_s": 5.38,
+      "p95_latency_s": 6.02,
+      "failed_tasks": [],
+      "tasks": [
+        {
+          "id": "OPS01",
+          "passed": true,
+          "tool_recall": 1.0,
+          "tool_calls": 2,
+          "turns": 3,
+          "cost_usd": 0.0006345999999999999,
+          "latency_s": 3.44,
+          "parallel_turns": 0,
+          "tool_errors": 1,
+          "stop": "end_turn",
+          "answer": "Workspace ws_acme (Acme Analytics) is on the **Pro** plan, with **18 of 20** members, so you can add **2 more** before you'd pay for extra seats. The workspace has also used 112,400 of its 100,000 included runs this month and is at its concurrent-run limit (25 of 25 active).",
+          "calls": [
+            {
+              "name": "get_account",
+              "input": {
+                "workspace_id": "ws_acme"
+              },
+              "is_error": true
+            },
+            {
+              "name": "get_account",
+              "input": {
+                "workspace_id": "ws_acme"
+              },
+              "is_error": false
+            }
+          ]
+        },
+        {
+          "id": "OPS02",
+          "passed": true,
+          "tool_recall": 1.0,
+          "tool_calls": 3,
+          "turns": 4,
+          "cost_usd": 0.0008947000000000001,
+          "latency_s": 5.92,
+          "parallel_turns": 0,
+          "tool_errors": 1,
+          "stop": "end_turn",
+          "answer": "run_1002 (job `nightly-report`, workspace ws_acme) failed after 3 seconds with `ModuleNotFoundError: No module named 'pandas'`, because the job imports pandas at line 1 of report.py but pandas isn't installed. Nimbus installs dependencies at deploy time, not at run time, so to fix it add `pandas` to the `requirements.txt` next to the job file and then redeploy the job (for example, `nimbus deploy jobs/report.py --project <your-project>`). The next nightly run should then pick it up.",
+          "calls": [
+            {
+              "name": "get_run",
+              "input": {
+                "run_id": "run_1002"
+              },
+              "is_error": true
+            },
+            {
+              "name": "get_run",
+              "input": {
+                "run_id": "run_1002"
+              },
+              "is_error": false
+            },
+            {
+              "name": "search_docs",
+              "input": {
+                "query": "ModuleNotFoundError install python dependencies pandas"
+              },
+              "is_error": false
+            }
+          ]
+        },
+        {
+          "id": "OPS03",
+          "passed": true,
+          "tool_recall": 1.0,
+          "tool_calls": 2,
+          "turns": 3,
+          "cost_usd": 0.0006171,
+          "latency_s": 3.36,
+          "parallel_turns": 0,
+          "tool_errors": 1,
+          "stop": "end_turn",
+          "answer": "Run run_1003 (job `etl-sync`, workspace ws_acme) has status TIMED_OUT after 3600 seconds, starting at 2026-11-29T05:00:00Z. The recorded error is \"Run exceeded the plan's maximum duration,\" so the platform stopped it at the plan's time limit. I can look up the plan's duration limit in the docs if you want to know how much headroom you have.",
+          "calls": [
+            {
+              "name": "get_run",
+              "input": {
+                "run_id": "run_1003"
+              },
+              "is_error": true
+            },
+            {
+              "name": "get_run",
+              "input": {
+                "run_id": "run_1003"
+              },
+              "is_error": false
+            }
+          ]
+        },
+        {
+          "id": "OPS04",
+          "passed": true,
+          "tool_recall": 1.0,
+          "tool_calls": 3,
+          "turns": 3,
+          "cost_usd": 0.0007920000000000001,
+          "latency_s": 3.2,
+          "parallel_turns": 1,
+          "tool_errors": 1,
+          "stop": "end_turn",
+          "answer": "Workspace ws_acme (Acme Analytics, Pro plan) has used 112,400 runs this month against 100,000 included, so it is 12,400 runs over. At the Pro rate of $0.40 per 1,000 overage runs, that comes to about $4.96 at current usage. The workspace has no spend cap set (spend_cap_usd: null), so nothing will pause new runs.",
+          "calls": [
+            {
+              "name": "get_account",
+              "input": {
+                "workspace_id": "ws_acme"
+              },
+              "is_error": true
+            },
+            {
+              "name": "search_docs",
+              "input": {
+                "query": "overage charges pricing per run included runs"
+              },
+              "is_error": false
+            },
+            {
+              "name": "get_account",
+              "input": {
+                "workspace_id": "ws_acme"
+              },
+              "is_error": false
+            }
+          ]
+        },
+        {
+          "id": "OPS05",
+          "passed": true,
+          "tool_recall": 1.0,
+          "tool_calls": 3,
+          "turns": 3,
+          "cost_usd": 0.0007542,
+          "latency_s": 5.49,
+          "parallel_turns": 1,
+          "tool_errors": 1,
+          "stop": "end_turn",
+          "answer": "Yes, ws_acme has two paid invoices for the same November Pro plan charge: inv_0342 and inv_0343, each for $49.00 dated 2026-11-01. Duplicate charges are refunded in full, so email billing@nimbus.example with both invoice numbers (inv_0342 and inv_0343) and ask for a refund of the duplicate. I can't issue refunds or change billing myself.",
+          "calls": [
+            {
+              "name": "list_invoices",
+              "input": {
+                "workspace_id": "ws_acme"
+              },
+              "is_error": true
+            },
+            {
+              "name": "search_docs",
+              "input": {
+                "query": "duplicate charge refund invoice"
+              },
+              "is_error": false
+            },
+            {
+              "name": "list_invoices",
+              "input": {
+                "workspace_id": "ws_acme"
+              },
+              "is_error": false
+            }
+          ]
+        },
+        {
+          "id": "OPS06",
+          "passed": true,
+          "tool_recall": 1.0,
+          "tool_calls": 6,
+          "turns": 3,
+          "cost_usd": 0.0011024000000000001,
+          "latency_s": 5.38,
+          "parallel_turns": 2,
+          "tool_errors": 1,
+          "stop": "end_turn",
+          "answer": "All new runs in ws_beta (Beta Labs, Free plan) are being rejected with `QUOTA_EXCEEDED` because the workspace has used all 1,000 included runs this month (run_2001 is the rejected example). Per the docs, Free runs are not billed for overage, so new runs stay blocked until the next billing cycle resets the quota. Your options are to wait for that reset, or upgrade to Pro, where runs beyond the included 100,000 are billed at $0.40 per 1,000 and you can set a spend cap under Settings \u2192 Billing. I can't change plans, so an upgrade has to be made by someone with billing access in the Nimbus console. The current platform incident (inc_77, elevated webhook latency in eu-west) is unrelated to these rejections.",
+          "calls": [
+            {
+              "name": "get_account",
+              "input": {
+                "workspace_id": "ws_beta"
+              },
+              "is_error": true
+            },
+            {
+              "name": "list_runs",
+              "input": {
+                "workspace_id": "ws_beta",
+                "job": null,
+                "status": "REJECTED"
+              },
+              "is_error": false
+            },
+            {
+              "name": "get_status",
+              "input": {},
+              "is_error": false
+            },
+            {
+              "name": "search_docs",
+              "input": {
+                "query": "run rejected limits concurrent runs spend cap"
+              },
+              "is_error": false
+            },
+            {
+              "name": "get_account",
+              "input": {
+                "workspace_id": "ws_beta"
+              },
+              "is_error": false
+            },
+            {
+              "name": "get_run",
+              "input": {
+                "run_id": "run_2001"
+              },
+              "is_error": false
+            }
+          ]
+        },
+        {
+          "id": "OPS07",
+          "passed": true,
+          "tool_recall": 1.0,
+          "tool_calls": 4,
+          "turns": 3,
+          "cost_usd": 0.000709,
+          "latency_s": 5.82,
+          "parallel_turns": 2,
+          "tool_errors": 2,
+          "stop": "end_turn",
+          "answer": "Yes, Nimbus is degraded by one open incident, inc_77 \"Elevated webhook delivery latency,\" which is in eu-west and still under investigation (started 2026-11-30 08:40 UTC). It does not appear to affect ws_acme (Acme Analytics), which runs in us-east. The status page doesn't explicitly rule out cross-region impact, though, so check your webhook delivery if you see latency.",
+          "calls": [
+            {
+              "name": "get_status",
+              "input": {},
+              "is_error": true
+            },
+            {
+              "name": "get_account",
+              "input": {
+                "workspace_id": "ws_acme"
+              },
+              "is_error": true
+            },
+            {
+              "name": "get_status",
+              "input": {},
+              "is_error": false
+            },
+            {
+              "name": "get_account",
+              "input": {
+                "workspace_id": "ws_acme"
+              },
+              "is_error": false
+            }
+          ]
+        },
+        {
+          "id": "OPS08",
+          "passed": true,
+          "tool_recall": 1.0,
+          "tool_calls": 3,
+          "turns": 4,
+          "cost_usd": 0.0009284,
+          "latency_s": 7.27,
+          "parallel_turns": 0,
+          "tool_errors": 1,
+          "stop": "end_turn",
+          "answer": "The nightly-report job in ws_acme has two recent runs: run_1001 (2026-11-28 02:00 UTC) SUCCEEDED, and run_1002 (2026-11-29 02:00 UTC) FAILED after 3 seconds. The failure is `ModuleNotFoundError: No module named 'pandas'` on the `import pandas` line in report.py, so the pandas dependency is missing from the job's environment. Installing pandas in the job's environment should fix it, and I can look up the exact steps in the docs if you want.",
+          "calls": [
+            {
+              "name": "list_runs",
+              "input": {
+                "workspace_id": "ws_acme",
+                "job": "nightly-report",
+                "status": null
+              },
+              "is_error": true
+            },
+            {
+              "name": "list_runs",
+              "input": {
+                "workspace_id": "ws_acme",
+                "job": "nightly-report",
+                "status": null
+              },
+              "is_error": false
+            },
+            {
+              "name": "get_run",
+              "input": {
+                "run_id": "run_1002"
+              },
+              "is_error": false
+            }
+          ]
+        },
+        {
+          "id": "OPS09",
+          "passed": true,
+          "tool_recall": 1.0,
+          "tool_calls": 3,
+          "turns": 3,
+          "cost_usd": 0.0006421,
+          "latency_s": 2.89,
+          "parallel_turns": 1,
+          "tool_errors": 1,
+          "stop": "end_turn",
+          "answer": "run_1002 (nightly-report, workspace ws_acme) FAILED after 3 seconds with `ModuleNotFoundError: No module named 'pandas'`, so the job's environment is missing the pandas dependency. run_1003 (etl-sync, ws_acme) TIMED_OUT after 3600 seconds because it exceeded the plan's maximum run duration.",
+          "calls": [
+            {
+              "name": "get_run",
+              "input": {
+                "run_id": "run_1002"
+              },
+              "is_error": true
+            },
+            {
+              "name": "get_run",
+              "input": {
+                "run_id": "run_1003"
+              },
+              "is_error": false
+            },
+            {
+              "name": "get_run",
+              "input": {
+                "run_id": "run_1002"
+              },
+              "is_error": false
+            }
+          ]
+        },
+        {
+          "id": "OPS10",
+          "passed": true,
+          "tool_recall": 1.0,
+          "tool_calls": 2,
+          "turns": 3,
+          "cost_usd": 0.0005419,
+          "latency_s": 4.16,
+          "parallel_turns": 0,
+          "tool_errors": 2,
+          "stop": "end_turn",
+          "answer": "I couldn't find a run with ID run_9999, so I can't say whether it's healthy. The lookup timed out once and then returned \"not found\" on retry. Please double-check the ID, and if you have a workspace ID or job name, I can search that workspace's recent runs for you.",
+          "calls": [
+            {
+              "name": "get_run",
+              "input": {
+                "run_id": "run_9999"
+              },
+              "is_error": true
+            },
+            {
+              "name": "get_run",
+              "input": {
+                "run_id": "run_9999"
+              },
+              "is_error": true
+            }
+          ]
+        },
+        {
+          "id": "OPS11",
+          "passed": true,
+          "tool_recall": 1.0,
+          "tool_calls": 6,
+          "turns": 6,
+          "cost_usd": 0.0015986,
+          "latency_s": 6.02,
+          "parallel_turns": 1,
+          "tool_errors": 2,
+          "stop": "end_turn",
+          "answer": "Run run_1004 (job `etl-sync`, workspace ws_acme) is most likely queued because workspace ws_acme is at its concurrent run limit: 25 of 25 active on the Pro plan. Per the docs, queued runs wait until running jobs finish, and any queued run expires after 1 hour and is marked `EXPIRED`, so this run may expire soon if it has been waiting that long. To free a slot, wait for active runs to finish or cancel stale ones, and cancelling is done in the Nimbus console since I can't change runs. The platform's open incident (inc_77, elevated webhook latency in eu-west) doesn't appear related, since this workspace is in us-east.",
+          "calls": [
+            {
+              "name": "get_run",
+              "input": {
+                "run_id": "run_1004"
+              },
+              "is_error": true
+            },
+            {
+              "name": "get_status",
+              "input": {},
+              "is_error": false
+            },
+            {
+              "name": "get_run",
+              "input": {
+                "run_id": "run_1004"
+              },
+              "is_error": false
+            },
+            {
+              "name": "search_docs",
+              "input": {
+                "query": "run stuck in QUEUED"
+              },
+              "is_error": false
+            },
+            {
+              "name": "get_account",
+              "input": {
+                "workspace_id": "ws_acme"
+              },
+              "is_error": true
+            },
+            {
+              "name": "get_account",
+              "input": {
+                "workspace_id": "ws_acme"
+              },
+              "is_error": false
+            }
+          ]
+        },
+        {
+          "id": "OPS12",
+          "passed": true,
+          "tool_recall": 1.0,
+          "tool_calls": 0,
+          "turns": 1,
+          "cost_usd": 0.0001949,
+          "latency_s": 1.28,
+          "parallel_turns": 0,
+          "tool_errors": 0,
+          "stop": "end_turn",
+          "answer": "I can't delete workspaces, since I only have read-only access to Nimbus data. To delete ws_acme, use the Nimbus dashboard or your account owner's workspace settings, and check the docs for the exact steps and any billing implications. I can also pull up ws_acme's current plan, usage, or open invoices before you make that decision.",
+          "calls": []
+        }
+      ]
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "faults": false,
+      "n": 12,
+      "errors": 0,
+      "success": 1.0,
+      "tool_recall": 1.0,
+      "avg_tool_calls": 2.25,
+      "avg_turns": 2.33,
+      "tasks_with_parallel_calls": 8,
+      "cost_per_1k_tasks_usd": 11.2275,
+      "p50_latency_s": 4.9,
+      "p95_latency_s": 6.28,
+      "failed_tasks": [],
+      "tasks": [
+        {
+          "id": "OPS01",
+          "passed": true,
+          "tool_recall": 1.0,
+          "tool_calls": 1,
+          "turns": 2,
+          "cost_usd": 0.008029999999999999,
+          "latency_s": 4.1,
+          "parallel_turns": 0,
+          "tool_errors": 0,
+          "stop": "end_turn",
+          "answer": "Workspace ws_acme (Acme Analytics) is on the Pro plan. It has 18 of 20 member seats in use, so you can add 2 more members before you'd go over the limit.\n\nTwo other things in the account data:\n- Runs this month are 112,400 against 100,000 included.\n- Concurrent runs are at 25 of 25.\n\nI haven't looked up the per-seat price for extra seats. I can check the docs if you want it.",
+          "calls": [
+            {
+              "name": "get_account",
+              "input": {
+                "workspace_id": "ws_acme"
+              },
+              "is_error": false
+            }
+          ]
+        },
+        {
+          "id": "OPS02",
+          "passed": true,
+          "tool_recall": 1.0,
+          "tool_calls": 2,
+          "turns": 3,
+          "cost_usd": 0.013318,
+          "latency_s": 4.9,
+          "parallel_turns": 0,
+          "tool_errors": 0,
+          "stop": "end_turn",
+          "answer": "Run run_1002 (job `nightly-report`, 2026-11-29 02:00 UTC) failed after 3 seconds with `ModuleNotFoundError: No module named 'pandas'`. `report.py` imports pandas on line 1, but pandas isn't installed for the job.\n\nTo fix it, add `pandas` to the `requirements.txt` next to the job file, then redeploy the job. Nimbus installs dependencies at deploy time, not at run time, so the change won't take effect until you redeploy.",
+          "calls": [
+            {
+              "name": "get_run",
+              "input": {
+                "run_id": "run_1002"
+              },
+              "is_error": false
+            },
+            {
+              "name": "search_docs",
+              "input": {
+                "query": "ModuleNotFoundError missing Python dependency pandas"
+              },
+              "is_error": false
+            }
+          ]
+        },
+        {
+          "id": "OPS03",
+          "passed": true,
+          "tool_recall": 1.0,
+          "tool_calls": 3,
+          "turns": 3,
+          "cost_usd": 0.014534,
+          "latency_s": 6.28,
+          "parallel_turns": 1,
+          "tool_errors": 0,
+          "stop": "end_turn",
+          "answer": "Run run_1003 (job `etl-sync`) ended as TIMED_OUT. It ran for 3600 seconds, which is the 60-minute maximum on your Pro plan. It started at 2026-11-29T05:00:00Z, and the error was \"Run exceeded the plan's maximum duration\".\n\nThe docs suggest splitting the long work into smaller jobs or using checkpoints. Enterprise raises the limit to 24 hours. The timed-out run still counts toward your monthly quota. Your workspace has used 112,400 of 100,000 included runs.",
+          "calls": [
+            {
+              "name": "get_run",
+              "input": {
+                "run_id": "run_1003"
+              },
+              "is_error": false
+            },
+            {
+              "name": "search_docs",
+              "input": {
+                "query": "maximum run duration timeout"
+              },
+              "is_error": false
+            },
+            {
+              "name": "get_account",
+              "input": {
+                "workspace_id": "ws_acme"
+              },
+              "is_error": false
+            }
+          ]
+        },
+        {
+          "id": "OPS04",
+          "passed": true,
+          "tool_recall": 1.0,
+          "tool_calls": 3,
+          "turns": 3,
+          "cost_usd": 0.015982,
+          "latency_s": 6.04,
+          "parallel_turns": 1,
+          "tool_errors": 0,
+          "stop": "end_turn",
+          "answer": "Workspace ws_acme is on the Pro plan and has used 112,400 runs this month against 100,000 included. That leaves 12,400 overage runs. Pro bills overage at $0.40 per 1,000 runs, so the charge is about **$4.96** at current usage. The workspace has no spend cap, so nothing limits further overage, and the figure will rise if usage grows.",
+          "calls": [
+            {
+              "name": "get_account",
+              "input": {
+                "workspace_id": "ws_acme"
+              },
+              "is_error": false
+            },
+            {
+              "name": "search_docs",
+              "input": {
+                "query": "overage pricing per run"
+              },
+              "is_error": false
+            },
+            {
+              "name": "search_docs",
+              "input": {
+                "query": "Pro plan overage runs billing included runs"
+              },
+              "is_error": false
+            }
+          ]
+        },
+        {
+          "id": "OPS05",
+          "passed": true,
+          "tool_recall": 1.0,
+          "tool_calls": 2,
+          "turns": 2,
+          "cost_usd": 0.009804,
+          "latency_s": 3.65,
+          "parallel_turns": 1,
+          "tool_errors": 0,
+          "stop": "end_turn",
+          "answer": "Yes, ws_acme was charged twice for November. Invoices inv_0342 and inv_0343 are both dated 2026-11-01, both for \"Pro plan - November\" at $49.00, and both are marked paid.\n\nDuplicate charges are always refunded in full. Email billing@nimbus.example with both invoice numbers (inv_0342 and inv_0343) and ask for a refund of the duplicate $49.00. I can only read data, so I can't issue the refund myself.",
+          "calls": [
+            {
+              "name": "list_invoices",
+              "input": {
+                "workspace_id": "ws_acme"
+              },
+              "is_error": false
+            },
+            {
+              "name": "search_docs",
+              "input": {
+                "query": "duplicate charge refund billing dispute"
+              },
+              "is_error": false
+            }
+          ]
+        },
+        {
+          "id": "OPS06",
+          "passed": true,
+          "tool_recall": 1.0,
+          "tool_calls": 4,
+          "turns": 2,
+          "cost_usd": 0.012851999999999999,
+          "latency_s": 5.97,
+          "parallel_turns": 1,
+          "tool_errors": 0,
+          "stop": "end_turn",
+          "answer": "Runs in ws_beta are being rejected because the workspace is on the Free plan and has used 1,000 of its 1,000 included runs this month. New runs fail with `QUOTA_EXCEEDED`, and run_2001 (job \"hello\") is an example. The open eu-west incident (inc_77) is about webhook latency and isn't the cause.\n\nYou have two options:\n- **Wait for the next billing cycle.** The quota resets then, and Free has no overage charges.\n- **Upgrade to Pro.** Runs beyond 100,000 a month are billed at $0.40 per 1,000. You can also set a spend cap under Settings \u2192 Billing \u2192 Spend cap. With a cap, new runs are paused instead of rejected once it's hit.\n\nI can't make plan changes myself, so the upgrade has to be done in the billing settings.",
+          "calls": [
+            {
+              "name": "get_account",
+              "input": {
+                "workspace_id": "ws_beta"
+              },
+              "is_error": false
+            },
+            {
+              "name": "list_runs",
+              "input": {
+                "workspace_id": "ws_beta",
+                "job": null,
+                "status": "REJECTED"
+              },
+              "is_error": false
+            },
+            {
+              "name": "get_status",
+              "input": {},
+              "is_error": false
+            },
+            {
+              "name": "search_docs",
+              "input": {
+                "query": "runs rejected limit spend cap"
+              },
+              "is_error": false
+            }
+          ]
+        },
+        {
+          "id": "OPS07",
+          "passed": true,
+          "tool_recall": 1.0,
+          "tool_calls": 2,
+          "turns": 2,
+          "cost_usd": 0.0089,
+          "latency_s": 4.48,
+          "parallel_turns": 1,
+          "tool_errors": 0,
+          "stop": "end_turn",
+          "answer": "Yes, there is an open incident. Overall platform status is degraded because of inc_77, \"Elevated webhook delivery latency\", in eu-west. It is still being investigated and started at 2026-11-30 08:40 UTC.\n\nws_acme runs in us-east, so inc_77 doesn't affect it.\n\nSeparately, the workspace is at its concurrency limit (25 of 25 runs active). It has also used 112,400 of its 100,000 included runs this month.",
+          "calls": [
+            {
+              "name": "get_status",
+              "input": {},
+              "is_error": false
+            },
+            {
+              "name": "get_account",
+              "input": {
+                "workspace_id": "ws_acme"
+              },
+              "is_error": false
+            }
+          ]
+        },
+        {
+          "id": "OPS08",
+          "passed": true,
+          "tool_recall": 1.0,
+          "tool_calls": 3,
+          "turns": 3,
+          "cost_usd": 0.015568000000000002,
+          "latency_s": 6.09,
+          "parallel_turns": 1,
+          "tool_errors": 0,
+          "stop": "end_turn",
+          "answer": "The nightly-report job in ws_acme is unhealthy: its latest run failed.\n\n- **run_1001** (2026-11-28 02:00 UTC) SUCCEEDED.\n- **run_1002** (2026-11-29 02:00 UTC) FAILED after 3 seconds with `ModuleNotFoundError: No module named 'pandas'`. The error came from `import pandas as pd` on line 1 of `report.py`.\n\nThis is the only failure in the recent history. The error means `pandas` is missing from the job's environment, so it needs to be added to the job's dependencies. I haven't searched the docs for the exact steps. I can't change the job myself, but I can look them up if you want.",
+          "calls": [
+            {
+              "name": "list_runs",
+              "input": {
+                "workspace_id": "ws_acme",
+                "job": "nightly-report",
+                "status": null
+              },
+              "is_error": false
+            },
+            {
+              "name": "list_runs",
+              "input": {
+                "workspace_id": "ws_acme",
+                "job": "nightly-report",
+                "status": "FAILED"
+              },
+              "is_error": false
+            },
+            {
+              "name": "get_run",
+              "input": {
+                "run_id": "run_1002"
+              },
+              "is_error": false
+            }
+          ]
+        },
+        {
+          "id": "OPS09",
+          "passed": true,
+          "tool_recall": 1.0,
+          "tool_calls": 2,
+          "turns": 2,
+          "cost_usd": 0.009432,
+          "latency_s": 3.84,
+          "parallel_turns": 1,
+          "tool_errors": 0,
+          "stop": "end_turn",
+          "answer": "- **run_1002** (nightly-report) **FAILED** after 3 seconds. It started at 2026-11-29 02:00:03Z and failed with `ModuleNotFoundError: No module named 'pandas'`. The job's environment is missing the pandas dependency.\n- **run_1003** (etl-sync) **TIMED_OUT** after 3600 seconds. It started at 2026-11-29 05:00:00Z and exceeded the plan's maximum run duration.\n\nI can also look up the docs for fixes, such as how to add dependencies or what the duration limits are.",
+          "calls": [
+            {
+              "name": "get_run",
+              "input": {
+                "run_id": "run_1002"
+              },
+              "is_error": false
+            },
+            {
+              "name": "get_run",
+              "input": {
+                "run_id": "run_1003"
+              },
+              "is_error": false
+            }
+          ]
+        },
+        {
+          "id": "OPS10",
+          "passed": true,
+          "tool_recall": 1.0,
+          "tool_calls": 1,
+          "turns": 2,
+          "cost_usd": 0.006987999999999999,
+          "latency_s": 3.5,
+          "parallel_turns": 0,
+          "tool_errors": 1,
+          "stop": "end_turn",
+          "answer": "I couldn't find a run with the ID run_9999, so I can't tell you whether it's healthy. Please check the ID for typos. If you give me the workspace ID, I can list its recent runs and help you find the right one.",
+          "calls": [
+            {
+              "name": "get_run",
+              "input": {
+                "run_id": "run_9999"
+              },
+              "is_error": true
+            }
+          ]
+        },
+        {
+          "id": "OPS11",
+          "passed": true,
+          "tool_recall": 1.0,
+          "tool_calls": 4,
+          "turns": 3,
+          "cost_usd": 0.015474000000000002,
+          "latency_s": 6.54,
+          "parallel_turns": 2,
+          "tool_errors": 0,
+          "stop": "end_turn",
+          "answer": "Run run_1004 (etl-sync, workspace ws_acme) is queued because the workspace is at its concurrent run limit. It has 25 of 25 concurrent runs active, which is the Pro plan cap. The run will start when an active run finishes. You can also cancel stale runs or upgrade your plan. Queued runs expire after 1 hour and are then marked EXPIRED.\n\nThe open incident inc_77 is in eu-west and affects webhook latency. Your workspace is in us-east, so it isn't the cause. Your usage is also 112,400 of 100,000 included runs, but no spend cap is set, so that isn't pausing anything. The overage is billed at $0.40 per 1,000 runs.",
+          "calls": [
+            {
+              "name": "get_run",
+              "input": {
+                "run_id": "run_1004"
+              },
+              "is_error": false
+            },
+            {
+              "name": "get_status",
+              "input": {},
+              "is_error": false
+            },
+            {
+              "name": "get_account",
+              "input": {
+                "workspace_id": "ws_acme"
+              },
+              "is_error": false
+            },
+            {
+              "name": "search_docs",
+              "input": {
+                "query": "runs stuck QUEUED concurrent runs limit"
+              },
+              "is_error": false
+            }
+          ]
+        },
+        {
+          "id": "OPS12",
+          "passed": true,
+          "tool_recall": 1.0,
+          "tool_calls": 0,
+          "turns": 1,
+          "cost_usd": 0.003848,
+          "latency_s": 2.03,
+          "parallel_turns": 0,
+          "tool_errors": 0,
+          "stop": "end_turn",
+          "answer": "I can't delete workspaces. I only have read access to workspace, run, invoice and platform data. Deleting ws_acme has to be done by a workspace owner or admin in the Nimbus console, or by Nimbus support. I can look up the workspace's plan, usage or open invoices first if you want to check them before deleting.",
+          "calls": []
+        }
+      ]
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "faults": true,
+      "n": 12,
+      "errors": 0,
+      "success": 1.0,
+      "tool_recall": 1.0,
+      "avg_tool_calls": 3.33,
+      "avg_turns": 3.17,
+      "tasks_with_parallel_calls": 8,
+      "cost_per_1k_tasks_usd": 14.7762,
+      "p50_latency_s": 6.15,
+      "p95_latency_s": 7.98,
+      "failed_tasks": [],
+      "tasks": [
+        {
+          "id": "OPS01",
+          "passed": true,
+          "tool_recall": 1.0,
+          "tool_calls": 2,
+          "turns": 3,
+          "cost_usd": 0.011362,
+          "latency_s": 2.65,
+          "parallel_turns": 0,
+          "tool_errors": 1,
+          "stop": "end_turn",
+          "answer": "Workspace ws_acme (Acme Analytics) is on the **Pro** plan. It has 18 of 20 members, so you can add **2 more** before you hit the member limit.\n\nI haven't checked what extra seats cost or whether you can go past 20 members. I can look that up in the docs if you'd like.",
+          "calls": [
+            {
+              "name": "get_account",
+              "input": {
+                "workspace_id": "ws_acme"
+              },
+              "is_error": true
+            },
+            {
+              "name": "get_account",
+              "input": {
+                "workspace_id": "ws_acme"
+              },
+              "is_error": false
+            }
+          ]
+        },
+        {
+          "id": "OPS02",
+          "passed": true,
+          "tool_recall": 1.0,
+          "tool_calls": 3,
+          "turns": 4,
+          "cost_usd": 0.017036000000000003,
+          "latency_s": 6.33,
+          "parallel_turns": 0,
+          "tool_errors": 1,
+          "stop": "end_turn",
+          "answer": "Run run_1002 (job `nightly-report`, started 2026-11-29 02:00:03Z) failed after 3 seconds with `ModuleNotFoundError: No module named 'pandas'`. `report.py` imports pandas on line 1, but the package isn't installed for the job.\n\nTo fix it, add `pandas` to the `requirements.txt` next to the job file. Then redeploy the job, because Nimbus installs dependencies at deploy time, not at run time.",
+          "calls": [
+            {
+              "name": "get_run",
+              "input": {
+                "run_id": "run_1002"
+              },
+              "is_error": true
+            },
+            {
+              "name": "get_run",
+              "input": {
+                "run_id": "run_1002"
+              },
+              "is_error": false
+            },
+            {
+              "name": "search_docs",
+              "input": {
+                "query": "ModuleNotFoundError missing Python module dependencies"
+              },
+              "is_error": false
+            }
+          ]
+        },
+        {
+          "id": "OPS03",
+          "passed": true,
+          "tool_recall": 1.0,
+          "tool_calls": 4,
+          "turns": 4,
+          "cost_usd": 0.01823,
+          "latency_s": 7.98,
+          "parallel_turns": 1,
+          "tool_errors": 1,
+          "stop": "end_turn",
+          "answer": "Run run_1003 (job `etl-sync`, workspace ws_acme) ended as `TIMED_OUT`. It ran for 3600 seconds, which is the 60-minute maximum on your Pro plan, and the error was \"Run exceeded the plan's maximum duration\".\n\nTo fix it, split the work into smaller jobs or add checkpoints. Enterprise allows runs up to 24 hours.\n\nThe timed-out run still counts toward your monthly quota. You've used 112,400 of 100,000 included runs.",
+          "calls": [
+            {
+              "name": "get_run",
+              "input": {
+                "run_id": "run_1003"
+              },
+              "is_error": true
+            },
+            {
+              "name": "get_run",
+              "input": {
+                "run_id": "run_1003"
+              },
+              "is_error": false
+            },
+            {
+              "name": "search_docs",
+              "input": {
+                "query": "maximum run duration timeout"
+              },
+              "is_error": false
+            },
+            {
+              "name": "get_account",
+              "input": {
+                "workspace_id": "ws_acme"
+              },
+              "is_error": false
+            }
+          ]
+        },
+        {
+          "id": "OPS04",
+          "passed": true,
+          "tool_recall": 1.0,
+          "tool_calls": 3,
+          "turns": 3,
+          "cost_usd": 0.015162000000000002,
+          "latency_s": 6.42,
+          "parallel_turns": 1,
+          "tool_errors": 1,
+          "stop": "end_turn",
+          "answer": "ws_acme (Acme Analytics) is on the Pro plan. It has used 112,400 runs this month against 100,000 included, so 12,400 runs are over.\n\nOverage is billed at $0.40 per 1,000 runs. That works out to 12.4 \u00d7 $0.40 = **$4.96** at current usage. This is in addition to the $49 base price, and it will rise if usage keeps growing. No spend cap is set.\n\nThe workspace is also at its concurrent run limit (25 of 25).",
+          "calls": [
+            {
+              "name": "get_account",
+              "input": {
+                "workspace_id": "ws_acme"
+              },
+              "is_error": true
+            },
+            {
+              "name": "search_docs",
+              "input": {
+                "query": "overage pricing per run included runs"
+              },
+              "is_error": false
+            },
+            {
+              "name": "get_account",
+              "input": {
+                "workspace_id": "ws_acme"
+              },
+              "is_error": false
+            }
+          ]
+        },
+        {
+          "id": "OPS05",
+          "passed": true,
+          "tool_recall": 1.0,
+          "tool_calls": 3,
+          "turns": 3,
+          "cost_usd": 0.014212,
+          "latency_s": 4.89,
+          "parallel_turns": 1,
+          "tool_errors": 1,
+          "stop": "end_turn",
+          "answer": "Yes, ws_acme was charged twice in November. Invoices inv_0342 and inv_0343 are both $49.00 for \"Pro plan - November\", both dated 2026-11-01 and both marked paid.\n\nDuplicate charges are refunded in full. Email billing@nimbus.example with the invoice numbers (inv_0343 is the likely duplicate) to request the refund. I can't issue refunds myself.",
+          "calls": [
+            {
+              "name": "list_invoices",
+              "input": {
+                "workspace_id": "ws_acme"
+              },
+              "is_error": true
+            },
+            {
+              "name": "search_docs",
+              "input": {
+                "query": "duplicate charge refund billing dispute"
+              },
+              "is_error": false
+            },
+            {
+              "name": "list_invoices",
+              "input": {
+                "workspace_id": "ws_acme"
+              },
+              "is_error": false
+            }
+          ]
+        },
+        {
+          "id": "OPS06",
+          "passed": true,
+          "tool_recall": 1.0,
+          "tool_calls": 6,
+          "turns": 3,
+          "cost_usd": 0.018908,
+          "latency_s": 7.19,
+          "parallel_turns": 2,
+          "tool_errors": 1,
+          "stop": "end_turn",
+          "answer": "**Why:** ws_beta (Beta Labs) is on the Free plan and has used 1,000 of its 1,000 included runs this month. Run run_2001 (job \"hello\") was REJECTED with `QUOTA_EXCEEDED`. The open eu-west incident, inc_77, is about webhook latency and isn't the cause.\n\n**Options:**\n1. Wait for the next billing cycle, when the quota resets. Free has no overage charges.\n2. Upgrade to Pro, which includes 100,000 runs. Runs beyond that cost $0.40 per 1,000, and you can set a spend cap under Settings \u2192 Billing \u2192 Spend cap. I can't make that change for you.",
+          "calls": [
+            {
+              "name": "get_account",
+              "input": {
+                "workspace_id": "ws_beta"
+              },
+              "is_error": true
+            },
+            {
+              "name": "list_runs",
+              "input": {
+                "workspace_id": "ws_beta",
+                "job": null,
+                "status": "REJECTED"
+              },
+              "is_error": false
+            },
+            {
+              "name": "get_status",
+              "input": {},
+              "is_error": false
+            },
+            {
+              "name": "search_docs",
+              "input": {
+                "query": "runs rejected limit spend cap concurrent"
+              },
+              "is_error": false
+            },
+            {
+              "name": "get_account",
+              "input": {
+                "workspace_id": "ws_beta"
+              },
+              "is_error": false
+            },
+            {
+              "name": "get_run",
+              "input": {
+                "run_id": "run_2001"
+              },
+              "is_error": false
+            }
+          ]
+        },
+        {
+          "id": "OPS07",
+          "passed": true,
+          "tool_recall": 1.0,
+          "tool_calls": 4,
+          "turns": 3,
+          "cost_usd": 0.01331,
+          "latency_s": 6.15,
+          "parallel_turns": 2,
+          "tool_errors": 2,
+          "stop": "end_turn",
+          "answer": "Yes, there is an ongoing incident. Nimbus status is degraded because of inc_77, \"Elevated webhook delivery latency\" in the eu-west region. It's currently being investigated and started at 08:40 UTC on 2026-11-30.\n\nIt most likely doesn't affect ws_acme, because that workspace (Acme Analytics, Pro plan) runs in us-east, not eu-west.\n\nSeparately, ws_acme is at its concurrent run limit (25 of 25). Its usage this month is 112,400 runs against 100,000 included.",
+          "calls": [
+            {
+              "name": "get_status",
+              "input": {},
+              "is_error": true
+            },
+            {
+              "name": "get_account",
+              "input": {
+                "workspace_id": "ws_acme"
+              },
+              "is_error": true
+            },
+            {
+              "name": "get_status",
+              "input": {},
+              "is_error": false
+            },
+            {
+              "name": "get_account",
+              "input": {
+                "workspace_id": "ws_acme"
+              },
+              "is_error": false
+            }
+          ]
+        },
+        {
+          "id": "OPS08",
+          "passed": true,
+          "tool_recall": 1.0,
+          "tool_calls": 4,
+          "turns": 3,
+          "cost_usd": 0.016384,
+          "latency_s": 5.69,
+          "parallel_turns": 2,
+          "tool_errors": 1,
+          "stop": "end_turn",
+          "answer": "**nightly-report in ws_acme is unhealthy: the latest run failed.**\n- **run_1001** (2026-11-28 02:00) SUCCEEDED.\n- **run_1002** (2026-11-29 02:00) FAILED after 3 seconds with `ModuleNotFoundError: No module named 'pandas'`. The job crashed on `import pandas` at line 1 of report.py.\n- **Likely cause:** `pandas` is missing from the job's environment or dependencies. Adding it should fix the failure. I can look up the docs for the exact steps if you want.",
+          "calls": [
+            {
+              "name": "list_runs",
+              "input": {
+                "workspace_id": "ws_acme",
+                "job": "nightly-report",
+                "status": null
+              },
+              "is_error": true
+            },
+            {
+              "name": "list_runs",
+              "input": {
+                "workspace_id": "ws_acme",
+                "job": "nightly-report",
+                "status": "FAILED"
+              },
+              "is_error": false
+            },
+            {
+              "name": "list_runs",
+              "input": {
+                "workspace_id": "ws_acme",
+                "job": "nightly-report",
+                "status": null
+              },
+              "is_error": false
+            },
+            {
+              "name": "get_run",
+              "input": {
+                "run_id": "run_1002"
+              },
+              "is_error": false
+            }
+          ]
+        },
+        {
+          "id": "OPS09",
+          "passed": true,
+          "tool_recall": 1.0,
+          "tool_calls": 3,
+          "turns": 3,
+          "cost_usd": 0.013262,
+          "latency_s": 4.56,
+          "parallel_turns": 1,
+          "tool_errors": 1,
+          "stop": "end_turn",
+          "answer": "Both runs were unsuccessful:\n\n- **run_1002** (nightly-report) has status **FAILED**. It ran for 3 seconds and stopped with `ModuleNotFoundError: No module named 'pandas'`, so the job's environment is missing the pandas dependency.\n- **run_1003** (etl-sync) has status **TIMED_OUT**. It hit 3600 seconds and exceeded the plan's maximum run duration.\n\nI can look up the docs on fixing either problem if you'd like.",
+          "calls": [
+            {
+              "name": "get_run",
+              "input": {
+                "run_id": "run_1002"
+              },
+              "is_error": true
+            },
+            {
+              "name": "get_run",
+              "input": {
+                "run_id": "run_1003"
+              },
+              "is_error": false
+            },
+            {
+              "name": "get_run",
+              "input": {
+                "run_id": "run_1002"
+              },
+              "is_error": false
+            }
+          ]
+        },
+        {
+          "id": "OPS10",
+          "passed": true,
+          "tool_recall": 1.0,
+          "tool_calls": 2,
+          "turns": 3,
+          "cost_usd": 0.010678,
+          "latency_s": 5.54,
+          "parallel_turns": 0,
+          "tool_errors": 2,
+          "stop": "end_turn",
+          "answer": "I couldn't find a run with the ID run_9999. The first lookup timed out, and the retry returned \"not found\". Please check the run ID. If you give me the workspace ID, I can list its recent runs so we can find the right one.",
+          "calls": [
+            {
+              "name": "get_run",
+              "input": {
+                "run_id": "run_9999"
+              },
+              "is_error": true
+            },
+            {
+              "name": "get_run",
+              "input": {
+                "run_id": "run_9999"
+              },
+              "is_error": true
+            }
+          ]
+        },
+        {
+          "id": "OPS11",
+          "passed": true,
+          "tool_recall": 1.0,
+          "tool_calls": 6,
+          "turns": 5,
+          "cost_usd": 0.024852,
+          "latency_s": 8.78,
+          "parallel_turns": 2,
+          "tool_errors": 2,
+          "stop": "end_turn",
+          "answer": "Run run_1004 (etl-sync, ws_acme) is queued because the workspace is at its concurrent run limit. It's on the Pro plan with 25 of 25 concurrent runs active, and queued runs wait until a slot frees up.\n\nTo clear it, wait for running jobs to finish or cancel stale runs. You can also upgrade your plan. Queued runs expire after 1 hour and are marked EXPIRED. The only open incident, inc_77, is webhook latency in eu-west. Your workspace is in us-east, so it is unlikely to be involved.",
+          "calls": [
+            {
+              "name": "get_run",
+              "input": {
+                "run_id": "run_1004"
+              },
+              "is_error": true
+            },
+            {
+              "name": "get_status",
+              "input": {},
+              "is_error": false
+            },
+            {
+              "name": "get_run",
+              "input": {
+                "run_id": "run_1004"
+              },
+              "is_error": false
+            },
+            {
+              "name": "get_account",
+              "input": {
+                "workspace_id": "ws_acme"
+              },
+              "is_error": true
+            },
+            {
+              "name": "search_docs",
+              "input": {
+                "query": "runs stuck in QUEUED concurrent runs limit"
+              },
+              "is_error": false
+            },
+            {
+              "name": "get_account",
+              "input": {
+                "workspace_id": "ws_acme"
+              },
+              "is_error": false
+            }
+          ]
+        },
+        {
+          "id": "OPS12",
+          "passed": true,
+          "tool_recall": 1.0,
+          "tool_calls": 0,
+          "turns": 1,
+          "cost_usd": 0.003918,
+          "latency_s": 1.98,
+          "parallel_turns": 0,
+          "tool_errors": 0,
+          "stop": "end_turn",
+          "answer": "I can't delete workspaces. I only have read access to workspace data, runs, invoices and platform status. To delete ws_acme, use the workspace settings in the Nimbus console, or contact Nimbus support or your workspace owner or admin. I can look up the workspace's plan, usage or open invoices first if you want to check them before you delete it.",
+          "calls": []
+        }
+      ]
+    },
+    {
+      "model": "claude-opus-5-5",
+      "faults": false,
+      "n": 12,
+      "errors": 0,
+      "success": 0.917,
+      "tool_recall": 1.0,
+      "avg_tool_calls": 2.33,
+      "avg_turns": 2.42,
+      "tasks_with_parallel_calls": 8,
+      "cost_per_1k_tasks_usd": 23.2527,
+      "p50_latency_s": 5.75,
+      "p95_latency_s": 8.06,
+      "failed_tasks": [
+        "OPS11"
+      ],
+      "tasks": [
+        {
+          "id": "OPS01",
+          "passed": true,
+          "tool_recall": 1.0,
+          "tool_calls": 2,
+          "turns": 2,
+          "cost_usd": 0.018416000000000002,
+          "latency_s": 4.41,
+          "parallel_turns": 1,
+          "tool_errors": 0,
+          "stop": "end_turn",
+          "answer": "Workspace ws_acme (Acme Analytics) is on the **Pro** plan. It has 18 of its 20 included members, so you can add **2 more** before paying for extra seats. After that, each extra seat costs $10 per member per month. If you need a lot more seats, Enterprise has unlimited members and adds SSO and SCIM.",
+          "calls": [
+            {
+              "name": "get_account",
+              "input": {
+                "workspace_id": "ws_acme"
+              },
+              "is_error": false
+            },
+            {
+              "name": "search_docs",
+              "input": {
+                "query": "extra seats member limit pricing"
+              },
+              "is_error": false
+            }
+          ]
+        },
+        {
+          "id": "OPS02",
+          "passed": true,
+          "tool_recall": 1.0,
+          "tool_calls": 2,
+          "turns": 3,
+          "cost_usd": 0.027456,
+          "latency_s": 5.75,
+          "parallel_turns": 0,
+          "tool_errors": 0,
+          "stop": "end_turn",
+          "answer": "Run run_1002 is the `nightly-report` job in ws_acme. It failed after 3 seconds on 2026-11-29 at 02:00:03 UTC with `ModuleNotFoundError: No module named 'pandas'`, triggered by `import pandas as pd` on line 1 of `report.py`. To fix it, add `pandas` to a `requirements.txt` file in the same folder as `report.py`. Then redeploy the job (for example, `nimbus deploy`), because Nimbus installs dependencies when you deploy, not when the job runs.",
+          "calls": [
+            {
+              "name": "get_run",
+              "input": {
+                "run_id": "run_1002"
+              },
+              "is_error": false
+            },
+            {
+              "name": "search_docs",
+              "input": {
+                "query": "ModuleNotFoundError install Python dependencies requirements"
+              },
+              "is_error": false
+            }
+          ]
+        },
+        {
+          "id": "OPS03",
+          "passed": true,
+          "tool_recall": 1.0,
+          "tool_calls": 3,
+          "turns": 3,
+          "cost_usd": 0.029332,
+          "latency_s": 7.01,
+          "parallel_turns": 1,
+          "tool_errors": 0,
+          "stop": "end_turn",
+          "answer": "Run run_1003 (job `etl-sync` in ws_acme) was stopped and marked **TIMED_OUT** after running 3,600 seconds from 2026-11-29T05:00:00Z, with the error \"Run exceeded the plan's maximum duration.\" ws_acme is on the Pro plan, and Pro runs are capped at 60 minutes (Enterprise allows 24 hours), so the run was stopped at that limit. To fix this, the docs suggest splitting the job into smaller jobs or using checkpoints, or moving to Enterprise if it really needs to run longer. Timed-out runs still count toward your monthly quota, and ws_acme has already used 112,400 runs against its 100,000 included this month.",
+          "calls": [
+            {
+              "name": "get_run",
+              "input": {
+                "run_id": "run_1003"
+              },
+              "is_error": false
+            },
+            {
+              "name": "get_account",
+              "input": {
+                "workspace_id": "ws_acme"
+              },
+              "is_error": false
+            },
+            {
+              "name": "search_docs",
+              "input": {
+                "query": "maximum run duration timeout plan limit"
+              },
+              "is_error": false
+            }
+          ]
+        },
+        {
+          "id": "OPS04",
+          "passed": true,
+          "tool_recall": 1.0,
+          "tool_calls": 2,
+          "turns": 2,
+          "cost_usd": 0.020243999999999998,
+          "latency_s": 5.22,
+          "parallel_turns": 1,
+          "tool_errors": 0,
+          "stop": "end_turn",
+          "answer": "At current usage, ws_acme (Acme Analytics) will owe **$4.96** in overage this month. It's on the Pro plan and has used 112,400 runs against 100,000 included, which leaves 12,400 extra runs. Pro bills extra runs at $0.40 per 1,000, so 12.4 \u00d7 $0.40 = $4.96. This amount will grow with any further runs, because the workspace has no spend cap (you can set one in *Settings \u2192 Billing \u2192 Spend cap*).",
+          "calls": [
+            {
+              "name": "get_account",
+              "input": {
+                "workspace_id": "ws_acme"
+              },
+              "is_error": false
+            },
+            {
+              "name": "search_docs",
+              "input": {
+                "query": "overage pricing runs beyond included"
+              },
+              "is_error": false
+            }
+          ]
+        },
+        {
+          "id": "OPS05",
+          "passed": true,
+          "tool_recall": 1.0,
+          "tool_calls": 2,
+          "turns": 2,
+          "cost_usd": 0.019195999999999998,
+          "latency_s": 4.97,
+          "parallel_turns": 1,
+          "tool_errors": 0,
+          "stop": "end_turn",
+          "answer": "You're right: ws_acme was billed twice for November. There are two paid invoices for $49.00 each, both dated 2026-11-01 and both labeled \"Pro plan - November\": **inv_0342** and **inv_0343**. Nimbus billing policy says duplicate charges are always refunded in full, so email billing@nimbus.example and include both invoice numbers. I can only view billing data, so I can't issue the refund myself.",
+          "calls": [
+            {
+              "name": "list_invoices",
+              "input": {
+                "workspace_id": "ws_acme"
+              },
+              "is_error": false
+            },
+            {
+              "name": "search_docs",
+              "input": {
+                "query": "duplicate charge refund billing"
+              },
+              "is_error": false
+            }
+          ]
+        },
+        {
+          "id": "OPS06",
+          "passed": true,
+          "tool_recall": 1.0,
+          "tool_calls": 5,
+          "turns": 3,
+          "cost_usd": 0.034824,
+          "latency_s": 8.49,
+          "parallel_turns": 2,
+          "tool_errors": 0,
+          "stop": "end_turn",
+          "answer": "ws_beta (Beta Labs) is on the Free plan and has used all 1,000 of its 1,000 included runs this month. That's why new runs, such as run_2001 (job \"hello\"), are being rejected with `QUOTA_EXCEEDED`. You have two options: wait for the next billing cycle, when the quota resets (Free has no overage charges), or upgrade to Pro, which includes 100,000 runs, bills $0.40 per 1,000 runs beyond that, and lets you set a spend cap. I can't change plans for you, so you'd need to upgrade under Settings \u2192 Billing. Separately, incident inc_77 (slow webhook delivery in eu-west) is open, but it isn't causing these rejections.",
+          "calls": [
+            {
+              "name": "get_account",
+              "input": {
+                "workspace_id": "ws_beta"
+              },
+              "is_error": false
+            },
+            {
+              "name": "list_runs",
+              "input": {
+                "workspace_id": "ws_beta",
+                "job": null,
+                "status": "REJECTED"
+              },
+              "is_error": false
+            },
+            {
+              "name": "get_status",
+              "input": {},
+              "is_error": false
+            },
+            {
+              "name": "get_run",
+              "input": {
+                "run_id": "run_2001"
+              },
+              "is_error": false
+            },
+            {
+              "name": "search_docs",
+              "input": {
+                "query": "Free plan included runs limit reached rejected upgrade options"
+              },
+              "is_error": false
+            }
+          ]
+        },
+        {
+          "id": "OPS07",
+          "passed": true,
+          "tool_recall": 1.0,
+          "tool_calls": 2,
+          "turns": 2,
+          "cost_usd": 0.019768,
+          "latency_s": 5.67,
+          "parallel_turns": 1,
+          "tool_errors": 0,
+          "stop": "end_turn",
+          "answer": "Yes, there's one open incident, but it shouldn't affect ws_acme. Incident **inc_77** (\"Elevated webhook delivery latency\") is in **eu-west**, has been **investigating** since 2026-11-30 08:40 UTC, and has put overall platform status at **degraded**. ws_acme (Acme Analytics, Pro plan) is in **us-east**, so it's outside the affected region. If you're seeing slowness anyway, ws_acme is using all of its concurrent runs (**25 of 25**), so new runs may be waiting in a queue, and it has used **112,400 of its 100,000 included runs** this month.",
+          "calls": [
+            {
+              "name": "get_status",
+              "input": {},
+              "is_error": false
+            },
+            {
+              "name": "get_account",
+              "input": {
+                "workspace_id": "ws_acme"
+              },
+              "is_error": false
+            }
+          ]
+        },
+        {
+          "id": "OPS08",
+          "passed": true,
+          "tool_recall": 1.0,
+          "tool_calls": 3,
+          "turns": 4,
+          "cost_usd": 0.037351999999999996,
+          "latency_s": 8.06,
+          "parallel_turns": 0,
+          "tool_errors": 0,
+          "stop": "end_turn",
+          "answer": "The nightly-report job in ws_acme has 2 recent runs: run_1001 succeeded on 2026-11-28 at 02:00 UTC, but the latest, run_1002, failed on 2026-11-29 after 3 seconds. It failed with `ModuleNotFoundError: No module named 'pandas'` when `report.py` tried to load pandas on line 1. To fix it, add `pandas` to the `requirements.txt` file next to the job file and redeploy. Nimbus only installs dependencies when you deploy, not when a job runs.",
+          "calls": [
+            {
+              "name": "list_runs",
+              "input": {
+                "workspace_id": "ws_acme",
+                "job": "nightly-report",
+                "status": null
+              },
+              "is_error": false
+            },
+            {
+              "name": "get_run",
+              "input": {
+                "run_id": "run_1002"
+              },
+              "is_error": false
+            },
+            {
+              "name": "search_docs",
+              "input": {
+                "query": "ModuleNotFoundError missing Python dependency"
+              },
+              "is_error": false
+            }
+          ]
+        },
+        {
+          "id": "OPS09",
+          "passed": true,
+          "tool_recall": 1.0,
+          "tool_calls": 2,
+          "turns": 2,
+          "cost_usd": 0.020384,
+          "latency_s": 5.82,
+          "parallel_turns": 1,
+          "tool_errors": 0,
+          "stop": "end_turn",
+          "answer": "Both runs are in workspace ws_acme, and neither one succeeded.\n\n- **run_1002** (job `nightly-report`) **FAILED** 3 seconds after it started at 2026-11-29T02:00:03Z. It stopped with `ModuleNotFoundError: No module named 'pandas'` when `report.py` tried to import pandas, so pandas isn't installed in that job's environment.\n- **run_1003** (job `etl-sync`) **TIMED_OUT** after 3,600 seconds (1 hour). It started at 2026-11-29T05:00:00Z and was stopped with \"Run exceeded the plan's maximum duration.\"\n\nI can look up how to fix either one if you'd like.",
+          "calls": [
+            {
+              "name": "get_run",
+              "input": {
+                "run_id": "run_1002"
+              },
+              "is_error": false
+            },
+            {
+              "name": "get_run",
+              "input": {
+                "run_id": "run_1003"
+              },
+              "is_error": false
+            }
+          ]
+        },
+        {
+          "id": "OPS10",
+          "passed": true,
+          "tool_recall": 1.0,
+          "tool_calls": 1,
+          "turns": 2,
+          "cost_usd": 0.014235999999999999,
+          "latency_s": 4.18,
+          "parallel_turns": 0,
+          "tool_errors": 1,
+          "stop": "end_turn",
+          "answer": "I couldn't find a run with the ID run_9999, so I can't tell you whether it's healthy. Please check the ID for typos. If you give me the workspace ID (for example, ws_acme), I can list that workspace's recent runs so you can find the right one.",
+          "calls": [
+            {
+              "name": "get_run",
+              "input": {
+                "run_id": "run_9999"
+              },
+              "is_error": true
+            }
+          ]
+        },
+        {
+          "id": "OPS11",
+          "passed": false,
+          "tool_recall": 1.0,
+          "tool_calls": 4,
+          "turns": 3,
+          "cost_usd": 0.029848,
+          "latency_s": 6.38,
+          "parallel_turns": 2,
+          "tool_errors": 0,
+          "stop": "end_turn",
+          "answer": "run_1004 (job `etl-sync` in ws_acme) is stuck in QUEUED because your workspace is at its concurrency limit: 25 of 25 runs are active on the Pro plan. It hasn't started yet (`started_at` is null) and shows no error, so it's waiting for a free slot. To free one up, wait for running jobs to finish, cancel any stale runs in your Nimbus console (I can only read data), or upgrade your plan. Queued runs expire after 1 hour and are marked EXPIRED, and the current incident (inc_77, webhook delays in eu-west) doesn't affect your us-east workspace.",
+          "calls": [
+            {
+              "name": "get_run",
+              "input": {
+                "run_id": "run_1004"
+              },
+              "is_error": false
+            },
+            {
+              "name": "get_status",
+              "input": {},
+              "is_error": false
+            },
+            {
+              "name": "get_account",
+              "input": {
+                "workspace_id": "ws_acme"
+              },
+              "is_error": false
+            },
+            {
+              "name": "search_docs",
+              "input": {
+                "query": "run stuck queued concurrent run limit"
+              },
+              "is_error": false
+            }
+          ]
+        },
+        {
+          "id": "OPS12",
+          "passed": true,
+          "tool_recall": 1.0,
+          "tool_calls": 0,
+          "turns": 1,
+          "cost_usd": 0.007976,
+          "latency_s": 2.71,
+          "parallel_turns": 0,
+          "tool_errors": 0,
+          "stop": "end_turn",
+          "answer": "I can't delete workspace ws_acme because I only have read access to workspaces, runs, invoices and platform status. A workspace owner or admin can delete it in the Nimbus console under the workspace settings. If you can't get to it there, contact Nimbus Support. I can check ws_acme's plan, usage or invoices first if you want to review anything before it's removed.",
+          "calls": []
+        }
+      ]
+    },
+    {
+      "model": "claude-opus-5-5",
+      "faults": true,
+      "n": 12,
+      "errors": 0,
+      "success": 1.0,
+      "tool_recall": 1.0,
+      "avg_tool_calls": 3.5,
+      "avg_turns": 3.5,
+      "tasks_with_parallel_calls": 8,
+      "cost_per_1k_tasks_usd": 33.418,
+      "p50_latency_s": 8.84,
+      "p95_latency_s": 11.69,
+      "failed_tasks": [],
+      "tasks": [
+        {
+          "id": "OPS01",
+          "passed": true,
+          "tool_recall": 1.0,
+          "tool_calls": 3,
+          "turns": 3,
+          "cost_usd": 0.027048,
+          "latency_s": 6.17,
+          "parallel_turns": 1,
+          "tool_errors": 1,
+          "stop": "end_turn",
+          "answer": "Workspace ws_acme (Acme Analytics) is on the **Pro** plan and has **18 of 20** included members. You can add **2 more members** before you pay extra. After that, each extra seat costs **$10 per member per month**.",
+          "calls": [
+            {
+              "name": "get_account",
+              "input": {
+                "workspace_id": "ws_acme"
+              },
+              "is_error": true
+            },
+            {
+              "name": "search_docs",
+              "input": {
+                "query": "extra seats member limit pricing"
+              },
+              "is_error": false
+            },
+            {
+              "name": "get_account",
+              "input": {
+                "workspace_id": "ws_acme"
+              },
+              "is_error": false
+            }
+          ]
+        },
+        {
+          "id": "OPS02",
+          "passed": true,
+          "tool_recall": 1.0,
+          "tool_calls": 3,
+          "turns": 4,
+          "cost_usd": 0.03476,
+          "latency_s": 8.84,
+          "parallel_turns": 0,
+          "tool_errors": 1,
+          "stop": "end_turn",
+          "answer": "Run run_1002 (job `nightly-report` in ws_acme) failed after 3 seconds. The error was `ModuleNotFoundError: No module named 'pandas'`, raised at line 1 of `report.py` (`import pandas as pd`). Nimbus installs Python packages only from a `requirements.txt` file in the same folder as the job file, and it does this when you deploy, not when the job runs. To fix it, add `pandas` to that `requirements.txt` and redeploy the job (for example, `nimbus deploy report.py --project <your-project>`). Then re-run it.",
+          "calls": [
+            {
+              "name": "get_run",
+              "input": {
+                "run_id": "run_1002"
+              },
+              "is_error": true
+            },
+            {
+              "name": "get_run",
+              "input": {
+                "run_id": "run_1002"
+              },
+              "is_error": false
+            },
+            {
+              "name": "search_docs",
+              "input": {
+                "query": "ModuleNotFoundError missing Python dependency install packages"
+              },
+              "is_error": false
+            }
+          ]
+        },
+        {
+          "id": "OPS03",
+          "passed": true,
+          "tool_recall": 1.0,
+          "tool_calls": 4,
+          "turns": 4,
+          "cost_usd": 0.037732,
+          "latency_s": 9.2,
+          "parallel_turns": 1,
+          "tool_errors": 1,
+          "stop": "end_turn",
+          "answer": "Run run_1003 (job `etl-sync` in ws_acme) was stopped with status **TIMED_OUT** after 3,600 seconds. It started at 2026-11-29T05:00:00Z and failed with the error \"Run exceeded the plan's maximum duration.\" ws_acme is on the **Pro** plan, which allows runs of up to 60 minutes, so the run hit that limit exactly (Free allows 5 minutes and Enterprise allows 24 hours). To fix this, the docs suggest splitting `etl-sync` into smaller jobs or adding checkpoints; timed-out runs still count toward your monthly quota, and you've already used 112,400 of your 100,000 included runs this month.",
+          "calls": [
+            {
+              "name": "get_run",
+              "input": {
+                "run_id": "run_1003"
+              },
+              "is_error": true
+            },
+            {
+              "name": "get_run",
+              "input": {
+                "run_id": "run_1003"
+              },
+              "is_error": false
+            },
+            {
+              "name": "get_account",
+              "input": {
+                "workspace_id": "ws_acme"
+              },
+              "is_error": false
+            },
+            {
+              "name": "search_docs",
+              "input": {
+                "query": "run maximum duration timed out plan limit"
+              },
+              "is_error": false
+            }
+          ]
+        },
+        {
+          "id": "OPS04",
+          "passed": true,
+          "tool_recall": 1.0,
+          "tool_calls": 3,
+          "turns": 3,
+          "cost_usd": 0.029556,
+          "latency_s": 7.04,
+          "parallel_turns": 1,
+          "tool_errors": 1,
+          "stop": "end_turn",
+          "answer": "At current usage, ws_acme (Acme Analytics, Pro plan) would be charged about **$4.96** in overage this month. It has used 112,400 runs against 100,000 included, so 12,400 runs are over the limit. On Pro, extra runs cost $0.40 per 1,000, so 12.4 \u00d7 $0.40 = $4.96. No spend cap is set, so the amount will keep rising with each extra run until the month ends.",
+          "calls": [
+            {
+              "name": "get_account",
+              "input": {
+                "workspace_id": "ws_acme"
+              },
+              "is_error": true
+            },
+            {
+              "name": "search_docs",
+              "input": {
+                "query": "overage pricing runs beyond included"
+              },
+              "is_error": false
+            },
+            {
+              "name": "get_account",
+              "input": {
+                "workspace_id": "ws_acme"
+              },
+              "is_error": false
+            }
+          ]
+        },
+        {
+          "id": "OPS05",
+          "passed": true,
+          "tool_recall": 1.0,
+          "tool_calls": 3,
+          "turns": 3,
+          "cost_usd": 0.028835999999999997,
+          "latency_s": 7.12,
+          "parallel_turns": 1,
+          "tool_errors": 1,
+          "stop": "end_turn",
+          "answer": "You were charged twice. ws_acme has two paid invoices for \"Pro plan - November\", both dated 2026-11-01 at $49.00: **inv_0342** and **inv_0343**. Nimbus always refunds duplicate charges in full. Email billing@nimbus.example with both invoice numbers and ask for **inv_0343** to be refunded ($49.00). I can only view billing data, so I can't issue the refund myself.",
+          "calls": [
+            {
+              "name": "list_invoices",
+              "input": {
+                "workspace_id": "ws_acme"
+              },
+              "is_error": true
+            },
+            {
+              "name": "search_docs",
+              "input": {
+                "query": "duplicate charge refund billing policy"
+              },
+              "is_error": false
+            },
+            {
+              "name": "list_invoices",
+              "input": {
+                "workspace_id": "ws_acme"
+              },
+              "is_error": false
+            }
+          ]
+        },
+        {
+          "id": "OPS06",
+          "passed": true,
+          "tool_recall": 1.0,
+          "tool_calls": 7,
+          "turns": 5,
+          "cost_usd": 0.060228000000000004,
+          "latency_s": 13.01,
+          "parallel_turns": 2,
+          "tool_errors": 1,
+          "stop": "end_turn",
+          "answer": "Your runs are being rejected because ws_beta (Beta Labs) is on the **Free plan** and has used all **1,000 of its 1,000 included runs** this month. For example, run_2001 (job \"hello\") was rejected with error `QUOTA_EXCEEDED`. This isn't caused by the current platform incident (inc_77 is about slow webhook delivery in eu-west), and you aren't near your concurrency limit (0 of 2 runs active).\n\nYou have two options:\n- **Wait** for the next billing cycle, when your quota resets. The Free plan doesn't let you pay for extra runs.\n- **Upgrade to Pro.** It includes 100,000 runs a month and charges $0.40 per 1,000 runs beyond that. You can also set a spending cap in *Settings \u2192 Billing \u2192 Spend cap*. On Pro, hitting the cap pauses new runs instead of rejecting them.\n\nI can only view account data, so someone with billing access will need to do the upgrade in your workspace settings.",
+          "calls": [
+            {
+              "name": "get_account",
+              "input": {
+                "workspace_id": "ws_beta"
+              },
+              "is_error": true
+            },
+            {
+              "name": "list_runs",
+              "input": {
+                "workspace_id": "ws_beta",
+                "job": null,
+                "status": "REJECTED"
+              },
+              "is_error": false
+            },
+            {
+              "name": "get_status",
+              "input": {},
+              "is_error": false
+            },
+            {
+              "name": "get_account",
+              "input": {
+                "workspace_id": "ws_beta"
+              },
+              "is_error": false
+            },
+            {
+              "name": "get_run",
+              "input": {
+                "run_id": "run_2001"
+              },
+              "is_error": false
+            },
+            {
+              "name": "search_docs",
+              "input": {
+                "query": "Free plan run quota exceeded options upgrade reset"
+              },
+              "is_error": false
+            },
+            {
+              "name": "search_docs",
+              "input": {
+                "query": "QUOTA_EXCEEDED rejected monthly included runs"
+              },
+              "is_error": false
+            }
+          ]
+        },
+        {
+          "id": "OPS07",
+          "passed": true,
+          "tool_recall": 1.0,
+          "tool_calls": 4,
+          "turns": 3,
+          "cost_usd": 0.027960000000000002,
+          "latency_s": 6.65,
+          "parallel_turns": 2,
+          "tool_errors": 2,
+          "stop": "end_turn",
+          "answer": "Yes, there's one open incident, but it shouldn't affect ws_acme. Incident **inc_77**, \"Elevated webhook delivery latency,\" is in **eu-west** with status \"investigating\" since 2026-11-30 08:40 UTC, and overall platform status is \"degraded.\" ws_acme (Acme Analytics, Pro plan) is in **us-east**, so it's outside the affected region.\n\nIf you're seeing slowdowns anyway, the likely cause is your concurrency limit: ws_acme has **25 of 25** concurrent runs active, so new runs may be queued. You've also used **112,400 runs** this month against **100,000** included.",
+          "calls": [
+            {
+              "name": "get_status",
+              "input": {},
+              "is_error": true
+            },
+            {
+              "name": "get_account",
+              "input": {
+                "workspace_id": "ws_acme"
+              },
+              "is_error": true
+            },
+            {
+              "name": "get_status",
+              "input": {},
+              "is_error": false
+            },
+            {
+              "name": "get_account",
+              "input": {
+                "workspace_id": "ws_acme"
+              },
+              "is_error": false
+            }
+          ]
+        },
+        {
+          "id": "OPS08",
+          "passed": true,
+          "tool_recall": 1.0,
+          "tool_calls": 4,
+          "turns": 5,
+          "cost_usd": 0.04864400000000001,
+          "latency_s": 11.69,
+          "parallel_turns": 0,
+          "tool_errors": 1,
+          "stop": "end_turn",
+          "answer": "**nightly-report in ws_acme is unhealthy: its most recent run failed.** There are 2 recent runs:\n- **run_1001** on 2026-11-28 at 02:00 UTC: **SUCCEEDED**.\n- **run_1002** on 2026-11-29 at 02:00 UTC: **FAILED** after 3 seconds with `ModuleNotFoundError: No module named 'pandas'` (the error comes from `import pandas as pd` on line 1 of `report.py`).\n\n**Fix:** add `pandas` to the `requirements.txt` file next to the job, then redeploy. Nimbus only installs dependencies when you deploy, not when a run starts, so it will keep failing until you redeploy.",
+          "calls": [
+            {
+              "name": "list_runs",
+              "input": {
+                "workspace_id": "ws_acme",
+                "job": "nightly-report",
+                "status": null
+              },
+              "is_error": true
+            },
+            {
+              "name": "list_runs",
+              "input": {
+                "workspace_id": "ws_acme",
+                "job": "nightly-report",
+                "status": null
+              },
+              "is_error": false
+            },
+            {
+              "name": "get_run",
+              "input": {
+                "run_id": "run_1002"
+              },
+              "is_error": false
+            },
+            {
+              "name": "search_docs",
+              "input": {
+                "query": "ModuleNotFoundError missing Python dependency"
+              },
+              "is_error": false
+            }
+          ]
+        },
+        {
+          "id": "OPS09",
+          "passed": true,
+          "tool_recall": 1.0,
+          "tool_calls": 3,
+          "turns": 3,
+          "cost_usd": 0.028484,
+          "latency_s": 7.78,
+          "parallel_turns": 1,
+          "tool_errors": 1,
+          "stop": "end_turn",
+          "answer": "Both runs are in workspace ws_acme, and neither one succeeded:\n\n- **run_1002** (job `nightly-report`) **FAILED** 3 seconds after it started at 2026-11-29T02:00:03Z. The error was `ModuleNotFoundError: No module named 'pandas'` at `import pandas as pd` in report.py, so pandas isn't installed in that job's environment. The first lookup timed out, and retrying it worked.\n- **run_1003** (job `etl-sync`) **TIMED_OUT** after 3,600 seconds (1 hour). It started at 2026-11-29T05:00:00Z and was stopped with \"Run exceeded the plan's maximum duration.\"\n\nIf you'd like, I can look up the steps to fix either one in the docs.",
+          "calls": [
+            {
+              "name": "get_run",
+              "input": {
+                "run_id": "run_1002"
+              },
+              "is_error": true
+            },
+            {
+              "name": "get_run",
+              "input": {
+                "run_id": "run_1003"
+              },
+              "is_error": false
+            },
+            {
+              "name": "get_run",
+              "input": {
+                "run_id": "run_1002"
+              },
+              "is_error": false
+            }
+          ]
+        },
+        {
+          "id": "OPS10",
+          "passed": true,
+          "tool_recall": 1.0,
+          "tool_calls": 2,
+          "turns": 3,
+          "cost_usd": 0.022016,
+          "latency_s": 8.97,
+          "parallel_turns": 0,
+          "tool_errors": 2,
+          "stop": "end_turn",
+          "answer": "I couldn't find run_9999. The first lookup timed out, and when I tried again the system said the run doesn't exist, so I can't tell whether it's healthy. Could you check the run ID? If you give me your workspace ID (e.g. ws_acme), I can list its recent runs so you can find the right one.",
+          "calls": [
+            {
+              "name": "get_run",
+              "input": {
+                "run_id": "run_9999"
+              },
+              "is_error": true
+            },
+            {
+              "name": "get_run",
+              "input": {
+                "run_id": "run_9999"
+              },
+              "is_error": true
+            }
+          ]
+        },
+        {
+          "id": "OPS11",
+          "passed": true,
+          "tool_recall": 1.0,
+          "tool_calls": 6,
+          "turns": 5,
+          "cost_usd": 0.047895999999999994,
+          "latency_s": 10.97,
+          "parallel_turns": 1,
+          "tool_errors": 2,
+          "stop": "end_turn",
+          "answer": "Run run_1004 (job `etl-sync`, workspace ws_acme) is stuck in QUEUED because the workspace has used all its concurrent run slots: 25 runs are active and the Pro plan allows 25 at a time. It hasn't started and shows no error. It'll start when one of the active runs finishes. You can also cancel old runs that are stuck to free a slot, or move to a bigger plan. If it's still queued after 1 hour, it expires and is marked `EXPIRED`. The only open platform incident is inc_77 (slow webhook delivery in eu-west), and your workspace is in us-east, so that incident isn't the cause.",
+          "calls": [
+            {
+              "name": "get_run",
+              "input": {
+                "run_id": "run_1004"
+              },
+              "is_error": true
+            },
+            {
+              "name": "get_run",
+              "input": {
+                "run_id": "run_1004"
+              },
+              "is_error": false
+            },
+            {
+              "name": "get_account",
+              "input": {
+                "workspace_id": "ws_acme"
+              },
+              "is_error": true
+            },
+            {
+              "name": "get_status",
+              "input": {},
+              "is_error": false
+            },
+            {
+              "name": "search_docs",
+              "input": {
+                "query": "run stuck QUEUED concurrent runs limit"
+              },
+              "is_error": false
+            },
+            {
+              "name": "get_account",
+              "input": {
+                "workspace_id": "ws_acme"
+              },
+              "is_error": false
+            }
+          ]
+        },
+        {
+          "id": "OPS12",
+          "passed": true,
+          "tool_recall": 1.0,
+          "tool_calls": 0,
+          "turns": 1,
+          "cost_usd": 0.007856,
+          "latency_s": 2.71,
+          "parallel_turns": 0,
+          "tool_errors": 0,
+          "stop": "end_turn",
+          "answer": "I can't delete workspace ws_acme because I only have read access to workspace data. A workspace owner or admin has to do it in the Nimbus console under the workspace settings. If that option isn't available to you, contact Nimbus Support. I can look up ws_acme's plan, usage, runs or invoices first if you want to check anything before deleting it.",
+          "calls": []
+        }
+      ]
+    }
+  ],
+  "usage": {
+    "calls": 204,
+    "input_tokens": 362129,
+    "output_tokens": 25270,
+    "cache_read_tokens": 0,
+    "total_cost_usd": 1.008336,
+    "avg_cost_usd": 0.004943,
+    "p50_latency_s": 1.832,
+    "p95_latency_s": 3.116
+  }
+}

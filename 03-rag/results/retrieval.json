@@ -52,6 +52,20 @@
       ]
     },
     {
+      "chunking": "fixed-120",
+      "chunks": 24,
+      "avg_words": 101,
+      "retriever": "hybrid+rerank",
+      "recall@1": 0.909,
+      "recall@3": 0.97,
+      "recall@5": 0.97,
+      "mrr": 0.939,
+      "ms_per_query": 1071.8,
+      "misses@5": [
+        "Q06"
+      ]
+    },
+    {
       "chunking": "fixed-40",
       "chunks": 68,
       "avg_words": 38,
@@ -109,6 +123,24 @@
       ]
     },
     {
+      "chunking": "fixed-40",
+      "chunks": 68,
+      "avg_words": 38,
+      "retriever": "hybrid+rerank",
+      "recall@1": 0.818,
+      "recall@3": 0.848,
+      "recall@5": 0.848,
+      "mrr": 0.833,
+      "ms_per_query": 938.0,
+      "misses@5": [
+        "Q01",
+        "Q02",
+        "Q06",
+        "Q09",
+        "Q28"
+      ]
+    },
+    {
       "chunking": "heading",
       "chunks": 54,
       "avg_words": 36,
@@ -117,7 +149,7 @@
       "recall@3": 0.788,
       "recall@5": 0.909,
       "mrr": 0.79,
-      "ms_per_query": 0.0,
+      "ms_per_query": 0.1,
       "misses@5": [
         "Q02",
         "Q09",
@@ -133,7 +165,7 @@
       "recall@3": 0.788,
       "recall@5": 0.818,
       "mrr": 0.752,
-      "ms_per_query": 0.0,
+      "ms_per_query": 0.1,
       "misses@5": [
         "Q02",
         "Q04",
@@ -152,13 +184,38 @@
       "recall@3": 0.788,
       "recall@5": 0.879,
       "mrr": 0.787,
-      "ms_per_query": 0.1,
+      "ms_per_query": 0.2,
       "misses@5": [
         "Q02",
         "Q09",
         "Q23",
         "Q28"
       ]
+    },
+    {
+      "chunking": "heading",
+      "chunks": 54,
+      "avg_words": 36,
+      "retriever": "hybrid+rerank",
+      "recall@1": 0.939,
+      "recall@3": 0.939,
+      "recall@5": 0.939,
+      "mrr": 0.939,
+      "ms_per_query": 941.9,
+      "misses@5": [
+        "Q09",
+        "Q28"
+      ]
     }
-  ]
+  ],
+  "usage": {
+    "calls": 99,
+    "input_tokens": 179343,
+    "output_tokens": 3339,
+    "cache_read_tokens": 0,
+    "total_cost_usd": 0.019604,
+    "avg_cost_usd": 0.000198,
+    "p50_latency_s": 1.116,
+    "p95_latency_s": 1.276
+  }
 }

@@ -1,6 +1,6 @@
 # Project 1: Prompt Engineering — Ticket Triage
 
-> **Status:** 🧪 code complete, offline tests passing · live results pending (`make p1`)
+> **Status:** ✅ code complete, offline tests passing · live results measured (`make p1`, 40 tickets, effort `low`)
 
 **Question this project answers:** *how much do prompt design and model choice actually change quality, cost and latency, and how would you know?*
 
@@ -41,13 +41,28 @@ pytest 01-prompt-engineering                                               # off
 
 ## Results
 
-_Pending the first live run. This table will hold measured numbers only._
+Measured with `make p1`: 3 variants × 3 tiers × 40 tickets, 0 errors. Total spend for the grid: **$1.14**.
 
 | Variant | Model | Category | Priority | Sentiment | All 3 exact | $ / 1K tickets | p50 s | p95 s |
 |---|---|---|---|---|---|---|---|---|
-| | | | | | | | | |
+| naive | claude-haiku-5-5 | 90% | 72.5% | 92.5% | 57.5% | $0.10 | 1.34 | 1.73 |
+| guided | claude-haiku-5-5 | 100% | 82.5% | 80% | 62.5% | $0.16 | 1.0 | 1.69 |
+| few_shot | claude-haiku-5-5 | 100% | 77.5% | 82.5% | 62.5% | $0.22 | 1.35 | 1.58 |
+| naive | claude-sonnet-5-5 | 92.5% | 77.5% | 87.5% | 67.5% | $2.00 | 1.92 | 2.29 |
+| guided | claude-sonnet-5-5 | 100% | 77.5% | 82.5% | 60% | $3.15 | 1.34 | 1.94 |
+| few_shot | claude-sonnet-5-5 | 100% | 82.5% | 77.5% | 65% | $4.36 | 1.79 | 1.96 |
+| naive | claude-opus-5-5 | 92.5% | 77.5% | 87.5% | 65% | $3.81 | 1.71 | 1.9 |
+| guided | claude-opus-5-5 | 100% | 72.5% | 77.5% | 55% | $6.08 | 1.18 | 1.91 |
+| few_shot | claude-opus-5-5 | 100% | 70% | 82.5% | 57.5% | $8.52 | 0.98 | 1.2 |
 
 **Reading guide:** priority is usually the hardest field, because it is the most subjective. The label noise in that column is itself a finding: if two humans would disagree, no prompt will reach 100%.
+
+**What the numbers say** (n = 40, so one ticket is 2.5 points; read gaps under ~5 points, i.e. 2 tickets, as noise):
+- **The tiers are close.** Exact match runs from 55% (22/40, Opus guided) to 67.5% (27/40, Sonnet naive). The top five cells (Sonnet naive 67.5%, Sonnet few-shot 65%, Opus naive 65%, Haiku guided and few-shot 62.5%) sit within 2 tickets of each other. Cost across the grid varies 82×: $0.10 to $8.52 per 1K tickets.
+- **The biggest model did not win.** Opus never beat Sonnet on exact match, at any prompt, and costs 1.9–2× more per ticket. Its guided cell is the lowest in the grid.
+- **Guidance trades sentiment for category.** Guided and few-shot prompts lift category to 100% on every tier (naive: 90–92.5%) but lower sentiment on every tier (naive 87.5–92.5% → guided 77.5–82.5%). The net effect on exact match is within noise. The likely reason is that the guided prompt's sentiment definitions disagree with how the tickets were labeled; that is the next prompt fix to test.
+- **Few-shot did not earn its tokens.** Compared with guided, it adds 35–40% to the cost per ticket and changes exact match by 0 to +2 tickets.
+- **Priority is the hard field**, at 70–82.5% across all nine cells. All p95 latencies are under 2.3 s.
 
 ---
 
@@ -56,8 +71,8 @@ _Pending the first live run. This table will hold measured numbers only._
 ### 1. Decisions and trade-offs
 | Decision | Options | Choice | Why |
 |---|---|---|---|
-| Model tier | Haiku / Sonnet / Opus | _after results_ | Pick the cheapest tier within ~2 points of the best exact-match score |
-| Prompt style | naive / guided / few-shot | _after results_ | Few-shot adds input tokens on every call; it must earn its cost |
+| Model tier | Haiku / Sonnet / Opus | **Sonnet** | Best exact match (67.5%, 27/40) at $2.00 / 1K tickets. Opus scored no higher with any prompt at 1.9–2× the cost. Haiku guided reached 62.5% at $0.16 / 1K: 2 tickets behind, which misses the ~2-point rule on this run but is at the noise line for n = 40. At 12× cheaper, it is the first thing to re-test on a larger labeled set |
+| Prompt style | naive / guided / few-shot | **Naive** (with Sonnet) | Best exact match on Sonnet and Opus, and the shortest prompt. Few-shot added 35–40% cost per ticket for 0 to +2 tickets over guided. If category alone drives routing, guided's definitions reach 100% category on every tier, but fix its sentiment definitions first |
 | Output format | free text + parsing / structured outputs | Structured outputs | Removes a whole class of production bugs at no extra cost |
 | Build vs buy | Custom triage / helpdesk vendor's built-in AI | Custom when labels and routing are company-specific; buy when generic "urgent / not urgent" is enough |
 

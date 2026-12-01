@@ -1,0 +1,1202 @@
+{
+  "rows": [
+    {
+      "n": 40,
+      "errors": 0,
+      "category_acc": 0.9,
+      "priority_acc": 0.725,
+      "sentiment_acc": 0.925,
+      "exact_match": 0.575,
+      "category_confusions": [
+        {
+          "gold": "account",
+          "pred": "billing",
+          "count": 1
+        },
+        {
+          "gold": "account",
+          "pred": "security",
+          "count": 1
+        },
+        {
+          "gold": "security",
+          "pred": "technical",
+          "count": 1
+        },
+        {
+          "gold": "feature_request",
+          "pred": "technical",
+          "count": 1
+        }
+      ],
+      "variant": "naive",
+      "model": "claude-haiku-5-5",
+      "effort": "low",
+      "cost_per_1k_tickets_usd": 0.1034,
+      "p50_latency_s": 1.34,
+      "p95_latency_s": 1.73,
+      "failures": [],
+      "misses": [
+        {
+          "ticket_id": "T001",
+          "reasoning": "The customer reports a duplicate $49 charge and asks for a refund, which is a billing issue; it is a clear but non-urgent problem with a neutral-to-mildly-negative tone.",
+          "category": "billing",
+          "priority": "medium",
+          "sentiment": "negative"
+        },
+        {
+          "ticket_id": "T003",
+          "reasoning": "The customer asks how to add a VAT number to invoices, which is a billing-related request with a moderate deadline and a neutral, matter-of-fact tone.",
+          "category": "billing",
+          "priority": "medium",
+          "sentiment": "neutral"
+        },
+        {
+          "ticket_id": "T006",
+          "reasoning": "The customer is asking about the cost of exceeding usage limits on their Pro plan, which is a billing question; it is a neutral pricing inquiry with no urgency or complaint.",
+          "category": "billing",
+          "priority": "low",
+          "sentiment": "neutral"
+        },
+        {
+          "ticket_id": "T007",
+          "reasoning": "The customer asks about changing payment terms to Net 30 invoicing, which is a billing matter with a routine, non-urgent request and a neutral tone.",
+          "category": "billing",
+          "priority": "low",
+          "sentiment": "neutral"
+        },
+        {
+          "ticket_id": "T012",
+          "reasoning": "Webhook delivery failure is a technical issue; no billing, account, or security concern. Two days of missed run.failed events with a failing endpoint suggests high business impact, and the tone is factual rather than angry.",
+          "category": "technical",
+          "priority": "high",
+          "sentiment": "neutral"
+        },
+        {
+          "ticket_id": "T015",
+          "reasoning": "The ticket reports a deploy failure caused by an image size limit, which is a technical issue with a blocking but non-critical impact and a neutral tone.",
+          "category": "technical",
+          "priority": "high",
+          "sentiment": "neutral"
+        },
+        {
+          "ticket_id": "T016",
+          "reasoning": "The customer reports an environment variable not being visible to a running job, which is a technical configuration issue with no urgency or strong emotion stated.",
+          "category": "technical",
+          "priority": "medium",
+          "sentiment": "neutral"
+        },
+        {
+          "ticket_id": "T017",
+          "reasoning": "The customer reports the CLI showing an expired token and asks how to fix it, which is a technical auth issue with moderate urgency and a neutral, matter-of-fact tone.",
+          "category": "technical",
+          "priority": "medium",
+          "sentiment": "neutral"
+        },
+        {
+          "ticket_id": "T018",
+          "reasoning": "The customer wants to migrate an existing project to a different region, which is a technical infrastructure question with no urgency or emotional language.",
+          "category": "technical",
+          "priority": "low",
+          "sentiment": "neutral"
+        },
+        {
+          "ticket_id": "T022",
+          "reasoning": "This is a routine account administration request about transferring workspace ownership, with no urgency or negative emotion expressed.",
+          "category": "account",
+          "priority": "low",
+          "sentiment": "neutral"
+        },
+        {
+          "ticket_id": "T025",
+          "reasoning": "The customer asks about downgrading a paid plan and the effect on their members, which is a billing question with neutral tone and no urgency.",
+          "category": "billing",
+          "priority": "low",
+          "sentiment": "neutral"
+        },
+        {
+          "ticket_id": "T026",
+          "reasoning": "The customer asks whether they can require two-factor authentication for all workspace members, which is a question about a security feature with no urgency or negative tone.",
+          "category": "security",
+          "priority": "low",
+          "sentiment": "neutral"
+        },
+        {
+          "ticket_id": "T033",
+          "reasoning": "The customer reports a potential IDOR vulnerability exposing other workspaces' logs, which is a security issue with data exposure risk, so it is high priority, while the tone is neutral and asks a procedural question.",
+          "category": "security",
+          "priority": "high",
+          "sentiment": "neutral"
+        },
+        {
+          "ticket_id": "T035",
+          "reasoning": "This is a security review question about encryption at rest, which is a informational inquiry rather than an active incident, so priority is medium and sentiment is neutral.",
+          "category": "security",
+          "priority": "medium",
+          "sentiment": "neutral"
+        },
+        {
+          "ticket_id": "T036",
+          "reasoning": "This is a technical integration problem (webhook HMAC signature verification failing on every request) with a neutral, question-form tone and no sign of an outage or security breach, so medium priority fits.",
+          "category": "technical",
+          "priority": "medium",
+          "sentiment": "neutral"
+        },
+        {
+          "ticket_id": "T039",
+          "reasoning": "The customer needs a SOC 2 report for an audit and a renewal deadline next week, which is a compliance documentation request tied to a time-sensitive Enterprise renewal, so it fits account or security; the request is neutral in tone with a clear deadline driving high priority.",
+          "category": "security",
+          "priority": "high",
+          "sentiment": "neutral"
+        },
+        {
+          "ticket_id": "T040",
+          "reasoning": "The ticket is a positive compliment about the new CLI with no problem or request, so it fits best under technical with low priority and positive sentiment.",
+          "category": "technical",
+          "priority": "low",
+          "sentiment": "positive"
+        }
+      ]
+    },
+    {
+      "n": 40,
+      "errors": 0,
+      "category_acc": 1.0,
+      "priority_acc": 0.825,
+      "sentiment_acc": 0.8,
+      "exact_match": 0.625,
+      "category_confusions": [],
+      "variant": "guided",
+      "model": "claude-haiku-5-5",
+      "effort": "low",
+      "cost_per_1k_tickets_usd": 0.1616,
+      "p50_latency_s": 1.0,
+      "p95_latency_s": 1.69,
+      "failures": [],
+      "misses": [
+        {
+          "ticket_id": "T001",
+          "reasoning": "The customer asks for a refund of a duplicate charge, so the ask is billing; money was charged incorrectly, which makes it high priority, and the tone is factual rather than angry, so neutral.",
+          "category": "billing",
+          "priority": "high",
+          "sentiment": "neutral"
+        },
+        {
+          "ticket_id": "T003",
+          "reasoning": "Customer asks how to add a VAT number to invoices, a billing task with a workaround and no deadline today, so medium priority; the tone is a neutral question.",
+          "category": "billing",
+          "priority": "medium",
+          "sentiment": "neutral"
+        },
+        {
+          "ticket_id": "T004",
+          "reasoning": "The customer's ask is about payment failure and a card update tied to a plan/workspace downgrade, so billing; production jobs stopped, which is a core workflow blocked but no security exposure, so high; the tone is urgent and demanding, so negative.",
+          "category": "billing",
+          "priority": "high",
+          "sentiment": "negative"
+        },
+        {
+          "ticket_id": "T006",
+          "reasoning": "The customer is asking a factual pricing question about projected overage costs on the Pro plan, which is a billing request with no urgency or exposure.",
+          "category": "billing",
+          "priority": "low",
+          "sentiment": "neutral"
+        },
+        {
+          "ticket_id": "T007",
+          "reasoning": "The customer asks about changing payment terms to Net 30 invoicing, which is a billing request with no urgency or exposure, and the tone is neutral.",
+          "category": "billing",
+          "priority": "low",
+          "sentiment": "neutral"
+        },
+        {
+          "ticket_id": "T009",
+          "reasoning": "Customer reports runs stuck in queued since morning, a technical job-execution problem; production impact is significant but no active exposure, and the tone is factual rather than angry.",
+          "category": "technical",
+          "priority": "high",
+          "sentiment": "neutral"
+        },
+        {
+          "ticket_id": "T012",
+          "reasoning": "The customer reports webhook delivery failing for two days, which is a technical issue blocking a core workflow without any security exposure, stated factually.",
+          "category": "technical",
+          "priority": "high",
+          "sentiment": "neutral"
+        },
+        {
+          "ticket_id": "T014",
+          "reasoning": "Production runs are failing for all jobs since 10:05 UTC with customers affected, which is a technical outage that is urgent; the tone is urgent but factual, not hostile.",
+          "category": "technical",
+          "priority": "urgent",
+          "sentiment": "neutral"
+        },
+        {
+          "ticket_id": "T016",
+          "reasoning": "Customer reports a job seeing an empty env var, a technical runtime issue with no exposure or outage stated, so medium priority with a neutral factual tone.",
+          "category": "technical",
+          "priority": "medium",
+          "sentiment": "neutral"
+        },
+        {
+          "ticket_id": "T018",
+          "reasoning": "The customer asks how to move an existing project to a different region, which is a how-to question about regions handled by the technical team, with no outage or exposure, so low priority and neutral tone.",
+          "category": "technical",
+          "priority": "low",
+          "sentiment": "neutral"
+        },
+        {
+          "ticket_id": "T022",
+          "reasoning": "The customer asks how to transfer workspace ownership, which is an account matter with no outage, lockout, or exposure, and the tone is factual.",
+          "category": "account",
+          "priority": "low",
+          "sentiment": "neutral"
+        },
+        {
+          "ticket_id": "T023",
+          "reasoning": "Customer is locked out of a workspace they own due to lost 2FA device, which is an account access issue and a lockout, so high priority; the report is factual with no anger, so neutral.",
+          "category": "account",
+          "priority": "high",
+          "sentiment": "neutral"
+        },
+        {
+          "ticket_id": "T032",
+          "reasoning": "Leaked live admin API key is an active security exposure, so it is security and urgent; the tone is a calm factual report with a question, so neutral.",
+          "category": "security",
+          "priority": "urgent",
+          "sentiment": "neutral"
+        },
+        {
+          "ticket_id": "T036",
+          "reasoning": "The customer asks whether their HMAC signature verification is wrong; signature verification is a security-category item per the rules, and it is a factual question with a workaround-type blocker, so priority is medium and tone is neutral.",
+          "category": "security",
+          "priority": "medium",
+          "sentiment": "neutral"
+        },
+        {
+          "ticket_id": "T037",
+          "reasoning": "A trigger URL exposed in a public log is an exposed secret that could let anyone invoke the job, so it is security and urgent; the tone is factual, so neutral.",
+          "category": "security",
+          "priority": "urgent",
+          "sentiment": "neutral"
+        }
+      ]
+    },
+    {
+      "n": 40,
+      "errors": 0,
+      "category_acc": 1.0,
+      "priority_acc": 0.775,
+      "sentiment_acc": 0.825,
+      "exact_match": 0.625,
+      "category_confusions": [],
+      "variant": "few_shot",
+      "model": "claude-haiku-5-5",
+      "effort": "low",
+      "cost_per_1k_tickets_usd": 0.2188,
+      "p50_latency_s": 1.35,
+      "p95_latency_s": 1.58,
+      "failures": [],
+      "misses": [
+        {
+          "ticket_id": "T001",
+          "reasoning": "Customer requests a refund for a duplicate charge, a billing error with money charged incorrectly but no active exposure, so high priority; factual, polite tone.",
+          "category": "billing",
+          "priority": "high",
+          "sentiment": "neutral"
+        },
+        {
+          "ticket_id": "T003",
+          "reasoning": "Asks how to add a VAT number to invoices, which is a billing matter with a deadline but no outage or incorrect charge.",
+          "category": "billing",
+          "priority": "medium",
+          "sentiment": "neutral"
+        },
+        {
+          "ticket_id": "T006",
+          "reasoning": "Question about overage costs is a billing pricing question with a future deadline, no current harm.",
+          "category": "billing",
+          "priority": "low",
+          "sentiment": "neutral"
+        },
+        {
+          "ticket_id": "T009",
+          "reasoning": "Production-level runs stalled since morning is a core workflow blocked with no exposure, so high priority; factual report, neutral tone.",
+          "category": "technical",
+          "priority": "high",
+          "sentiment": "neutral"
+        },
+        {
+          "ticket_id": "T012",
+          "reasoning": "Webhook delivery failure is a technical issue blocking a core workflow, with no security exposure or outage stated as total.",
+          "category": "technical",
+          "priority": "high",
+          "sentiment": "neutral"
+        },
+        {
+          "ticket_id": "T014",
+          "reasoning": "Production is down for the customer, so urgent; the report is factual with no anger.",
+          "category": "technical",
+          "priority": "urgent",
+          "sentiment": "neutral"
+        },
+        {
+          "ticket_id": "T016",
+          "reasoning": "Technical job configuration problem with a workaround and no exposure or outage stated.",
+          "category": "technical",
+          "priority": "medium",
+          "sentiment": "neutral"
+        },
+        {
+          "ticket_id": "T017",
+          "reasoning": "Authentication error with a how-to ask; a workaround exists and no exposure or lockout is stated.",
+          "category": "technical",
+          "priority": "medium",
+          "sentiment": "neutral"
+        },
+        {
+          "ticket_id": "T018",
+          "reasoning": "Customer asks how to change project region, a how-to with a workaround and no urgency.",
+          "category": "technical",
+          "priority": "low",
+          "sentiment": "neutral"
+        },
+        {
+          "ticket_id": "T022",
+          "reasoning": "Ownership transfer is an account matter; a how-to question with a deadline not today.",
+          "category": "account",
+          "priority": "low",
+          "sentiment": "neutral"
+        },
+        {
+          "ticket_id": "T025",
+          "reasoning": "Plan downgrade's effect on members is an account question; it is a decision with no immediate deadline.",
+          "category": "account",
+          "priority": "medium",
+          "sentiment": "neutral"
+        },
+        {
+          "ticket_id": "T032",
+          "reasoning": "Live admin key publicly exposed on GitHub is an active security exposure (rule 2), urgent; worried but factual tone.",
+          "category": "security",
+          "priority": "urgent",
+          "sentiment": "neutral"
+        },
+        {
+          "ticket_id": "T035",
+          "reasoning": "Encryption question is a compliance/security documentation request (rule 3), factual tone, no active exposure.",
+          "category": "security",
+          "priority": "medium",
+          "sentiment": "neutral"
+        },
+        {
+          "ticket_id": "T036",
+          "reasoning": "Signature verification is a security-category issue per the rules; the customer's HMAC checks fail on every request, blocking a core workflow but with no active exposure, so high.",
+          "category": "security",
+          "priority": "high",
+          "sentiment": "neutral"
+        },
+        {
+          "ticket_id": "T037",
+          "reasoning": "Trigger URL exposed publicly is a leaked credential-type exposure (rule 2), an active exposure requiring urgent action; neutral factual tone.",
+          "category": "security",
+          "priority": "urgent",
+          "sentiment": "neutral"
+        }
+      ]
+    },
+    {
+      "n": 40,
+      "errors": 0,
+      "category_acc": 0.925,
+      "priority_acc": 0.775,
+      "sentiment_acc": 0.875,
+      "exact_match": 0.675,
+      "category_confusions": [
+        {
+          "gold": "technical",
+          "pred": "account",
+          "count": 1
+        },
+        {
+          "gold": "account",
+          "pred": "security",
+          "count": 1
+        },
+        {
+          "gold": "security",
+          "pred": "technical",
+          "count": 1
+        }
+      ],
+      "variant": "naive",
+      "model": "claude-sonnet-5-5",
+      "effort": "low",
+      "cost_per_1k_tickets_usd": 2.0035,
+      "p50_latency_s": 1.92,
+      "p95_latency_s": 2.29,
+      "failures": [],
+      "misses": [
+        {
+          "ticket_id": "T001",
+          "reasoning": "Customer reports a duplicate $49 charge and requests a refund, which is a billing issue that is important but not an outage; tone is polite but concerned.",
+          "category": "billing",
+          "priority": "medium",
+          "sentiment": "neutral"
+        },
+        {
+          "ticket_id": "T003",
+          "reasoning": "The customer is asking how to add a VAT number to invoices, which is a billing question with no urgency and a neutral tone.",
+          "category": "billing",
+          "priority": "medium",
+          "sentiment": "neutral"
+        },
+        {
+          "ticket_id": "T006",
+          "reasoning": "The customer is asking about the cost of expected usage overage on their plan, which is a billing inquiry with no urgency and a neutral tone.",
+          "category": "billing",
+          "priority": "low",
+          "sentiment": "neutral"
+        },
+        {
+          "ticket_id": "T007",
+          "reasoning": "The customer is asking about changing the payment method to Net 30 invoicing, which is a billing question with no urgency and a neutral tone.",
+          "category": "billing",
+          "priority": "low",
+          "sentiment": "neutral"
+        },
+        {
+          "ticket_id": "T009",
+          "reasoning": "Runs are stuck in queued state, which is a technical/performance problem; it's impactful but not an outage or data loss, and the tone is mildly frustrated.",
+          "category": "technical",
+          "priority": "medium",
+          "sentiment": "negative"
+        },
+        {
+          "ticket_id": "T012",
+          "reasoning": "Webhook delivery has stopped for two days, which is a technical integration failure that impacts the customer's failure monitoring, though the tone is neutral and factual.",
+          "category": "technical",
+          "priority": "high",
+          "sentiment": "neutral"
+        },
+        {
+          "ticket_id": "T016",
+          "reasoning": "The customer reports a configuration issue where an environment variable is not available at runtime, which is a technical problem with moderate impact and a neutral tone.",
+          "category": "technical",
+          "priority": "medium",
+          "sentiment": "neutral"
+        },
+        {
+          "ticket_id": "T017",
+          "reasoning": "The user is hitting a CLI authentication error with an expired token, which is a technical issue with a likely simple fix (re-authenticate), and the tone is neutral with no urgency.",
+          "category": "technical",
+          "priority": "medium",
+          "sentiment": "neutral"
+        },
+        {
+          "ticket_id": "T018",
+          "reasoning": "Customer asks how to migrate their project from us-east to eu-west, which is an account/project configuration question with no outage or urgency and a neutral tone.",
+          "category": "account",
+          "priority": "low",
+          "sentiment": "neutral"
+        },
+        {
+          "ticket_id": "T026",
+          "reasoning": "The customer asks whether 2FA can be required for all workspace members, which is a question about a security-related capability and possibly a feature request; it's polite, non-urgent, and neutral in tone.",
+          "category": "security",
+          "priority": "low",
+          "sentiment": "neutral"
+        },
+        {
+          "ticket_id": "T032",
+          "reasoning": "A live admin API key was exposed publicly and needs immediate revocation, making this an urgent security incident; the tone is anxious but not hostile.",
+          "category": "security",
+          "priority": "urgent",
+          "sentiment": "neutral"
+        },
+        {
+          "ticket_id": "T036",
+          "reasoning": "The customer's HMAC verification of webhook signatures is failing on every request, which is a technical integration issue; it blocks their webhook processing but is phrased neutrally as a question.",
+          "category": "technical",
+          "priority": "high",
+          "sentiment": "neutral"
+        },
+        {
+          "ticket_id": "T039",
+          "reasoning": "Customer requests a SOC 2 compliance report for an audit, which is a security/compliance matter, and there is a one-week deadline tied to an Enterprise renewal, but the tone is neutral and not an outage.",
+          "category": "security",
+          "priority": "high",
+          "sentiment": "neutral"
+        }
+      ]
+    },
+    {
+      "n": 40,
+      "errors": 0,
+      "category_acc": 1.0,
+      "priority_acc": 0.775,
+      "sentiment_acc": 0.825,
+      "exact_match": 0.6,
+      "category_confusions": [],
+      "variant": "guided",
+      "model": "claude-sonnet-5-5",
+      "effort": "low",
+      "cost_per_1k_tickets_usd": 3.1525,
+      "p50_latency_s": 1.34,
+      "p95_latency_s": 1.94,
+      "failures": [],
+      "misses": [
+        {
+          "ticket_id": "T001",
+          "reasoning": "Customer asks for a refund of a duplicate $49 charge, so billing; money was charged incorrectly with no exposure, so high; tone is factual and polite, so neutral.",
+          "category": "billing",
+          "priority": "high",
+          "sentiment": "neutral"
+        },
+        {
+          "ticket_id": "T003",
+          "reasoning": "The customer asks how to add a VAT number to invoices, which is a billing question with a non-urgent accountant need and a neutral tone.",
+          "category": "billing",
+          "priority": "medium",
+          "sentiment": "neutral"
+        },
+        {
+          "ticket_id": "T006",
+          "reasoning": "Customer asks about the cost of overage runs on their plan, which is a factual pricing question with no current problem or deadline.",
+          "category": "billing",
+          "priority": "low",
+          "sentiment": "neutral"
+        },
+        {
+          "ticket_id": "T009",
+          "reasoning": "Customer reports runs stuck in queued, a technical issue; core workflow is degraded but not stated as production down, tone is factual.",
+          "category": "technical",
+          "priority": "high",
+          "sentiment": "neutral"
+        },
+        {
+          "ticket_id": "T012",
+          "reasoning": "Webhook delivery has stopped, which is a technical issue; a core workflow is blocked but there is no sign of full production outage or exposure, and the tone is factual.",
+          "category": "technical",
+          "priority": "high",
+          "sentiment": "neutral"
+        },
+        {
+          "ticket_id": "T013",
+          "reasoning": "Customer asks how to handle API rate limit 429 responses, a technical how-to question with a workaround, factual tone.",
+          "category": "technical",
+          "priority": "low",
+          "sentiment": "neutral"
+        },
+        {
+          "ticket_id": "T016",
+          "reasoning": "Customer reports a job not seeing a configured environment variable, which is a technical issue with no exposed secret, stated factually, and no stated production outage.",
+          "category": "technical",
+          "priority": "medium",
+          "sentiment": "neutral"
+        },
+        {
+          "ticket_id": "T017",
+          "reasoning": "A how-to question about a CLI token expiring is a technical CLI issue with no exposed secret, no outage, and a neutral tone.",
+          "category": "technical",
+          "priority": "medium",
+          "sentiment": "neutral"
+        },
+        {
+          "ticket_id": "T018",
+          "reasoning": "A how-to question about moving a project between regions, which is a technical topic with a neutral tone and no urgency.",
+          "category": "technical",
+          "priority": "low",
+          "sentiment": "neutral"
+        },
+        {
+          "ticket_id": "T023",
+          "reasoning": "Customer is locked out of their workspace due to lost 2FA device, which is an account access issue; locked-out is high priority and the tone is a neutral factual report.",
+          "category": "account",
+          "priority": "high",
+          "sentiment": "neutral"
+        },
+        {
+          "ticket_id": "T025",
+          "reasoning": "The customer asks how a plan downgrade affects their members, which the account category covers; it is a factual question with a decision but no deadline or urgency.",
+          "category": "account",
+          "priority": "medium",
+          "sentiment": "neutral"
+        },
+        {
+          "ticket_id": "T032",
+          "reasoning": "A live admin API key was exposed in a public repo, which is an active security exposure; the tone is factual rather than angry.",
+          "category": "security",
+          "priority": "urgent",
+          "sentiment": "neutral"
+        },
+        {
+          "ticket_id": "T035",
+          "reasoning": "Encryption at rest is a compliance/security question, which routes to security per the rules; it is a factual inquiry with no active exposure, so medium priority and neutral tone.",
+          "category": "security",
+          "priority": "medium",
+          "sentiment": "neutral"
+        },
+        {
+          "ticket_id": "T036",
+          "reasoning": "Signature verification is explicitly listed under security; the customer asks a factual question with no stated production outage or exposure, so medium priority and neutral tone.",
+          "category": "security",
+          "priority": "medium",
+          "sentiment": "neutral"
+        },
+        {
+          "ticket_id": "T037",
+          "reasoning": "A trigger URL exposed in a public CI log is an exposed secret, so security wins the tie-break; it is an active exposure so urgent, and the tone is a neutral factual question.",
+          "category": "security",
+          "priority": "urgent",
+          "sentiment": "neutral"
+        },
+        {
+          "ticket_id": "T038",
+          "reasoning": "The customer's ask is cancellation and a refund (billing per tie-break 1); no confirmed production outage or incorrect charge, so a medium priority fits, and the tone is clearly frustrated.",
+          "category": "billing",
+          "priority": "medium",
+          "sentiment": "negative"
+        }
+      ]
+    },
+    {
+      "n": 40,
+      "errors": 0,
+      "category_acc": 1.0,
+      "priority_acc": 0.825,
+      "sentiment_acc": 0.775,
+      "exact_match": 0.65,
+      "category_confusions": [],
+      "variant": "few_shot",
+      "model": "claude-sonnet-5-5",
+      "effort": "low",
+      "cost_per_1k_tickets_usd": 4.3557,
+      "p50_latency_s": 1.79,
+      "p95_latency_s": 1.96,
+      "failures": [],
+      "misses": [
+        {
+          "ticket_id": "T001",
+          "reasoning": "Duplicate charge refund request means money was charged incorrectly; polite, factual tone.",
+          "category": "billing",
+          "priority": "high",
+          "sentiment": "neutral"
+        },
+        {
+          "ticket_id": "T007",
+          "reasoning": "Payment method/invoicing terms question with no urgent deadline, so billing/medium or low; it is a decision without a stated deadline.",
+          "category": "billing",
+          "priority": "low",
+          "sentiment": "neutral"
+        },
+        {
+          "ticket_id": "T009",
+          "reasoning": "Runs stuck queued is a technical issue; no stated production outage and plausibly Free-tier limits, so a real problem with a workaround.",
+          "category": "technical",
+          "priority": "medium",
+          "sentiment": "neutral"
+        },
+        {
+          "ticket_id": "T012",
+          "reasoning": "Webhook delivery failure blocking a core workflow with no stated production outage; factual tone.",
+          "category": "technical",
+          "priority": "high",
+          "sentiment": "neutral"
+        },
+        {
+          "ticket_id": "T014",
+          "reasoning": "Production is down for the customer with all runs failing; the report is urgent but factual in tone.",
+          "category": "technical",
+          "priority": "urgent",
+          "sentiment": "neutral"
+        },
+        {
+          "ticket_id": "T015",
+          "reasoning": "Deploy failing on an image size limit is a technical issue; core workflow blocked but no production outage stated, factual tone.",
+          "category": "technical",
+          "priority": "high",
+          "sentiment": "neutral"
+        },
+        {
+          "ticket_id": "T016",
+          "reasoning": "Job runtime problem with an env var, no exposure; a real issue with unclear impact, likely a workaround exists.",
+          "category": "technical",
+          "priority": "medium",
+          "sentiment": "neutral"
+        },
+        {
+          "ticket_id": "T018",
+          "reasoning": "Regions fall under technical; a how-to question with no outage, so low priority and neutral tone.",
+          "category": "technical",
+          "priority": "low",
+          "sentiment": "neutral"
+        },
+        {
+          "ticket_id": "T023",
+          "reasoning": "Login/2FA access problem; customer is locked out, so account/high, with a factual tone.",
+          "category": "account",
+          "priority": "high",
+          "sentiment": "neutral"
+        },
+        {
+          "ticket_id": "T025",
+          "reasoning": "Plan downgrade's effect on members is an account question (account definition), with no deadline mentioned.",
+          "category": "account",
+          "priority": "medium",
+          "sentiment": "neutral"
+        },
+        {
+          "ticket_id": "T027",
+          "reasoning": "Asks for a runtime Nimbus does not support today, a feature request with no urgency.",
+          "category": "feature_request",
+          "priority": "low",
+          "sentiment": "neutral"
+        },
+        {
+          "ticket_id": "T032",
+          "reasoning": "Live admin key exposed publicly is an active security exposure (rule 2); urgent but tone is factual.",
+          "category": "security",
+          "priority": "urgent",
+          "sentiment": "neutral"
+        },
+        {
+          "ticket_id": "T036",
+          "reasoning": "Signature verification is listed under security; failing verification blocks webhook handling but no exposure, calm question.",
+          "category": "security",
+          "priority": "high",
+          "sentiment": "neutral"
+        },
+        {
+          "ticket_id": "T037",
+          "reasoning": "A trigger URL in a public log is an exposed secret and active security exposure (rule 2); tone is calm.",
+          "category": "security",
+          "priority": "urgent",
+          "sentiment": "neutral"
+        }
+      ]
+    },
+    {
+      "n": 40,
+      "errors": 0,
+      "category_acc": 0.925,
+      "priority_acc": 0.775,
+      "sentiment_acc": 0.875,
+      "exact_match": 0.65,
+      "category_confusions": [
+        {
+          "gold": "account",
+          "pred": "billing",
+          "count": 1
+        },
+        {
+          "gold": "account",
+          "pred": "security",
+          "count": 1
+        },
+        {
+          "gold": "security",
+          "pred": "technical",
+          "count": 1
+        }
+      ],
+      "variant": "naive",
+      "model": "claude-opus-5-5",
+      "effort": "low",
+      "cost_per_1k_tickets_usd": 3.814,
+      "p50_latency_s": 1.71,
+      "p95_latency_s": 1.9,
+      "failures": [],
+      "misses": [
+        {
+          "ticket_id": "T001",
+          "reasoning": "Duplicate $49 charge needing a refund is a billing issue of moderate urgency, stated politely but reflecting a problem.",
+          "category": "billing",
+          "priority": "medium",
+          "sentiment": "neutral"
+        },
+        {
+          "ticket_id": "T003",
+          "reasoning": "Customer asks how to add a VAT number to invoices, a routine billing request with no urgency or negative tone.",
+          "category": "billing",
+          "priority": "medium",
+          "sentiment": "neutral"
+        },
+        {
+          "ticket_id": "T006",
+          "reasoning": "Customer asks about the cost of overage usage on their plan, which is a non-urgent pricing question with a neutral tone.",
+          "category": "billing",
+          "priority": "low",
+          "sentiment": "neutral"
+        },
+        {
+          "ticket_id": "T007",
+          "reasoning": "Customer asks about switching to Net 30 invoicing, a billing question with no urgency and a neutral tone.",
+          "category": "billing",
+          "priority": "low",
+          "sentiment": "neutral"
+        },
+        {
+          "ticket_id": "T009",
+          "reasoning": "Runs stuck in the queue is a technical service problem affecting all runs, but the user is on the Free tier, so it rates medium priority with mildly negative sentiment.",
+          "category": "technical",
+          "priority": "medium",
+          "sentiment": "negative"
+        },
+        {
+          "ticket_id": "T010",
+          "reasoning": "A job failing due to a missing pandas dependency in the runtime environment is a technical issue that blocks work but isn't critical, and the tone is mildly frustrated.",
+          "category": "technical",
+          "priority": "medium",
+          "sentiment": "negative"
+        },
+        {
+          "ticket_id": "T012",
+          "reasoning": "Webhook delivery failure for two days is a technical issue affecting monitoring of failed runs, warranting high priority with a neutral, factual tone.",
+          "category": "technical",
+          "priority": "high",
+          "sentiment": "neutral"
+        },
+        {
+          "ticket_id": "T015",
+          "reasoning": "Deployment failure caused by an image size limit is a technical issue blocking deploys, stated in a matter-of-fact tone.",
+          "category": "technical",
+          "priority": "high",
+          "sentiment": "neutral"
+        },
+        {
+          "ticket_id": "T016",
+          "reasoning": "A configured environment variable not being picked up at runtime is a technical configuration issue that blocks the job, but the tone is matter-of-fact.",
+          "category": "technical",
+          "priority": "medium",
+          "sentiment": "neutral"
+        },
+        {
+          "ticket_id": "T017",
+          "reasoning": "User hits an expired-token error in the CLI and asks how to fix it, a routine technical issue with neutral tone.",
+          "category": "technical",
+          "priority": "medium",
+          "sentiment": "neutral"
+        },
+        {
+          "ticket_id": "T025",
+          "reasoning": "Customer asks about downgrading their subscription plan and the impact on team members, a billing/plan question with no urgency.",
+          "category": "billing",
+          "priority": "low",
+          "sentiment": "neutral"
+        },
+        {
+          "ticket_id": "T026",
+          "reasoning": "Customer asks how to enforce two-factor authentication across their workspace, a security configuration question with no urgency or negative tone.",
+          "category": "security",
+          "priority": "low",
+          "sentiment": "neutral"
+        },
+        {
+          "ticket_id": "T036",
+          "reasoning": "Webhook HMAC signature verification failing on every request is a technical integration issue that blocks webhook processing, and the customer's tone is a neutral question.",
+          "category": "technical",
+          "priority": "high",
+          "sentiment": "neutral"
+        },
+        {
+          "ticket_id": "T039",
+          "reasoning": "Request for SOC 2 compliance documentation is security-related, time-sensitive due to contract renewal next week, with a neutral tone.",
+          "category": "security",
+          "priority": "high",
+          "sentiment": "neutral"
+        }
+      ]
+    },
+    {
+      "n": 40,
+      "errors": 0,
+      "category_acc": 1.0,
+      "priority_acc": 0.725,
+      "sentiment_acc": 0.775,
+      "exact_match": 0.55,
+      "category_confusions": [],
+      "variant": "guided",
+      "model": "claude-opus-5-5",
+      "effort": "low",
+      "cost_per_1k_tickets_usd": 6.0825,
+      "p50_latency_s": 1.18,
+      "p95_latency_s": 1.91,
+      "failures": [],
+      "misses": [
+        {
+          "ticket_id": "T001",
+          "reasoning": "Duplicate charge refund request is billing, and incorrect charges are high priority; the tone is factual.",
+          "category": "billing",
+          "priority": "high",
+          "sentiment": "neutral"
+        },
+        {
+          "ticket_id": "T006",
+          "reasoning": "A factual question about overage pricing for a future month, with no current problem, makes this a low-priority billing ticket with neutral tone.",
+          "category": "billing",
+          "priority": "low",
+          "sentiment": "neutral"
+        },
+        {
+          "ticket_id": "T007",
+          "reasoning": "Factual question about switching to Net 30 invoicing is a billing payment-method ask with no urgency.",
+          "category": "billing",
+          "priority": "low",
+          "sentiment": "neutral"
+        },
+        {
+          "ticket_id": "T009",
+          "reasoning": "Runs stuck in queued is a technical job-execution issue blocking a core workflow, reported factually.",
+          "category": "technical",
+          "priority": "high",
+          "sentiment": "neutral"
+        },
+        {
+          "ticket_id": "T012",
+          "reasoning": "Webhook delivery failure is a technical issue blocking a core alerting workflow, reported factually.",
+          "category": "technical",
+          "priority": "high",
+          "sentiment": "neutral"
+        },
+        {
+          "ticket_id": "T013",
+          "reasoning": "This is a how-to question about handling API rate limiting (429 errors), which is technical, asked in a factual tone.",
+          "category": "technical",
+          "priority": "low",
+          "sentiment": "neutral"
+        },
+        {
+          "ticket_id": "T014",
+          "reasoning": "Production jobs are all failing with internal errors, which is an outage affecting customers, and the tone is urgent but factual.",
+          "category": "technical",
+          "priority": "urgent",
+          "sentiment": "neutral"
+        },
+        {
+          "ticket_id": "T015",
+          "reasoning": "Deploy failure caused by an image size limit blocks the customer's workflow, and the report is stated factually.",
+          "category": "technical",
+          "priority": "high",
+          "sentiment": "neutral"
+        },
+        {
+          "ticket_id": "T016",
+          "reasoning": "Environment variable not available to jobs at runtime is a technical configuration issue blocking a workflow, reported factually.",
+          "category": "technical",
+          "priority": "high",
+          "sentiment": "neutral"
+        },
+        {
+          "ticket_id": "T018",
+          "reasoning": "A how-to question about changing a project's region is a technical matter with no outage, asked in a factual tone.",
+          "category": "technical",
+          "priority": "low",
+          "sentiment": "neutral"
+        },
+        {
+          "ticket_id": "T022",
+          "reasoning": "Ownership transfer is an account matter, posed as a how-to question with no blocker, in a factual tone.",
+          "category": "account",
+          "priority": "low",
+          "sentiment": "neutral"
+        },
+        {
+          "ticket_id": "T023",
+          "reasoning": "The customer has lost their 2FA device and is locked out of a workspace they own, which is an account access issue with high priority per the lockout rule, stated factually.",
+          "category": "account",
+          "priority": "high",
+          "sentiment": "neutral"
+        },
+        {
+          "ticket_id": "T025",
+          "reasoning": "The customer is asking how a plan downgrade affects their workspace members, which the account team owns, and they ask it as a calm question with no urgency.",
+          "category": "account",
+          "priority": "medium",
+          "sentiment": "neutral"
+        },
+        {
+          "ticket_id": "T027",
+          "reasoning": "Customer asks whether Go will be supported as a runtime, which is a feature request with no urgency.",
+          "category": "feature_request",
+          "priority": "low",
+          "sentiment": "neutral"
+        },
+        {
+          "ticket_id": "T032",
+          "reasoning": "A live admin key was leaked publicly minutes ago, which is an active security exposure.",
+          "category": "security",
+          "priority": "urgent",
+          "sentiment": "neutral"
+        },
+        {
+          "ticket_id": "T036",
+          "reasoning": "Signature verification is explicitly routed to security; verification failing blocks webhook processing but there is no active exposure, and the tone is a neutral question.",
+          "category": "security",
+          "priority": "high",
+          "sentiment": "neutral"
+        },
+        {
+          "ticket_id": "T037",
+          "reasoning": "A trigger URL exposed in a public CI log is an active secret exposure, which is a security issue; the customer's question is factual in tone.",
+          "category": "security",
+          "priority": "urgent",
+          "sentiment": "neutral"
+        },
+        {
+          "ticket_id": "T038",
+          "reasoning": "The customer's ask is a refund and cancellation despite the technical background, and they were not charged incorrectly, so it is a medium-priority billing request with a frustrated tone.",
+          "category": "billing",
+          "priority": "medium",
+          "sentiment": "negative"
+        }
+      ]
+    },
+    {
+      "n": 40,
+      "errors": 0,
+      "category_acc": 1.0,
+      "priority_acc": 0.7,
+      "sentiment_acc": 0.825,
+      "exact_match": 0.575,
+      "category_confusions": [],
+      "variant": "few_shot",
+      "model": "claude-opus-5-5",
+      "effort": "low",
+      "cost_per_1k_tickets_usd": 8.5225,
+      "p50_latency_s": 0.98,
+      "p95_latency_s": 1.2,
+      "failures": [],
+      "misses": [
+        {
+          "ticket_id": "T001",
+          "reasoning": "Duplicate charge refund request; money charged incorrectly, polite factual tone.",
+          "category": "billing",
+          "priority": "high",
+          "sentiment": "neutral"
+        },
+        {
+          "ticket_id": "T006",
+          "reasoning": "Factual question about overage costs with no current problem.",
+          "category": "billing",
+          "priority": "low",
+          "sentiment": "neutral"
+        },
+        {
+          "ticket_id": "T007",
+          "reasoning": "Payment method question about invoicing terms, no urgency.",
+          "category": "billing",
+          "priority": "low",
+          "sentiment": "neutral"
+        },
+        {
+          "ticket_id": "T009",
+          "reasoning": "All runs stuck in queue blocks core workflow; factual report on Free plan.",
+          "category": "technical",
+          "priority": "high",
+          "sentiment": "neutral"
+        },
+        {
+          "ticket_id": "T010",
+          "reasoning": "Job dependency error blocking a workflow, reported factually.",
+          "category": "technical",
+          "priority": "high",
+          "sentiment": "neutral"
+        },
+        {
+          "ticket_id": "T012",
+          "reasoning": "Webhook delivery failure blocks a core alerting workflow but production isn't stated as down.",
+          "category": "technical",
+          "priority": "high",
+          "sentiment": "neutral"
+        },
+        {
+          "ticket_id": "T013",
+          "reasoning": "How-to question about API rate limit behaviour with a clear workaround available.",
+          "category": "technical",
+          "priority": "low",
+          "sentiment": "neutral"
+        },
+        {
+          "ticket_id": "T015",
+          "reasoning": "Deploy blocked by image size limit, a core workflow blocker reported factually.",
+          "category": "technical",
+          "priority": "high",
+          "sentiment": "neutral"
+        },
+        {
+          "ticket_id": "T016",
+          "reasoning": "Job configuration issue blocking a workflow, factual tone.",
+          "category": "technical",
+          "priority": "high",
+          "sentiment": "neutral"
+        },
+        {
+          "ticket_id": "T018",
+          "reasoning": "How-to question about regions with no urgency.",
+          "category": "technical",
+          "priority": "low",
+          "sentiment": "neutral"
+        },
+        {
+          "ticket_id": "T022",
+          "reasoning": "How-to question about transferring workspace ownership.",
+          "category": "account",
+          "priority": "low",
+          "sentiment": "neutral"
+        },
+        {
+          "ticket_id": "T023",
+          "reasoning": "Owner locked out due to lost 2FA device is an account access issue, high per lockout rule.",
+          "category": "account",
+          "priority": "high",
+          "sentiment": "neutral"
+        },
+        {
+          "ticket_id": "T025",
+          "reasoning": "Question about a plan downgrade's effect on members, with no urgency and a neutral tone.",
+          "category": "account",
+          "priority": "medium",
+          "sentiment": "neutral"
+        },
+        {
+          "ticket_id": "T032",
+          "reasoning": "Leaked live admin key is an active security exposure (rule 2), reported factually.",
+          "category": "security",
+          "priority": "urgent",
+          "sentiment": "neutral"
+        },
+        {
+          "ticket_id": "T034",
+          "reasoning": "Compliance/BAA question is security (rule 3) with no urgency.",
+          "category": "security",
+          "priority": "low",
+          "sentiment": "neutral"
+        },
+        {
+          "ticket_id": "T036",
+          "reasoning": "Signature verification is listed under security, and failing verification on every request blocks a core workflow without active exposure.",
+          "category": "security",
+          "priority": "high",
+          "sentiment": "neutral"
+        },
+        {
+          "ticket_id": "T037",
+          "reasoning": "An exposed trigger URL in a public log is an active secret exposure (rule 2); the tone is calm.",
+          "category": "security",
+          "priority": "urgent",
+          "sentiment": "neutral"
+        }
+      ]
+    }
+  ],
+  "usage": {
+    "calls": 360,
+    "input_tokens": 429615,
+    "output_tokens": 27658,
+    "cache_read_tokens": 0,
+    "total_cost_usd": 1.136578,
+    "avg_cost_usd": 0.003157,
+    "p50_latency_s": 1.419,
+    "p95_latency_s": 1.968
+  }
+}

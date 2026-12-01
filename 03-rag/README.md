@@ -1,6 +1,6 @@
 # Project 3: RAG — DocsQA
 
-> **Status:** 🧪 code complete, offline tests passing · retrieval results measured · answer-quality results pending (`make p3`)
+> **Status:** ✅ code complete, offline tests passing · retrieval (incl. LLM rerank) and answer-quality results measured (`make p3`, 37 questions, effort `low`)
 
 **Question this project answers:** *which part of a RAG system is failing, and how would you know?*
 
@@ -53,35 +53,46 @@ pytest 03-rag                                         # offline tests, no API ke
 
 ## Results
 
-### Retrieval (measured: `make p3-retrieval`, 33 answerable questions)
+### Retrieval (measured: `python 03-rag/eval_retrieval.py --rerank`, 33 answerable questions)
 
-| Chunking | Chunks (avg words) | Retriever | recall@1 | recall@3 | recall@5 | MRR |
-|---|---|---|---|---|---|---|
-| fixed-120 | 24 (101) | bm25 | 70% | 88% | 88% | 0.79 |
-| fixed-120 | 24 (101) | dense | 73% | 88% | 91% | 0.81 |
-| fixed-120 | 24 (101) | hybrid | 70% | 88% | 88% | 0.79 |
-| fixed-40 | 68 (38) | bm25 | 58% | 79% | 82% | 0.69 |
-| fixed-40 | 68 (38) | dense | 58% | 82% | 82% | 0.69 |
-| fixed-40 | 68 (38) | hybrid | 58% | 79% | 82% | 0.69 |
-| heading | 54 (36) | bm25 | 73% | 79% | 91% | 0.79 |
-| heading | 54 (36) | dense | 67% | 79% | 82% | 0.75 |
-| heading | 54 (36) | hybrid | 73% | 79% | 88% | 0.79 |
+| Chunking | Chunks (avg words) | Retriever | recall@1 | recall@3 | recall@5 | MRR | ms / query |
+|---|---|---|---|---|---|---|---|
+| fixed-120 | 24 (101) | bm25 | 70% | 88% | 88% | 0.79 | 0.0 |
+| fixed-120 | 24 (101) | dense | 73% | 88% | 91% | 0.81 | 0.0 |
+| fixed-120 | 24 (101) | hybrid | 70% | 88% | 88% | 0.79 | 0.1 |
+| fixed-120 | 24 (101) | hybrid+rerank | 91% | 97% | 97% | 0.94 | 1071.8 |
+| fixed-40 | 68 (38) | bm25 | 58% | 79% | 82% | 0.69 | 0.1 |
+| fixed-40 | 68 (38) | dense | 58% | 82% | 82% | 0.69 | 0.1 |
+| fixed-40 | 68 (38) | hybrid | 58% | 79% | 82% | 0.69 | 0.1 |
+| fixed-40 | 68 (38) | hybrid+rerank | 82% | 85% | 85% | 0.83 | 938.0 |
+| heading | 54 (36) | bm25 | 73% | 79% | 91% | 0.79 | 0.1 |
+| heading | 54 (36) | dense | 67% | 79% | 82% | 0.75 | 0.1 |
+| heading | 54 (36) | hybrid | 73% | 79% | 88% | 0.79 | 0.2 |
+| heading | 54 (36) | hybrid+rerank | 94% | 94% | 94% | 0.94 | 941.9 |
 
-Every query took under 0.2 ms on this corpus. LLM reranking (`--rerank`) is not measured yet.
+BM25, dense and hybrid each took 0.2 ms per query or less on this corpus. `hybrid+rerank` sends the top 10 hybrid candidates to the fast tier to reorder: 938–1072 ms per query, and $0.0196 for 99 rerank calls (33 questions × 3 chunkings), about $0.20 per 1K queries.
 
 **What the numbers say** (n = 33, so one question is 3 points; read gaps under ~6 points as noise):
+- **Reranking fixes the ranking.** On heading chunks, reranking lifts recall@1 from 73% to 94% and MRR from 0.79 to 0.94; recall@5 moves 91% → 94% (one question, Q02). On fixed-120 chunks it lifts recall@5 from 88% to 97%, the best in the table, and is the only configuration that retrieves Q09 and Q28. The price is ~1 s of latency per query, against 0.2 ms or less for the first stage alone.
 - **Structure beats size-matched windows.** At about the same chunk size (36 vs 38 words), heading-aware chunking beats fixed windows on every metric: MRR 0.79 vs 0.69, recall@1 73% vs 58%. Fixed windows cut sections in half and drop the heading that says what a passage is about.
 - **Big chunks buy recall with tokens.** `fixed-120` matches `heading` on recall@5 (88–91%) with chunks ~2.8× longer. At k = 5, that is ~2.8× more passage tokens in every prompt, paid on every question.
 - **Hybrid did not help here.** On this small, consistently worded corpus, BM25 alone is as good as or better than hybrid. LSA "embeddings" are themselves built from word counts, so they add little that BM25 lacks. A neural embedder is the real test for hybrid, and it is the first follow-up experiment.
-- **The misses are vocabulary gaps.** Q28 ("my job never starts and just sits waiting") is missed by every configuration: the doc says "stuck in `QUEUED`". Q09 ("yearly subscription… money back") needs "annual" and "refund". These are the cases neural embeddings and reranking exist for.
+- **The misses are vocabulary gaps.** Q28 ("my job never starts and just sits waiting") is missed by every configuration except fixed-120 + rerank: the doc says "stuck in `QUEUED`". Q09 ("yearly subscription… money back") needs "annual" and "refund". These are the cases neural embeddings and reranking exist for.
 
 ### End-to-end answers
 
-_Pending the first live run (`make p3`, retrieval = heading + BM25, k = 5). This table will hold measured numbers only._
+Measured with `make p3` (retrieval = heading + BM25, k = 5): 37 questions (33 answerable, 4 unanswerable) × 3 tiers, 0 errors. Total spend: **$0.35**.
 
 | Model | Answer accuracy | Citation accuracy | Abstention (unanswerable) | $ / 1K questions | p50 s | p95 s |
 |---|---|---|---|---|---|---|
-| | | | | | | |
+| claude-haiku-5-5 | 94% | 91% | 100% | $0.15 | 0.96 | 1.4 |
+| claude-sonnet-5-5 | 94% | 91% | 100% | $2.98 | 1.45 | 1.78 |
+| claude-opus-5-5 | 94% | 91% | 100% | $6.21 | 1.74 | 2.16 |
+
+**What the numbers say** (n = 37: 33 answerable, where one question is 3 points, and 4 unanswerable):
+- **All three tiers scored identically:** 31/33 answers correct, 30/33 citations correct, 4/4 unanswerable questions correctly declined.
+- **Retrieval is the ceiling, not the model.** Every tier missed the same two questions, Q09 and Q28, which are the two that heading + BM25 does not retrieve at k = 5. A larger model did not recover facts that never reached the prompt.
+- **So the cheapest tier wins outright:** Haiku costs $0.15 per 1K questions vs $2.98 (Sonnet, ~20×) and $6.21 (Opus, ~42×), and is the fastest (p95 1.4 s vs 1.8 s and 2.2 s).
 
 ---
 
@@ -92,8 +103,8 @@ _Pending the first live run (`make p3`, retrieval = heading + BM25, k = 5). This
 |---|---|---|---|
 | Chunking | fixed windows / heading-aware | **Heading-aware** | MRR 0.79 vs 0.69 against size-matched fixed windows; ~2.8× fewer prompt tokens than 120-word windows at equal recall@5 |
 | First-stage retriever | BM25 / dense / hybrid | **BM25 now; re-test hybrid with neural embeddings** | Hybrid did not beat BM25 here (recall@5 88% vs 91%, within noise). Don't pay for an embedding pipeline until it wins on your own eval |
-| Reranking | none / LLM / cross-encoder | _after results_ | Worth it only if it fixes the vocabulary-gap misses at an acceptable $/query and latency |
-| Answer model | Haiku / Sonnet / Opus | _after results_ | Cheapest tier with high citation accuracy **and** reliable abstention |
+| Reranking | none / LLM / cross-encoder | **None in the current pipeline; test fixed-120 + LLM rerank end-to-end next** | On heading chunks, rerank still misses Q09 and Q28, the only questions every answer model got wrong, so it cannot raise answer accuracy at k = 5, and it adds ~0.94 s per query. Fixed-120 + rerank is the only configuration that retrieves both (recall@5 97%) at ~$0.20 per 1K queries for the rerank, but with ~2.8× more prompt tokens per chunk. That trade has not been measured end to end yet |
+| Answer model | Haiku / Sonnet / Opus | **Haiku** | Same answer accuracy (31/33), citation accuracy (30/33) and abstention (4/4) as Sonnet and Opus, at $0.15 / 1K questions vs $2.98 and $6.21, and the lowest p95 (1.4 s) |
 | Build vs buy | Custom RAG / managed search + RAG product | Custom when retrieval quality *is* the product or data can't leave; buy for a generic internal-docs bot |
 
 ### 2. What I'd measure and report

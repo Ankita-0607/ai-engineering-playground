@@ -1,6 +1,6 @@
 # Project 2: Tool Calling — Ops Concierge
 
-> **Status:** 🧪 code complete, offline tests passing · live results pending (`make p2`)
+> **Status:** ✅ code complete, offline tests passing · live results measured (`make p2`, 12 tasks, effort `low`)
 
 **Question this project answers:** *what does it take for a model to use tools reliably, and how do you measure it?*
 
@@ -52,13 +52,25 @@ pytest 02-tool-calling                                                # offline 
 
 ## Results
 
-_Pending the first live run. This table will hold measured numbers only._
+Measured with `make p2`: 12 tasks × 3 tiers × tool faults off/on, 0 errors. Total spend: **$1.01**.
 
 | Model | Tool faults | Task success | Tool recall | Avg tool calls | Avg turns | Tasks w/ parallel calls | $ / 1K tasks | p50 s | p95 s |
 |---|---|---|---|---|---|---|---|---|---|
-| | | | | | | | | | |
+| claude-haiku-5-5 | off | 100% | 100% | 2.08 | 2.33 | 6/12 | $0.57 | 3.27 | 5.16 |
+| claude-haiku-5-5 | on | 100% | 100% | 3.08 | 3.25 | 6/12 | $0.78 | 5.38 | 6.02 |
+| claude-sonnet-5-5 | off | 100% | 100% | 2.25 | 2.33 | 8/12 | $11.23 | 4.9 | 6.28 |
+| claude-sonnet-5-5 | on | 100% | 100% | 3.33 | 3.17 | 8/12 | $14.78 | 6.15 | 7.98 |
+| claude-opus-5-5 | off | 91.7% | 100% | 2.33 | 2.42 | 8/12 | $23.25 | 5.75 | 8.06 |
+| claude-opus-5-5 | on | 100% | 100% | 3.5 | 3.5 | 8/12 | $33.42 | 8.84 | 11.69 |
 
 **Reading guide:** *task success* is the headline. *Tool recall* (did it call the tools the task needs) separates "answered from memory" from "looked it up". Compare faults off vs on per model: the drop is the cost of unreliable upstreams. With 12 tasks, one task is 8 points.
+
+**What the numbers say** (n = 12, so one task is ~8 points; any single-task gap is noise):
+- **Every tier passed 12/12 with faults on**, and tool recall is 100% in all six cells. The task set is at ceiling, so it cannot separate the tiers yet.
+- **The one failure is a grading artifact.** Opus with faults off failed OPS11, but its answer was right: the run is stuck because the workspace is at its concurrency limit, 25 of 25 runs. The grader requires the substring `concurrent`, which "concurrency" does not contain. The table reports the measured score; the any-of group should accept "concurrency".
+- **Faults cost about one extra tool call per task** (+1.00 to +1.17 calls on every tier) and 32–44% more spend, with no loss in success.
+- **Haiku is ~19× cheaper than Sonnet and ~43× cheaper than Opus** per task with faults on ($0.78 vs $14.78 vs $33.42 per 1K), and the fastest (p95 6.0 s vs 8.0 s and 11.7 s).
+- **Sonnet and Opus parallelized more** (8/12 tasks vs Haiku's 6/12), but turns were about equal (2.33–2.42 with faults off), so it did not shorten the loop here.
 
 ---
 
@@ -67,7 +79,7 @@ _Pending the first live run. This table will hold measured numbers only._
 ### 1. Decisions and trade-offs
 | Decision | Options | Choice | Why |
 |---|---|---|---|
-| Model tier | Haiku / Sonnet / Opus | _after results_ | Cheapest tier whose success rate holds up **with faults on**, because production upstreams fail |
+| Model tier | Haiku / Sonnet / Opus | **Haiku** | 12/12 tasks and 100% tool recall with faults on, at $0.78 / 1K tasks (Sonnet $14.78, Opus $33.42) and the lowest p95 (6.0 s). Every tier hit the ceiling, so add harder multi-step tasks before ruling out an escalation tier |
 | Loop | Hand-written / SDK Tool Runner / agent framework | Hand-written here; Tool Runner in production | Same behaviour; the runner removes boilerplate. A framework earns its place only with multi-agent state or durable execution (Project 5) |
 | Tool granularity | Few broad tools / many narrow tools | Six narrow, read-only tools | Narrow tools are easier to describe, permission and test. Too many tools dilute selection; past ~20, use tool search |
 | Write access | Read-only / read + write | Read-only | Writes (refund, delete) need confirmation flows and audit logs. Ship read-only first and measure trust |
