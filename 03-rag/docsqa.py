@@ -36,8 +36,20 @@ class QAResult:
     question: str
     answer: Answer
     passages: list = field(default_factory=list)  # list[Chunk], in prompt order
-    cost_usd: float = 0.0
-    latency_s: float = 0.0
+    cost_usd: float = 0.0  # answer call only
+    latency_s: float = 0.0  # answer call only
+    retrieval_cost_usd: float = 0.0  # LLM calls inside retrieval (e.g. rerank); 0 for BM25/dense/hybrid
+    retrieval_latency_s: float = 0.0
+
+    @property
+    def total_cost_usd(self) -> float:
+        return self.cost_usd + self.retrieval_cost_usd
+
+    @property
+    def total_latency_s(self) -> float:
+        # The rerank call runs before the answer call, so their latencies add.
+        # First-stage retrieval is under 1 ms on this corpus and not counted.
+        return self.latency_s + self.retrieval_latency_s
 
     @property
     def cited_chunks(self) -> list:
@@ -56,7 +68,11 @@ def answer_question(
     model: str = "balanced",
     effort: str | None = "low",
 ) -> QAResult:
-    chunks = [c for c, _ in retriever.search(question, k)]
+    if hasattr(retriever, "search_with_usage"):
+        results, retrieval_cost, retrieval_latency = retriever.search_with_usage(question, k)
+    else:
+        results, retrieval_cost, retrieval_latency = retriever.search(question, k), 0.0, 0.0
+    chunks = [c for c, _ in results]
     parsed, res = llm.parse(
         f"<passages>\n{format_passages(chunks)}\n</passages>\n\nQuestion: {question}",
         Answer,
@@ -66,7 +82,7 @@ def answer_question(
         effort=effort,
         tag=f"docsqa:{model}",
     )
-    return QAResult(question, parsed, chunks, res.cost_usd, res.latency_s)
+    return QAResult(question, parsed, chunks, res.cost_usd, res.latency_s, retrieval_cost, retrieval_latency)
 
 
 def _norm(text: str) -> str:

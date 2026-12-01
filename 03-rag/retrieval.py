@@ -189,9 +189,16 @@ class LLMReranker:
         self.base, self.llm, self.model, self.candidates = base, llm, model, candidates
 
     def search(self, query: str, k: int = 5) -> Results:
+        return self.search_with_usage(query, k)[0]
+
+    def search_with_usage(self, query: str, k: int = 5) -> tuple[Results, float, float]:
+        """Like `search`, plus the rerank call's (cost_usd, latency_s).
+
+        Returned with the results rather than stored on the instance, so
+        concurrent searches can't mix up each other's numbers."""
         cands = self.base.search(query, self.candidates)
         passages = "\n\n".join(f"[{i}] {c.indexed_text}" for i, (c, _) in enumerate(cands, start=1))
-        parsed, _ = self.llm.parse(
+        parsed, res = self.llm.parse(
             f"Question: {query}\n\nPassages:\n{passages}\n\n"
             "Rank the passages by how directly they answer the question.",
             RerankResult,
@@ -202,7 +209,8 @@ class LLMReranker:
         )
         order = [i - 1 for i in dict.fromkeys(parsed.ranking) if 1 <= i <= len(cands)]
         order += [i for i in range(len(cands)) if i not in order]  # keep the rest, in original order
-        return [(cands[i][0], float(len(order) - r)) for r, i in enumerate(order)][:k]
+        results = [(cands[i][0], float(len(order) - r)) for r, i in enumerate(order)][:k]
+        return results, res.cost_usd, res.latency_s
 
 
 def _top(chunks: list[Chunk], scores: list[float], k: int) -> Results:

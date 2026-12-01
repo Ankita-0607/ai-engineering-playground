@@ -124,3 +124,27 @@ def test_results_table_handles_missing_metrics():
         "p95_latency_s": 2.0,
     }
     assert "| m | 50% | n/a | n/a | $0.10 | 1.0 | 2.0 |" in to_markdown([cell])
+
+
+def test_rerank_cost_is_counted_in_the_question_total():
+    q = next(g for g in GOLDEN if g["id"] == "Q21")
+    base = build_retrievers(heading_chunks(DOCS))["bm25"]
+    parsed = Answer(answerable=True, answer="Up to 500 runs per batch request.", citations=[1])
+    # FakeClient answers in call order: the rerank call first, then the answer call.
+    client = FakeClient([fake_message(parsed=RerankResult(ranking=[1])), fake_message(parsed=parsed)])
+    llm = LLM(client=client)
+    res = answer_question(llm, LLMReranker(base, llm), q["question"], k=3, model="fast")
+    calls = llm.tracker.records
+    assert [c.tag for c in calls] == ["rerank:fast", "docsqa:fast"]
+    assert res.retrieval_cost_usd == pytest.approx(calls[0].cost_usd) and res.retrieval_cost_usd > 0
+    assert res.cost_usd == pytest.approx(calls[1].cost_usd)
+    assert res.total_cost_usd == pytest.approx(calls[0].cost_usd + calls[1].cost_usd)
+    assert res.total_latency_s == pytest.approx(res.latency_s + res.retrieval_latency_s)
+
+
+def test_plain_retriever_adds_no_retrieval_cost():
+    q = next(g for g in GOLDEN if g["id"] == "Q21")
+    parsed = Answer(answerable=True, answer="Up to 500 runs per batch request.", citations=[1])
+    client = FakeClient([fake_message(parsed=parsed)])
+    res = answer_question(LLM(client=client), build_retrievers(heading_chunks(DOCS))["bm25"], q["question"], k=3)
+    assert res.retrieval_cost_usd == 0.0 and res.total_cost_usd == res.cost_usd

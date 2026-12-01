@@ -5,7 +5,8 @@
     python 03-rag/run_docsqa.py --retriever hybrid --rerank       # change the retrieval stage
 
 Defaults use the best configuration from eval_retrieval.py (heading chunks + BM25).
-Writes results/docsqa.json and prints a markdown table for the README.
+Writes results/docsqa.json and prints a markdown table for the README. Cost and latency
+per question include the rerank call when --rerank is on.
 """
 
 from __future__ import annotations
@@ -59,13 +60,16 @@ def run_one(llm, retriever, q, model, k, effort) -> dict:
             "cited": False,
             "error": f"{type(exc).__name__}: {exc}",
             "cost_usd": 0.0,
+            "rerank_cost_usd": 0.0,
             "latency_s": 0.0,
         }
     return {
         **score_answer(res, q),
         "answer": res.answer.model_dump(),
-        "cost_usd": res.cost_usd,
-        "latency_s": round(res.latency_s, 2),
+        "cost_usd": res.total_cost_usd,  # rerank + answer
+        "rerank_cost_usd": res.retrieval_cost_usd,
+        "latency_s": round(res.total_latency_s, 2),  # rerank + answer
+        "answer_latency_s": round(res.latency_s, 2),
     }
 
 
@@ -82,6 +86,7 @@ def summarize(rows: list[dict], model: str) -> dict:
         "citation_accuracy": round(sum(bool(r["cited"]) for r in ans) / len(ans), 3) if ans else None,
         "abstention_accuracy": round(sum(r["correct"] for r in unans) / len(unans), 3) if unans else None,
         "cost_per_1k_questions_usd": round(1000 * sum(r["cost_usd"] for r in rows) / len(rows), 4),
+        "rerank_cost_per_1k_questions_usd": round(1000 * sum(r["rerank_cost_usd"] for r in rows) / len(rows), 4),
         "p50_latency_s": lat[len(lat) // 2],
         "p95_latency_s": lat[max(0, int(round(0.95 * len(lat))) - 1)],
         "wrong": [r["id"] for r in rows if not r["correct"]],
