@@ -77,13 +77,18 @@ def main() -> None:
     for model in args.models:
         for variant in args.variants:
             print(f"running {variant} x {model} on {len(tickets)} tickets...", file=sys.stderr)
-            rows.append(run_cell(llm, tickets, variant, model, args.effort, args.workers))
+            row = run_cell(llm, tickets, variant, model, args.effort, args.workers)
+            if row["errors"] == row["n"]:
+                # Every call failed: a config problem (no API key, bad model ID), not a result.
+                # Stop before writing a table of 0% rows that looks like a measurement.
+                sys.exit(f"All {row['n']} calls failed for {variant} x {model}: {row['failures'][0]['error']}")
+            rows.append(row)
 
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps({"rows": rows, "usage": llm.tracker.summary()}, indent=2))
     print(to_markdown(rows))
-    print(f"\nTotal spend: ${llm.tracker.summary()['total_cost_usd']:.4f}  ->  {out}", file=sys.stderr)
+    print(f"\nTotal spend: ${llm.tracker.summary().get('total_cost_usd', 0):.4f}  ->  {out}", file=sys.stderr)
 
 
 if __name__ == "__main__":
