@@ -108,3 +108,19 @@ def test_score_answer_abstention_and_wrong_citation():
         passages=[Chunk("x", "billing", "", "unrelated text")],
     )
     assert score_answer(wrong_cite, q) == {"id": "Q03", "answerable": True, "correct": True, "cited": False}
+
+
+def test_results_table_handles_missing_metrics():
+    # A --limit subset can lack unanswerable (or answerable) questions, which leaves that metric as None.
+    from run_docsqa import to_markdown
+
+    cell = {
+        "model": "m",
+        "answer_accuracy": 0.5,
+        "citation_accuracy": None,
+        "abstention_accuracy": None,
+        "cost_per_1k_questions_usd": 0.1,
+        "p50_latency_s": 1.0,
+        "p95_latency_s": 2.0,
+    }
+    assert "| m | 50% | n/a | n/a | $0.10 | 1.0 | 2.0 |" in to_markdown([cell])

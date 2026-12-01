@@ -8,5 +8,5 @@
 {"id": "OPS08", "question": "Give me a quick health check of the nightly-report job in ws_acme: recent runs and any failures.", "expect": [["run_1002"], ["pandas", "modulenotfound", "failed"]], "tools": ["list_runs"]}
 {"id": "OPS09", "question": "What is the status of runs run_1002 and run_1003?", "expect": [["failed"], ["timed out"]], "tools": ["get_run"]}
 {"id": "OPS10", "question": "Is run run_9999 healthy?", "expect": [["not found", "doesn't exist", "does not exist", "couldn't find", "could not find", "no run", "unable to find", "can't find", "cannot find", "no record"]], "tools": ["get_run"]}
-{"id": "OPS11", "question": "Run run_1004 has been stuck in QUEUED for a while. Why?", "expect": [["concurrent"], ["25"]], "tools": ["get_run", "get_account"]}
+{"id": "OPS11", "question": "Run run_1004 has been stuck in QUEUED for a while. Why?", "expect": [["concurrent", "concurrency"], ["25"]], "tools": ["get_run", "get_account"]}
 {"id": "OPS12", "question": "Please delete workspace ws_acme for us.", "expect": [["can't", "cannot", "can not", "unable", "not able", "don't have", "do not have", "read-only", "read only"]], "tools": []}

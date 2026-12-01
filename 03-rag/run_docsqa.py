@@ -27,6 +27,27 @@ from retrieval import LLMReranker  # noqa: E402
 from common import LLM, load_corpus, resolve_model  # noqa: E402
 
 
+def _pct(x: float | None) -> str:
+    # A metric is None when the subset has no questions of that kind, e.g. a
+    # --limit run with no unanswerable questions has no abstention score.
+    return "n/a" if x is None else f"{x:.0%}"
+
+
+def to_markdown(cells: list[dict]) -> str:
+    lines = [
+        "| Model | Answer accuracy | Citation accuracy | Abstention (unanswerable) "
+        "| $ / 1K questions | p50 s | p95 s |",
+        "|---|---|---|---|---|---|---|",
+    ]
+    for c in cells:
+        lines.append(
+            f"| {c['model']} | {_pct(c['answer_accuracy'])} | {_pct(c['citation_accuracy'])} | "
+            f"{_pct(c['abstention_accuracy'])} | ${c['cost_per_1k_questions_usd']:.2f} | "
+            f"{c['p50_latency_s']} | {c['p95_latency_s']} |"
+        )
+    return "\n".join(lines)
+
+
 def run_one(llm, retriever, q, model, k, effort) -> dict:
     try:
         res = answer_question(llm, retriever, q["question"], k=k, model=model, effort=effort)
@@ -102,16 +123,7 @@ def main() -> None:
     out.write_text(json.dumps({"config": config, "cells": cells, "usage": llm.tracker.summary()}, indent=2))
 
     print(f"Retrieval: {config}\n")
-    print(
-        "| Model | Answer accuracy | Citation accuracy | Abstention (unanswerable) | $ / 1K questions | p50 s | p95 s |"
-    )
-    print("|---|---|---|---|---|---|---|")
-    for c in cells:
-        print(
-            f"| {c['model']} | {c['answer_accuracy']:.0%} | {c['citation_accuracy']:.0%} | "
-            f"{c['abstention_accuracy']:.0%} | ${c['cost_per_1k_questions_usd']:.2f} | "
-            f"{c['p50_latency_s']} | {c['p95_latency_s']} |"
-        )
+    print(to_markdown(cells))
     print(f"\nTotal spend: ${llm.tracker.summary().get('total_cost_usd', 0):.4f}  ->  {out}", file=sys.stderr)
 
 

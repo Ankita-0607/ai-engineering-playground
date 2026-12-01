@@ -103,3 +103,13 @@ def test_tasks_file_is_well_formed():
     names = {t["name"] for t in TOOLS}
     for t in tasks:
         assert set(t["tools"]) <= names and all(isinstance(g, list) and g for g in t["expect"])
+
+
+def test_ops11_accepts_concurrency_wording():
+    # Regression: a correct live answer said "concurrency limit" and failed a
+    # grader that only accepted "concurrent".
+    task = next(t for t in load_tasks() if t["id"] == "OPS11")
+    trace = Trace(
+        "q", answer="It is waiting because the workspace is at its concurrency limit: 25 of 25 runs.", stop="end_turn"
+    )
+    assert score_task(trace, task)["passed"] is True
