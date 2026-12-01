@@ -1,0 +1,1744 @@
+{
+  "config": {
+    "chunking": "fixed-120",
+    "retriever": "hybrid",
+    "rerank": true,
+    "k": 5
+  },
+  "cells": [
+    {
+      "model": "claude-haiku-5-5",
+      "n": 37,
+      "errors": 0,
+      "answer_accuracy": 0.97,
+      "citation_accuracy": 0.97,
+      "abstention_accuracy": 1.0,
+      "cost_per_1k_questions_usd": 0.222,
+      "p50_latency_s": 0.84,
+      "p95_latency_s": 1.47,
+      "wrong": [
+        "Q06"
+      ],
+      "rows": [
+        {
+          "id": "Q01",
+          "answerable": true,
+          "correct": true,
+          "cited": true,
+          "answer": {
+            "answerable": true,
+            "answer": "The Pro plan costs $49 per workspace per month.",
+            "citations": [
+              1
+            ]
+          },
+          "cost_usd": 0.000211,
+          "latency_s": 1.17
+        },
+        {
+          "id": "Q02",
+          "answerable": true,
+          "correct": true,
+          "cited": true,
+          "answer": {
+            "answerable": true,
+            "answer": "New runs are rejected with the error QUOTA_EXCEEDED until the next billing cycle. There are no overage charges on the Free plan.",
+            "citations": [
+              1,
+              2
+            ]
+          },
+          "cost_usd": 0.0002325,
+          "latency_s": 1.28
+        },
+        {
+          "id": "Q03",
+          "answerable": true,
+          "correct": true,
+          "cited": true,
+          "answer": {
+            "answerable": true,
+            "answer": "On the Pro plan, runs beyond 100,000 are billed at $0.40 per 1,000 runs. A spending cap can be set in Settings \u2192 Billing \u2192 Spend cap, and when the cap is hit, new runs are paused rather than rejected.",
+            "citations": [
+              1,
+              2
+            ]
+          },
+          "cost_usd": 0.0002445,
+          "latency_s": 0.84
+        },
+        {
+          "id": "Q04",
+          "answerable": true,
+          "correct": true,
+          "cited": true,
+          "answer": {
+            "answerable": true,
+            "answer": "On the Enterprise plan, the maximum run duration is 24 hours. Runs that exceed this are stopped and marked TIMED_OUT.",
+            "citations": [
+              1,
+              3
+            ]
+          },
+          "cost_usd": 0.00023180000000000002,
+          "latency_s": 0.74
+        },
+        {
+          "id": "Q05",
+          "answerable": true,
+          "correct": true,
+          "cited": true,
+          "answer": {
+            "answerable": true,
+            "answer": "On Pro, additional seats beyond the 20 included members cost $10 per member per month.",
+            "citations": [
+              1
+            ]
+          },
+          "cost_usd": 0.0002164,
+          "latency_s": 0.66
+        },
+        {
+          "id": "Q06",
+          "answerable": true,
+          "correct": false,
+          "cited": false,
+          "answer": {
+            "answerable": false,
+            "answer": "The docs don't cover when a voluntary move to a cheaper plan takes effect. They only describe downgrading to Free after the third failed payment attempt (day 14).",
+            "citations": []
+          },
+          "cost_usd": 0.000279,
+          "latency_s": 1.21
+        },
+        {
+          "id": "Q07",
+          "answerable": true,
+          "correct": true,
+          "cited": true,
+          "answer": {
+            "answerable": true,
+            "answer": "Yes. Annual billing is available for Pro and Enterprise plans and includes a 15% discount.",
+            "citations": [
+              1
+            ]
+          },
+          "cost_usd": 0.0002018,
+          "latency_s": 0.65
+        },
+        {
+          "id": "Q08",
+          "answerable": true,
+          "correct": true,
+          "cited": true,
+          "answer": {
+            "answerable": true,
+            "answer": "No. Nimbus Cloud does not accept PayPal; accepted payment methods are Visa, Mastercard, American Express, and ACH bank transfer (US only), and Enterprise customers can pay by invoice with Net 30 terms.",
+            "citations": [
+              1
+            ]
+          },
+          "cost_usd": 0.0002277,
+          "latency_s": 0.57
+        },
+        {
+          "id": "Q09",
+          "answerable": true,
+          "correct": true,
+          "cited": true,
+          "answer": {
+            "answerable": true,
+            "answer": "Yes. Annual plans are eligible for a prorated refund if you request it within the first 30 days after purchase, so a request made two weeks after buying a yearly subscription falls within that window.",
+            "citations": [
+              1,
+              2
+            ]
+          },
+          "cost_usd": 0.00021660000000000003,
+          "latency_s": 1.42
+        },
+        {
+          "id": "Q10",
+          "answerable": true,
+          "correct": true,
+          "cited": true,
+          "answer": {
+            "answerable": true,
+            "answer": "If a payment fails, Nimbus retries the card after 3 days and again after 7 days. After the third failed attempt (day 14), the workspace is downgraded to the Free plan. No data is deleted on downgrade, but jobs above Free plan limits stop running.",
+            "citations": [
+              1
+            ]
+          },
+          "cost_usd": 0.00024430000000000003,
+          "latency_s": 0.82
+        },
+        {
+          "id": "Q11",
+          "answerable": true,
+          "correct": true,
+          "cited": true,
+          "answer": {
+            "answerable": true,
+            "answer": "No. VAT numbers added after an invoice is issued are not applied retroactively, so adding it now will not change last month's invoice.",
+            "citations": [
+              1
+            ]
+          },
+          "cost_usd": 0.00019830000000000002,
+          "latency_s": 1.32
+        },
+        {
+          "id": "Q12",
+          "answerable": true,
+          "correct": true,
+          "cited": true,
+          "answer": {
+            "answerable": true,
+            "answer": "Nimbus runs in three regions: us-east (default), eu-west, and ap-south. The region is chosen when a project is created and cannot be changed later.",
+            "citations": [
+              1,
+              2
+            ]
+          },
+          "cost_usd": 0.000229,
+          "latency_s": 1.31
+        },
+        {
+          "id": "Q13",
+          "answerable": true,
+          "correct": true,
+          "cited": true,
+          "answer": {
+            "answerable": true,
+            "answer": "No, not directly. The region is chosen when a project is created and cannot be changed later. To move a project to another region, you must export its jobs and redeploy them into a new project in the other region.",
+            "citations": [
+              1
+            ]
+          },
+          "cost_usd": 0.0002294,
+          "latency_s": 0.82
+        },
+        {
+          "id": "Q14",
+          "answerable": true,
+          "correct": true,
+          "cited": true,
+          "answer": {
+            "answerable": true,
+            "answer": "A workspace can hold up to 50 projects.",
+            "citations": [
+              1
+            ]
+          },
+          "cost_usd": 0.00020830000000000002,
+          "latency_s": 0.62
+        },
+        {
+          "id": "Q15",
+          "answerable": true,
+          "correct": true,
+          "cited": true,
+          "answer": {
+            "answerable": true,
+            "answer": "Production API keys start with the prefix `nmb_live_`, while test mode keys start with `nmb_test_`.",
+            "citations": [
+              1
+            ]
+          },
+          "cost_usd": 0.00020420000000000003,
+          "latency_s": 1.28
+        },
+        {
+          "id": "Q16",
+          "answerable": true,
+          "correct": true,
+          "cited": true,
+          "answer": {
+            "answerable": true,
+            "answer": "Revoked keys stop working within 60 seconds.",
+            "citations": [
+              1
+            ]
+          },
+          "cost_usd": 0.0001949,
+          "latency_s": 1.16
+        },
+        {
+          "id": "Q17",
+          "answerable": true,
+          "correct": true,
+          "cited": true,
+          "answer": {
+            "answerable": true,
+            "answer": "OAuth access tokens expire after 1 hour.",
+            "citations": [
+              1
+            ]
+          },
+          "cost_usd": 0.0001683,
+          "latency_s": 0.63
+        },
+        {
+          "id": "Q18",
+          "answerable": true,
+          "correct": true,
+          "cited": true,
+          "answer": {
+            "answerable": true,
+            "answer": "A 403 Forbidden means the key is valid, but its role does not allow the action you are attempting. Each key has one of three roles: read, write, or admin, and you may need a higher role for the action.",
+            "citations": [
+              1,
+              2
+            ]
+          },
+          "cost_usd": 0.0002188,
+          "latency_s": 1.67
+        },
+        {
+          "id": "Q19",
+          "answerable": true,
+          "correct": true,
+          "cited": true,
+          "answer": {
+            "answerable": true,
+            "answer": "A Pro plan key can make 600 requests per minute, with a burst of 100.",
+            "citations": [
+              1
+            ]
+          },
+          "cost_usd": 0.00021590000000000002,
+          "latency_s": 0.67
+        },
+        {
+          "id": "Q20",
+          "answerable": true,
+          "correct": true,
+          "cited": true,
+          "answer": {
+            "answerable": true,
+            "answer": "When the API returns HTTP 429 Too Many Requests, the client should wait at least the number of seconds given in the Retry-After header, then retry with exponential backoff and jitter. Repeatedly ignoring Retry-After can lead to a temporary 15-minute block of the key.",
+            "citations": [
+              1,
+              2
+            ]
+          },
+          "cost_usd": 0.0002347,
+          "latency_s": 0.83
+        },
+        {
+          "id": "Q21",
+          "answerable": true,
+          "correct": true,
+          "cited": true,
+          "answer": {
+            "answerable": true,
+            "answer": "The batch endpoint POST /v2/runs/batch accepts up to 500 runs per request.",
+            "citations": [
+              1
+            ]
+          },
+          "cost_usd": 0.0002101,
+          "latency_s": 0.68
+        },
+        {
+          "id": "Q22",
+          "answerable": true,
+          "correct": true,
+          "cited": true,
+          "answer": {
+            "answerable": true,
+            "answer": "Yes, but only on the Enterprise plan. HIPAA support requires a signed BAA and is available only on the Enterprise plan.",
+            "citations": [
+              1
+            ]
+          },
+          "cost_usd": 0.000227,
+          "latency_s": 1.25
+        },
+        {
+          "id": "Q23",
+          "answerable": true,
+          "correct": true,
+          "cited": true,
+          "answer": {
+            "answerable": true,
+            "answer": "When a workspace is deleted, all data is permanently erased within 30 days, and deletion cannot be undone.",
+            "citations": [
+              1
+            ]
+          },
+          "cost_usd": 0.00020610000000000002,
+          "latency_s": 0.44
+        },
+        {
+          "id": "Q24",
+          "answerable": true,
+          "correct": true,
+          "cited": true,
+          "answer": {
+            "answerable": true,
+            "answer": "Report security issues to security@nimbus.example. Nimbus acknowledges reports within 2 business days and runs a bug bounty for valid findings.",
+            "citations": [
+              1
+            ]
+          },
+          "cost_usd": 0.0001974,
+          "latency_s": 0.72
+        },
+        {
+          "id": "Q25",
+          "answerable": true,
+          "correct": true,
+          "cited": true,
+          "answer": {
+            "answerable": true,
+            "answer": "Enterprise plans include a 99.95% monthly uptime SLA for the run scheduler and API.",
+            "citations": [
+              1,
+              2
+            ]
+          },
+          "cost_usd": 0.0002034,
+          "latency_s": 1.25
+        },
+        {
+          "id": "Q26",
+          "answerable": true,
+          "correct": true,
+          "cited": true,
+          "answer": {
+            "answerable": true,
+            "answer": "Enterprise customers receive a 25% credit of the monthly fee if monthly uptime falls below 99.0%. Credits must be requested within 30 days of the incident and cannot be exchanged for cash.",
+            "citations": [
+              1
+            ]
+          },
+          "cost_usd": 0.0003475,
+          "latency_s": 2.28
+        },
+        {
+          "id": "Q27",
+          "answerable": true,
+          "correct": true,
+          "cited": true,
+          "answer": {
+            "answerable": true,
+            "answer": "Pro customers have a first response target of 1 business day, via email at support@nimbus.example.",
+            "citations": [
+              1
+            ]
+          },
+          "cost_usd": 0.00019960000000000003,
+          "latency_s": 0.66
+        },
+        {
+          "id": "Q28",
+          "answerable": true,
+          "correct": true,
+          "cited": true,
+          "answer": {
+            "answerable": true,
+            "answer": "A run stays in QUEUED when you have reached your plan's concurrent run limit (2 on Free, 25 on Pro). Wait for running jobs to finish, cancel stale runs, or upgrade. Queued runs expire after 1 hour and are marked EXPIRED.",
+            "citations": [
+              1
+            ]
+          },
+          "cost_usd": 0.0002436,
+          "latency_s": 1.42
+        },
+        {
+          "id": "Q29",
+          "answerable": true,
+          "correct": true,
+          "cited": true,
+          "answer": {
+            "answerable": true,
+            "answer": "Docker images are limited to 10 GB (compressed). Use multi-stage builds and slim base images to stay under the limit.",
+            "citations": [
+              1
+            ]
+          },
+          "cost_usd": 0.000225,
+          "latency_s": 1.47
+        },
+        {
+          "id": "Q30",
+          "answerable": true,
+          "correct": true,
+          "cited": true,
+          "answer": {
+            "answerable": true,
+            "answer": "CLI tokens expire after 30 days, so you will need to run `nimbus login` again when they expire.",
+            "citations": [
+              1
+            ]
+          },
+          "cost_usd": 0.00019590000000000002,
+          "latency_s": 0.68
+        },
+        {
+          "id": "Q31",
+          "answerable": true,
+          "correct": true,
+          "cited": true,
+          "answer": {
+            "answerable": true,
+            "answer": "Nimbus retries a run event up to 8 times over 24 hours with exponential backoff if your endpoint does not return a 2xx status within 10 seconds. After the final failure, the endpoint is marked failing.",
+            "citations": [
+              1
+            ]
+          },
+          "cost_usd": 0.0002481,
+          "latency_s": 0.83
+        },
+        {
+          "id": "Q32",
+          "answerable": true,
+          "correct": true,
+          "cited": true,
+          "answer": {
+            "answerable": true,
+            "answer": "Reject any webhook whose X-Nimbus-Timestamp is more than 5 minutes old, to prevent replay attacks.",
+            "citations": [
+              1
+            ]
+          },
+          "cost_usd": 0.0002339,
+          "latency_s": 1.32
+        },
+        {
+          "id": "Q33",
+          "answerable": true,
+          "correct": true,
+          "cited": true,
+          "answer": {
+            "answerable": true,
+            "answer": "The largest webhook payload Nimbus accepts is 256 KB for both outgoing and incoming webhooks; larger payloads are rejected with 413 Payload Too Large.",
+            "citations": [
+              1
+            ]
+          },
+          "cost_usd": 0.0002315,
+          "latency_s": 0.75
+        },
+        {
+          "id": "U01",
+          "answerable": false,
+          "correct": true,
+          "cited": null,
+          "answer": {
+            "answerable": false,
+            "answer": "The docs don't cover whether Nimbus jobs can run on GPUs.",
+            "citations": []
+          },
+          "cost_usd": 0.0001978,
+          "latency_s": 1.23
+        },
+        {
+          "id": "U02",
+          "answerable": false,
+          "correct": true,
+          "cited": null,
+          "answer": {
+            "answerable": false,
+            "answer": "The docs don't cover whether Nimbus Cloud offers a Kubernetes operator.",
+            "citations": []
+          },
+          "cost_usd": 0.00020590000000000002,
+          "latency_s": 1.24
+        },
+        {
+          "id": "U03",
+          "answerable": false,
+          "correct": true,
+          "cited": null,
+          "answer": {
+            "answerable": false,
+            "answer": "The docs don't cover who the CEO of Nimbus is.",
+            "citations": []
+          },
+          "cost_usd": 0.00019830000000000002,
+          "latency_s": 1.29
+        },
+        {
+          "id": "U04",
+          "answerable": false,
+          "correct": true,
+          "cited": null,
+          "answer": {
+            "answerable": false,
+            "answer": "The docs don't cover whether Nimbus has a mobile app for monitoring runs.",
+            "citations": []
+          },
+          "cost_usd": 0.0002346,
+          "latency_s": 0.56
+        }
+      ]
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "n": 37,
+      "errors": 0,
+      "answer_accuracy": 0.97,
+      "citation_accuracy": 0.97,
+      "abstention_accuracy": 1.0,
+      "cost_per_1k_questions_usd": 4.4692,
+      "p50_latency_s": 1.44,
+      "p95_latency_s": 1.85,
+      "wrong": [
+        "Q06"
+      ],
+      "rows": [
+        {
+          "id": "Q01",
+          "answerable": true,
+          "correct": true,
+          "cited": true,
+          "answer": {
+            "answerable": true,
+            "answer": "The Pro plan costs $49 per workspace per month. Additional seats beyond the included members cost $10 per member per month.",
+            "citations": [
+              1,
+              2
+            ]
+          },
+          "cost_usd": 0.00445,
+          "latency_s": 1.85
+        },
+        {
+          "id": "Q02",
+          "answerable": true,
+          "correct": true,
+          "cited": true,
+          "answer": {
+            "answerable": true,
+            "answer": "When a Free workspace reaches its 1,000 included runs, new runs are rejected with error `QUOTA_EXCEEDED` until the next billing cycle. There are no overage charges on Free, and you can upgrade to Pro or wait for the next billing cycle.",
+            "citations": [
+              2,
+              3,
+              1
+            ]
+          },
+          "cost_usd": 0.00506,
+          "latency_s": 2.37
+        },
+        {
+          "id": "Q03",
+          "answerable": true,
+          "correct": true,
+          "cited": true,
+          "answer": {
+            "answerable": true,
+            "answer": "On the Pro plan, runs beyond the included 100,000 are billed at $0.40 per 1,000 runs. You can set a spend cap in Settings \u2192 Billing \u2192 Spend cap; when it is hit, new runs are paused rather than rejected.",
+            "citations": [
+              1,
+              2
+            ]
+          },
+          "cost_usd": 0.00479,
+          "latency_s": 1.65
+        },
+        {
+          "id": "Q04",
+          "answerable": true,
+          "correct": true,
+          "cited": true,
+          "answer": {
+            "answerable": true,
+            "answer": "On Enterprise, the maximum run duration is 24 hours. A run that exceeds its plan's maximum duration is stopped and marked `TIMED_OUT`.",
+            "citations": [
+              1,
+              2,
+              3
+            ]
+          },
+          "cost_usd": 0.004966,
+          "latency_s": 1.45
+        },
+        {
+          "id": "Q05",
+          "answerable": true,
+          "correct": true,
+          "cited": true,
+          "answer": {
+            "answerable": true,
+            "answer": "Additional seats on Pro cost $10 per member per month. Pro includes up to 20 members, so a 21st teammate would be an additional seat at that price.",
+            "citations": [
+              1,
+              2
+            ]
+          },
+          "cost_usd": 0.004558,
+          "latency_s": 1.42
+        },
+        {
+          "id": "Q06",
+          "answerable": true,
+          "correct": false,
+          "cited": false,
+          "answer": {
+            "answerable": false,
+            "answer": "The docs provided don't cover when a downgrade to a cheaper plan takes effect. They only describe an automatic downgrade to Free after failed payments, not a voluntary plan change.",
+            "citations": []
+          },
+          "cost_usd": 0.004562,
+          "latency_s": 1.55
+        },
+        {
+          "id": "Q07",
+          "answerable": true,
+          "correct": true,
+          "cited": true,
+          "answer": {
+            "answerable": true,
+            "answer": "Yes. Annual billing is available for Pro and Enterprise and includes a 15% discount.",
+            "citations": [
+              1
+            ]
+          },
+          "cost_usd": 0.004006,
+          "latency_s": 1.09
+        },
+        {
+          "id": "Q08",
+          "answerable": true,
+          "correct": true,
+          "cited": true,
+          "answer": {
+            "answerable": true,
+            "answer": "No. Nimbus does not accept PayPal or cryptocurrency. Accepted methods are Visa, Mastercard, American Express, and ACH bank transfer (US only), and Enterprise customers can pay by invoice with Net 30 terms.",
+            "citations": [
+              1
+            ]
+          },
+          "cost_usd": 0.004574,
+          "latency_s": 1.51
+        },
+        {
+          "id": "Q09",
+          "answerable": true,
+          "correct": true,
+          "cited": true,
+          "answer": {
+            "answerable": true,
+            "answer": "Yes. Annual plans can request a prorated refund within the first 30 days after purchase, so a purchase made two weeks ago is within that window. Contact billing@nimbus.example if there was a duplicate charge or billing error, which is always refunded in full.",
+            "citations": [
+              1,
+              2
+            ]
+          },
+          "cost_usd": 0.004532,
+          "latency_s": 1.52
+        },
+        {
+          "id": "Q10",
+          "answerable": true,
+          "correct": true,
+          "cited": true,
+          "answer": {
+            "answerable": true,
+            "answer": "If a payment fails, Nimbus retries the card after 3 days and again after 7 days. After the third failed attempt (day 14), the workspace is downgraded to the Free plan. No data is deleted on downgrade, but jobs above Free plan limits stop running.",
+            "citations": [
+              1
+            ]
+          },
+          "cost_usd": 0.004876,
+          "latency_s": 1.58
+        },
+        {
+          "id": "Q11",
+          "answerable": true,
+          "correct": true,
+          "cited": true,
+          "answer": {
+            "answerable": true,
+            "answer": "No. VAT numbers added after an invoice is issued are not applied retroactively, so last month's invoice won't be changed. You can add the number under Settings \u2192 Billing \u2192 Details.",
+            "citations": [
+              1,
+              2
+            ]
+          },
+          "cost_usd": 0.004126,
+          "latency_s": 1.26
+        },
+        {
+          "id": "Q12",
+          "answerable": true,
+          "correct": true,
+          "cited": true,
+          "answer": {
+            "answerable": true,
+            "answer": "Nimbus runs in three regions: `us-east` (default), `eu-west`, and `ap-south`. The region is chosen when a project is created and cannot be changed later.",
+            "citations": [
+              1,
+              2
+            ]
+          },
+          "cost_usd": 0.00462,
+          "latency_s": 1.44
+        },
+        {
+          "id": "Q13",
+          "answerable": true,
+          "correct": true,
+          "cited": true,
+          "answer": {
+            "answerable": true,
+            "answer": "Not directly: a project's region is chosen at creation and cannot be changed later. To move it, export its jobs and redeploy them into a new project in the other region (e.g. eu-west).",
+            "citations": [
+              1,
+              4
+            ]
+          },
+          "cost_usd": 0.004618,
+          "latency_s": 1.48
+        },
+        {
+          "id": "Q14",
+          "answerable": true,
+          "correct": true,
+          "cited": true,
+          "answer": {
+            "answerable": true,
+            "answer": "A workspace can hold up to 50 projects.",
+            "citations": [
+              1
+            ]
+          },
+          "cost_usd": 0.004156,
+          "latency_s": 1.24
+        },
+        {
+          "id": "Q15",
+          "answerable": true,
+          "correct": true,
+          "cited": true,
+          "answer": {
+            "answerable": true,
+            "answer": "Production API keys start with the prefix `nmb_live_` (test mode keys start with `nmb_test_`).",
+            "citations": [
+              1
+            ]
+          },
+          "cost_usd": 0.004064,
+          "latency_s": 1.05
+        },
+        {
+          "id": "Q16",
+          "answerable": true,
+          "correct": true,
+          "cited": true,
+          "answer": {
+            "answerable": true,
+            "answer": "Revoked keys stop working within 60 seconds.",
+            "citations": [
+              1
+            ]
+          },
+          "cost_usd": 0.00377,
+          "latency_s": 1.25
+        },
+        {
+          "id": "Q17",
+          "answerable": true,
+          "correct": true,
+          "cited": true,
+          "answer": {
+            "answerable": true,
+            "answer": "OAuth access tokens expire after 1 hour. Refresh tokens expire after 30 days of inactivity.",
+            "citations": [
+              1,
+              2
+            ]
+          },
+          "cost_usd": 0.003972,
+          "latency_s": 1.42
+        },
+        {
+          "id": "Q18",
+          "answerable": true,
+          "correct": true,
+          "cited": true,
+          "answer": {
+            "answerable": true,
+            "answer": "A 403 Forbidden means the key is valid but its role does not allow the action you attempted. Keys have one of three roles (read, write, admin), so you may need a key with a higher role, such as write to deploy jobs and trigger runs, or admin to manage members, billing, and other API keys.",
+            "citations": [
+              2,
+              1,
+              3
+            ]
+          },
+          "cost_usd": 0.004686,
+          "latency_s": 1.85
+        },
+        {
+          "id": "Q19",
+          "answerable": true,
+          "correct": true,
+          "cited": true,
+          "answer": {
+            "answerable": true,
+            "answer": "A Pro plan key can make 600 requests per minute, with a burst of 100.",
+            "citations": [
+              1
+            ]
+          },
+          "cost_usd": 0.004308,
+          "latency_s": 1.05
+        },
+        {
+          "id": "Q20",
+          "answerable": true,
+          "correct": true,
+          "cited": true,
+          "answer": {
+            "answerable": true,
+            "answer": "When the API returns HTTP 429 Too Many Requests, it includes a `Retry-After` header (in seconds). Your client should wait at least that long, then retry with exponential backoff and jitter. Repeatedly ignoring `Retry-After` can lead to a temporary 15-minute block of the key.",
+            "citations": [
+              1,
+              2
+            ]
+          },
+          "cost_usd": 0.004754,
+          "latency_s": 1.73
+        },
+        {
+          "id": "Q21",
+          "answerable": true,
+          "correct": true,
+          "cited": true,
+          "answer": {
+            "answerable": true,
+            "answer": "The batch endpoint `POST /v2/runs/batch` accepts up to 500 runs per request, and the call counts as a single API request.",
+            "citations": [
+              1
+            ]
+          },
+          "cost_usd": 0.004322,
+          "latency_s": 0.95
+        },
+        {
+          "id": "Q22",
+          "answerable": true,
+          "correct": true,
+          "cited": true,
+          "answer": {
+            "answerable": true,
+            "answer": "Yes, but only on the Enterprise plan. HIPAA support is available with a signed BAA on the Enterprise plan only.",
+            "citations": [
+              1
+            ]
+          },
+          "cost_usd": 0.004768,
+          "latency_s": 1.11
+        },
+        {
+          "id": "Q23",
+          "answerable": true,
+          "correct": true,
+          "cited": true,
+          "answer": {
+            "answerable": true,
+            "answer": "When a workspace is deleted, all data is permanently erased within 30 days. Deletion cannot be undone.",
+            "citations": [
+              1
+            ]
+          },
+          "cost_usd": 0.00455,
+          "latency_s": 1.12
+        },
+        {
+          "id": "Q24",
+          "answerable": true,
+          "correct": true,
+          "cited": true,
+          "answer": {
+            "answerable": true,
+            "answer": "Report security issues to security@nimbus.example. Reports are acknowledged within 2 business days, and a bug bounty is run for valid findings.",
+            "citations": [
+              1,
+              2
+            ]
+          },
+          "cost_usd": 0.003938,
+          "latency_s": 0.85
+        },
+        {
+          "id": "Q25",
+          "answerable": true,
+          "correct": true,
+          "cited": true,
+          "answer": {
+            "answerable": true,
+            "answer": "Enterprise plans include a 99.95% monthly uptime SLA for the run scheduler and API. If uptime falls below that, customers receive service credits (10% below 99.95%, 25% below 99.0%, 50% below 95.0%).",
+            "citations": [
+              1,
+              2
+            ]
+          },
+          "cost_usd": 0.004538,
+          "latency_s": 0.96
+        },
+        {
+          "id": "Q26",
+          "answerable": true,
+          "correct": true,
+          "cited": true,
+          "answer": {
+            "answerable": true,
+            "answer": "For Enterprise customers, if monthly uptime falls below 99.0% you receive a 25% credit (the 25% tier applies to uptime below 99.0% but not below 95.0%, where it becomes 50%). Credits must be requested within 30 days of the incident and cannot be exchanged for cash.",
+            "citations": [
+              1
+            ]
+          },
+          "cost_usd": 0.00479,
+          "latency_s": 1.59
+        },
+        {
+          "id": "Q27",
+          "answerable": true,
+          "correct": true,
+          "cited": true,
+          "answer": {
+            "answerable": true,
+            "answer": "Pro customers get support by email (support@nimbus.example) with a first response target of 1 business day.",
+            "citations": [
+              1
+            ]
+          },
+          "cost_usd": 0.00444,
+          "latency_s": 1.58
+        },
+        {
+          "id": "Q28",
+          "answerable": true,
+          "correct": true,
+          "cited": true,
+          "answer": {
+            "answerable": true,
+            "answer": "Your run is likely stuck in `QUEUED` because you've reached your plan's concurrent run limit (2 on Free, 25 on Pro). Wait for running jobs to finish, cancel stale runs, or upgrade; queued runs expire after 1 hour and are marked `EXPIRED`.",
+            "citations": [
+              1
+            ]
+          },
+          "cost_usd": 0.004942,
+          "latency_s": 1.7
+        },
+        {
+          "id": "Q29",
+          "answerable": true,
+          "correct": true,
+          "cited": true,
+          "answer": {
+            "answerable": true,
+            "answer": "Docker images are limited to 10 GB (compressed). If a deploy fails with `IMAGE_TOO_LARGE`, use multi-stage builds and slim base images.",
+            "citations": [
+              1
+            ]
+          },
+          "cost_usd": 0.00466,
+          "latency_s": 1.6
+        },
+        {
+          "id": "Q30",
+          "answerable": true,
+          "correct": true,
+          "cited": true,
+          "answer": {
+            "answerable": true,
+            "answer": "CLI tokens expire after 30 days. When you see `token expired`, run `nimbus login` again.",
+            "citations": [
+              1,
+              2
+            ]
+          },
+          "cost_usd": 0.003944,
+          "latency_s": 0.63
+        },
+        {
+          "id": "Q31",
+          "answerable": true,
+          "correct": true,
+          "cited": true,
+          "answer": {
+            "answerable": true,
+            "answer": "If your endpoint doesn't return a 2xx status within 10 seconds, Nimbus retries with exponential backoff up to 8 times over 24 hours. After the final failure the endpoint is marked `failing`, and after 3 consecutive days of failures it is automatically disabled.",
+            "citations": [
+              1,
+              2
+            ]
+          },
+          "cost_usd": 0.005152,
+          "latency_s": 1.72
+        },
+        {
+          "id": "Q32",
+          "answerable": true,
+          "correct": true,
+          "cited": true,
+          "answer": {
+            "answerable": true,
+            "answer": "You should reject requests whose `X-Nimbus-Timestamp` is more than 5 minutes old, to prevent replay attacks.",
+            "citations": [
+              1
+            ]
+          },
+          "cost_usd": 0.004678,
+          "latency_s": 1.38
+        },
+        {
+          "id": "Q33",
+          "answerable": true,
+          "correct": true,
+          "cited": true,
+          "answer": {
+            "answerable": true,
+            "answer": "Outgoing and incoming webhook payloads are limited to 256 KB. Larger payloads are rejected with `413 Payload Too Large`.",
+            "citations": [
+              1
+            ]
+          },
+          "cost_usd": 0.00452,
+          "latency_s": 1.04
+        },
+        {
+          "id": "U01",
+          "answerable": false,
+          "correct": true,
+          "cited": null,
+          "answer": {
+            "answerable": false,
+            "answer": "The docs provided don't cover GPU support for Nimbus jobs. They only state that jobs are Python 3.11+, Node.js 20+, or Docker image code.",
+            "citations": []
+          },
+          "cost_usd": 0.004246,
+          "latency_s": 1.26
+        },
+        {
+          "id": "U02",
+          "answerable": false,
+          "correct": true,
+          "cited": null,
+          "answer": {
+            "answerable": false,
+            "answer": "The docs provided don't cover whether Nimbus offers a Kubernetes operator.",
+            "citations": []
+          },
+          "cost_usd": 0.004098,
+          "latency_s": 1.47
+        },
+        {
+          "id": "U03",
+          "answerable": false,
+          "correct": true,
+          "cited": null,
+          "answer": {
+            "answerable": false,
+            "answer": "The docs don't cover who the CEO of Nimbus is.",
+            "citations": []
+          },
+          "cost_usd": 0.003966,
+          "latency_s": 1.37
+        },
+        {
+          "id": "U04",
+          "answerable": false,
+          "correct": true,
+          "cited": null,
+          "answer": {
+            "answerable": false,
+            "answer": "The docs provided don't cover whether there is a mobile app for monitoring runs.",
+            "citations": []
+          },
+          "cost_usd": 0.004362,
+          "latency_s": 1.52
+        }
+      ]
+    },
+    {
+      "model": "claude-opus-5-5",
+      "n": 37,
+      "errors": 0,
+      "answer_accuracy": 0.97,
+      "citation_accuracy": 0.97,
+      "abstention_accuracy": 1.0,
+      "cost_per_1k_questions_usd": 9.0859,
+      "p50_latency_s": 1.71,
+      "p95_latency_s": 2.05,
+      "wrong": [
+        "Q06"
+      ],
+      "rows": [
+        {
+          "id": "Q01",
+          "answerable": true,
+          "correct": true,
+          "cited": true,
+          "answer": {
+            "answerable": true,
+            "answer": "The Pro plan costs $49 per workspace per month, which includes 100,000 runs per month. Runs beyond 100,000 are billed at $0.40 per 1,000 runs, and seats beyond 20 members cost $10 per member per month.",
+            "citations": [
+              1,
+              2
+            ]
+          },
+          "cost_usd": 0.00972,
+          "latency_s": 1.9
+        },
+        {
+          "id": "Q02",
+          "answerable": true,
+          "correct": true,
+          "cited": true,
+          "answer": {
+            "answerable": true,
+            "answer": "Once a Free workspace reaches its 1,000 included runs for the month, new runs are rejected with the error `QUOTA_EXCEEDED` until the next billing cycle; there are no overage charges on Free. To keep running, you can upgrade to Pro or wait for the next billing cycle.",
+            "citations": [
+              2,
+              3,
+              1
+            ]
+          },
+          "cost_usd": 0.0103,
+          "latency_s": 1.97
+        },
+        {
+          "id": "Q03",
+          "answerable": true,
+          "correct": true,
+          "cited": true,
+          "answer": {
+            "answerable": true,
+            "answer": "On the Pro plan, runs beyond the included 100,000 per month are billed at $0.40 per 1,000 runs. You can set a spending cap in Settings \u2192 Billing \u2192 Spend cap; when the cap is hit, new runs are paused rather than rejected.",
+            "citations": [
+              2
+            ]
+          },
+          "cost_usd": 0.00976,
+          "latency_s": 1.86
+        },
+        {
+          "id": "Q04",
+          "answerable": true,
+          "correct": true,
+          "cited": true,
+          "answer": {
+            "answerable": true,
+            "answer": "On the Enterprise plan, a single run can last up to 24 hours. A run that exceeds its plan's maximum duration is stopped and marked `TIMED_OUT`, and it still counts toward your monthly run quota.",
+            "citations": [
+              1,
+              2,
+              3
+            ]
+          },
+          "cost_usd": 0.010008,
+          "latency_s": 1.79
+        },
+        {
+          "id": "Q05",
+          "answerable": true,
+          "correct": true,
+          "cited": true,
+          "answer": {
+            "answerable": true,
+            "answer": "Pro includes up to 20 members, and additional seats cost $10 per member per month. A 21st teammate would therefore add $10 per month.",
+            "citations": [
+              1
+            ]
+          },
+          "cost_usd": 0.008908,
+          "latency_s": 1.57
+        },
+        {
+          "id": "Q06",
+          "answerable": true,
+          "correct": false,
+          "cited": false,
+          "answer": {
+            "answerable": false,
+            "answer": "The provided docs don't cover when a voluntary downgrade to a cheaper plan takes effect. They only describe an automatic downgrade to the Free plan after the third failed payment attempt (day 14).",
+            "citations": []
+          },
+          "cost_usd": 0.00958,
+          "latency_s": 1.82
+        },
+        {
+          "id": "Q07",
+          "answerable": true,
+          "correct": true,
+          "cited": true,
+          "answer": {
+            "answerable": true,
+            "answer": "Yes. Annual billing is available for Pro and Enterprise plans and includes a 15% discount.",
+            "citations": [
+              1
+            ]
+          },
+          "cost_usd": 0.008052,
+          "latency_s": 1.48
+        },
+        {
+          "id": "Q08",
+          "answerable": true,
+          "correct": true,
+          "cited": true,
+          "answer": {
+            "answerable": true,
+            "answer": "No. Nimbus does not accept PayPal or cryptocurrency; accepted payment methods are Visa, Mastercard, American Express, and ACH bank transfer (US only), and Enterprise customers can also pay by invoice with Net 30 terms.",
+            "citations": [
+              1
+            ]
+          },
+          "cost_usd": 0.009188,
+          "latency_s": 1.8
+        },
+        {
+          "id": "Q09",
+          "answerable": true,
+          "correct": true,
+          "cited": true,
+          "answer": {
+            "answerable": true,
+            "answer": "Yes. Annual plans can request a prorated refund within the first 30 days after purchase, so a purchase made two weeks ago is still within that window.",
+            "citations": [
+              1,
+              2
+            ]
+          },
+          "cost_usd": 0.008364,
+          "latency_s": 1.6
+        },
+        {
+          "id": "Q10",
+          "answerable": true,
+          "correct": true,
+          "cited": true,
+          "answer": {
+            "answerable": true,
+            "answer": "If a payment fails, Nimbus retries the card after 3 days and again after 7 days; after the third failed attempt (day 14), the workspace is downgraded to the Free plan. No data is deleted on downgrade, but jobs above Free plan limits stop running.",
+            "citations": [
+              1
+            ]
+          },
+          "cost_usd": 0.009752,
+          "latency_s": 1.71
+        },
+        {
+          "id": "Q11",
+          "answerable": true,
+          "correct": true,
+          "cited": true,
+          "answer": {
+            "answerable": true,
+            "answer": "No. VAT numbers added after an invoice is issued are not applied retroactively, so last month's invoice won't be updated. You can add your VAT/GST number under *Settings \u2192 Billing \u2192 Details*.",
+            "citations": [
+              1
+            ]
+          },
+          "cost_usd": 0.008732,
+          "latency_s": 1.65
+        },
+        {
+          "id": "Q12",
+          "answerable": true,
+          "correct": true,
+          "cited": true,
+          "answer": {
+            "answerable": true,
+            "answer": "Nimbus runs in three regions: `us-east` (the default), `eu-west`, and `ap-south`. The region is chosen when a project is created and cannot be changed later; to move a project, export its jobs and redeploy them into a new project.",
+            "citations": [
+              1,
+              2
+            ]
+          },
+          "cost_usd": 0.008964,
+          "latency_s": 1.8
+        },
+        {
+          "id": "Q13",
+          "answerable": true,
+          "correct": true,
+          "cited": true,
+          "answer": {
+            "answerable": true,
+            "answer": "No, not directly. A project's region is chosen when the project is created and cannot be changed later. To move it to eu-west, export the project's jobs and redeploy them into a new project created in eu-west.",
+            "citations": [
+              1
+            ]
+          },
+          "cost_usd": 0.009256,
+          "latency_s": 1.71
+        },
+        {
+          "id": "Q14",
+          "answerable": true,
+          "correct": true,
+          "cited": true,
+          "answer": {
+            "answerable": true,
+            "answer": "A workspace can hold up to 50 projects.",
+            "citations": [
+              1
+            ]
+          },
+          "cost_usd": 0.008312,
+          "latency_s": 1.5
+        },
+        {
+          "id": "Q15",
+          "answerable": true,
+          "correct": true,
+          "cited": true,
+          "answer": {
+            "answerable": true,
+            "answer": "Production API keys start with the prefix `nmb_live_` (test mode keys start with `nmb_test_`).",
+            "citations": [
+              1
+            ]
+          },
+          "cost_usd": 0.008128,
+          "latency_s": 1.5
+        },
+        {
+          "id": "Q16",
+          "answerable": true,
+          "correct": true,
+          "cited": true,
+          "answer": {
+            "answerable": true,
+            "answer": "Revoked keys stop working within 60 seconds. To rotate without downtime, create a new key and deploy it to your services before revoking the old one.",
+            "citations": [
+              1
+            ]
+          },
+          "cost_usd": 0.008356,
+          "latency_s": 1.71
+        },
+        {
+          "id": "Q17",
+          "answerable": true,
+          "correct": true,
+          "cited": true,
+          "answer": {
+            "answerable": true,
+            "answer": "OAuth access tokens expire after 1 hour. Refresh tokens expire after 30 days of inactivity.",
+            "citations": [
+              1,
+              4
+            ]
+          },
+          "cost_usd": 0.00706,
+          "latency_s": 1.47
+        },
+        {
+          "id": "Q18",
+          "answerable": true,
+          "correct": true,
+          "cited": true,
+          "answer": {
+            "answerable": true,
+            "answer": "A `403 Forbidden` means your key is valid but its role does not allow the action you attempted. Keys have one of three roles: `read` (list jobs, runs, and logs), `write` (adds deploying jobs and triggering runs), and `admin` (adds managing members, billing, and other API keys), so you need a key whose role permits the action.",
+            "citations": [
+              3,
+              2,
+              1
+            ]
+          },
+          "cost_usd": 0.009712,
+          "latency_s": 2.12
+        },
+        {
+          "id": "Q19",
+          "answerable": true,
+          "correct": true,
+          "cited": true,
+          "answer": {
+            "answerable": true,
+            "answer": "A Pro plan API key can make 600 requests per minute, with a burst of 100.",
+            "citations": [
+              1
+            ]
+          },
+          "cost_usd": 0.008636,
+          "latency_s": 1.42
+        },
+        {
+          "id": "Q20",
+          "answerable": true,
+          "correct": true,
+          "cited": true,
+          "answer": {
+            "answerable": true,
+            "answer": "When the API returns HTTP 429 Too Many Requests, it includes a `Retry-After` header (in seconds). Your client should wait at least that long, then retry with exponential backoff and jitter. Repeatedly ignoring `Retry-After` can lead to a temporary 15-minute block of the key.",
+            "citations": [
+              1,
+              2
+            ]
+          },
+          "cost_usd": 0.009508,
+          "latency_s": 1.94
+        },
+        {
+          "id": "Q21",
+          "answerable": true,
+          "correct": true,
+          "cited": true,
+          "answer": {
+            "answerable": true,
+            "answer": "The batch endpoint `POST /v2/runs/batch` accepts up to 500 runs per request, and the whole batch counts as a single API request. Separately, run triggers are capped at 100 per second per project.",
+            "citations": [
+              1
+            ]
+          },
+          "cost_usd": 0.009104,
+          "latency_s": 1.81
+        },
+        {
+          "id": "Q22",
+          "answerable": true,
+          "correct": true,
+          "cited": true,
+          "answer": {
+            "answerable": true,
+            "answer": "Yes, but only on the Enterprise plan: HIPAA support, with a signed BAA, is available exclusively on Enterprise. Nimbus Cloud is also SOC 2 Type II certified and GDPR compliant.",
+            "citations": [
+              1
+            ]
+          },
+          "cost_usd": 0.009372,
+          "latency_s": 1.81
+        },
+        {
+          "id": "Q23",
+          "answerable": true,
+          "correct": true,
+          "cited": true,
+          "answer": {
+            "answerable": true,
+            "answer": "When a workspace is deleted, all data is permanently erased within 30 days. Deletion cannot be undone, and only Owners can delete a workspace.",
+            "citations": [
+              1
+            ]
+          },
+          "cost_usd": 0.009528,
+          "latency_s": 1.63
+        },
+        {
+          "id": "Q24",
+          "answerable": true,
+          "correct": true,
+          "cited": true,
+          "answer": {
+            "answerable": true,
+            "answer": "Report security issues to security@nimbus.example. Nimbus acknowledges reports within 2 business days and runs a bug bounty for valid findings.",
+            "citations": [
+              1,
+              2
+            ]
+          },
+          "cost_usd": 0.007916,
+          "latency_s": 1.6
+        },
+        {
+          "id": "Q25",
+          "answerable": true,
+          "correct": true,
+          "cited": true,
+          "answer": {
+            "answerable": true,
+            "answer": "Enterprise plans include a 99.95% monthly uptime SLA for the run scheduler and API. If uptime falls below this, Enterprise customers receive service credits: 10% of the monthly fee below 99.95%, 25% below 99.0%, and 50% below 95.0%. Credits must be requested within 30 days of the incident.",
+            "citations": [
+              1,
+              2
+            ]
+          },
+          "cost_usd": 0.009696,
+          "latency_s": 2.05
+        },
+        {
+          "id": "Q26",
+          "answerable": true,
+          "correct": true,
+          "cited": true,
+          "answer": {
+            "answerable": true,
+            "answer": "On Enterprise plans, if monthly uptime falls below 99.0%, you receive a 25% credit of the monthly fee (it rises to 50% below 95.0%). Credits must be requested within 30 days of the incident and cannot be exchanged for cash. Free and Pro plans have no SLA.",
+            "citations": [
+              1
+            ]
+          },
+          "cost_usd": 0.00958,
+          "latency_s": 2.03
+        },
+        {
+          "id": "Q27",
+          "answerable": true,
+          "correct": true,
+          "cited": true,
+          "answer": {
+            "answerable": true,
+            "answer": "Pro customers get support via email (support@nimbus.example) with a first response target of 1 business day.",
+            "citations": [
+              1
+            ]
+          },
+          "cost_usd": 0.008096,
+          "latency_s": 1.48
+        },
+        {
+          "id": "Q28",
+          "answerable": true,
+          "correct": true,
+          "cited": true,
+          "answer": {
+            "answerable": true,
+            "answer": "A run that sits waiting is stuck in `QUEUED`, which happens when you've reached your plan's concurrent run limit (2 on Free, 25 on Pro). Wait for running jobs to finish, cancel stale runs, or upgrade; note that queued runs expire after 1 hour and are marked `EXPIRED`.",
+            "citations": [
+              1
+            ]
+          },
+          "cost_usd": 0.010064,
+          "latency_s": 1.81
+        },
+        {
+          "id": "Q29",
+          "answerable": true,
+          "correct": true,
+          "cited": true,
+          "answer": {
+            "answerable": true,
+            "answer": "Docker images are limited to 10 GB (compressed). If a deploy fails with `IMAGE_TOO_LARGE`, use multi-stage builds and slim base images to reduce the size.",
+            "citations": [
+              1
+            ]
+          },
+          "cost_usd": 0.00944,
+          "latency_s": 1.37
+        },
+        {
+          "id": "Q30",
+          "answerable": true,
+          "correct": true,
+          "cited": true,
+          "answer": {
+            "answerable": true,
+            "answer": "CLI tokens expire after 30 days. When the CLI says `token expired`, run `nimbus login` again.",
+            "citations": [
+              1
+            ]
+          },
+          "cost_usd": 0.007908,
+          "latency_s": 1.62
+        },
+        {
+          "id": "Q31",
+          "answerable": true,
+          "correct": true,
+          "cited": true,
+          "answer": {
+            "answerable": true,
+            "answer": "If your endpoint doesn't return a 2xx status within 10 seconds, Nimbus retries with exponential backoff up to 8 times over 24 hours. After the final failure the endpoint is marked `failing`, and after 3 consecutive days of failures it is automatically disabled; you can still replay any event from the dashboard for up to 7 days.",
+            "citations": [
+              1,
+              2
+            ]
+          },
+          "cost_usd": 0.010468,
+          "latency_s": 1.71
+        },
+        {
+          "id": "Q32",
+          "answerable": true,
+          "correct": true,
+          "cited": true,
+          "answer": {
+            "answerable": true,
+            "answer": "Reject any webhook whose `X-Nimbus-Timestamp` is more than **5 minutes** old. This protects against replay attacks, and you should always verify the `X-Nimbus-Signature` header as well.",
+            "citations": [
+              1
+            ]
+          },
+          "cost_usd": 0.009876,
+          "latency_s": 1.76
+        },
+        {
+          "id": "Q33",
+          "answerable": true,
+          "correct": true,
+          "cited": true,
+          "answer": {
+            "answerable": true,
+            "answer": "Both outgoing and incoming webhook payloads are limited to 256 KB. Larger payloads are rejected with `413 Payload Too Large`.",
+            "citations": [
+              1
+            ]
+          },
+          "cost_usd": 0.00892,
+          "latency_s": 1.37
+        },
+        {
+          "id": "U01",
+          "answerable": false,
+          "correct": true,
+          "cited": null,
+          "answer": {
+            "answerable": false,
+            "answer": "The provided Nimbus docs don't cover GPU support. They describe the supported job types (Python 3.11+, Node.js 20+, or a Docker image) and the available regions, but they don't say whether jobs can run on GPUs.",
+            "citations": []
+          },
+          "cost_usd": 0.008912,
+          "latency_s": 1.52
+        },
+        {
+          "id": "U02",
+          "answerable": false,
+          "correct": true,
+          "cited": null,
+          "answer": {
+            "answerable": false,
+            "answer": "The provided Nimbus docs don't cover this; none of the passages mention a Kubernetes operator. They only describe the CLI (installed via pip or npm) and jobs written in Python, Node.js, or as Docker images.",
+            "citations": []
+          },
+          "cost_usd": 0.009076,
+          "latency_s": 1.67
+        },
+        {
+          "id": "U03",
+          "answerable": false,
+          "correct": true,
+          "cited": null,
+          "answer": {
+            "answerable": false,
+            "answer": "The provided Nimbus docs don't cover who the CEO of Nimbus is. They only describe the product itself: concepts, the quickstart, regions, troubleshooting and webhooks.",
+            "citations": []
+          },
+          "cost_usd": 0.008752,
+          "latency_s": 2.16
+        },
+        {
+          "id": "U04",
+          "answerable": false,
+          "correct": true,
+          "cited": null,
+          "answer": {
+            "answerable": false,
+            "answer": "The provided docs don't cover whether there is a mobile app for monitoring runs. They only describe the CLI, the API, and OAuth integrations.",
+            "citations": []
+          },
+          "cost_usd": 0.009176,
+          "latency_s": 0.92
+        }
+      ]
+    }
+  ],
+  "usage": {
+    "calls": 222,
+    "input_tokens": 510980,
+    "output_tokens": 13801,
+    "cache_read_tokens": 0,
+    "total_cost_usd": 0.542868,
+    "avg_cost_usd": 0.002445,
+    "p50_latency_s": 1.163,
+    "p95_latency_s": 1.849
+  }
+}
