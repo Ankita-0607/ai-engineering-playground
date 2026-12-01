@@ -1,0 +1,27 @@
+[project]
+name = "ai-engineering-playground"
+version = "0.1.0"
+description = "Eight small projects to learn AI engineering end to end, with Claude."
+requires-python = ">=3.11"
+dependencies = [
+    "anthropic>=2.15,<3",
+    "pydantic>=2.7",
+    "python-dotenv>=1.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[tool.setuptools]
+packages = ["common"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
