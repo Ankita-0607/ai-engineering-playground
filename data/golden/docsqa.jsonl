@@ -1,0 +1,37 @@
+{"id": "Q01", "question": "How much does the Pro plan cost per month?", "evidence": ["| Pro | $49 |"], "expect": [["49"]], "answerable": true}
+{"id": "Q02", "question": "What happens when a Free workspace has used all of its included runs?", "evidence": ["new runs are rejected with error `QUOTA_EXCEEDED`"], "expect": [["quota exceeded", "rejected"]], "answerable": true}
+{"id": "Q03", "question": "What do runs above the Pro quota cost?", "evidence": ["$0.40 per 1,000 runs"], "expect": [["0.40"]], "answerable": true}
+{"id": "Q04", "question": "What is the longest a single run can last on Enterprise?", "evidence": ["| 24 hours |", "24 h Enterprise"], "expect": [["24 hours", "24 h"]], "answerable": true}
+{"id": "Q05", "question": "We need a 21st teammate on Pro. What does an extra seat cost?", "evidence": ["Additional seats cost $10 per member per month"], "expect": [["10"]], "answerable": true}
+{"id": "Q06", "question": "If I move to a cheaper plan, when does the change apply?", "evidence": ["Downgrades take effect at the end of the current billing cycle"], "expect": [["end of the current billing cycle", "end of the billing cycle", "end of the cycle", "end of your current billing cycle"]], "answerable": true}
+{"id": "Q07", "question": "Is there a discount for paying yearly?", "evidence": ["includes a **15% discount**"], "expect": [["15%"]], "answerable": true}
+{"id": "Q08", "question": "Can I pay with PayPal?", "evidence": ["We do not accept PayPal or cryptocurrency"], "expect": [["not accept", "don't accept", "doesn't accept", "isn't accepted", "not accepted", "not supported", "no,", "no."]], "answerable": true}
+{"id": "Q09", "question": "We bought a yearly subscription two weeks ago and no longer need it. Can we get money back?", "evidence": ["prorated refund within the first 30 days"], "expect": [["30 days"], ["prorated"]], "answerable": true}
+{"id": "Q10", "question": "What happens to my workspace if my card keeps getting declined?", "evidence": ["the workspace is downgraded to the Free plan"], "expect": [["free plan", "downgraded"]], "answerable": true}
+{"id": "Q11", "question": "If I add our VAT number now, will it show up on last month's invoice?", "evidence": ["VAT numbers added after an invoice is issued are not applied retroactively"], "expect": [["retroactive"]], "answerable": true}
+{"id": "Q12", "question": "Which regions can I deploy to?", "evidence": ["`us-east` (default), `eu-west`, and `ap-south`"], "expect": [["us-east"], ["eu-west"], ["ap-south"]], "answerable": true}
+{"id": "Q13", "question": "Can I move an existing project from us-east to eu-west?", "evidence": ["cannot be changed later"], "expect": [["cannot be changed", "can't be changed", "cannot change", "can't change", "cannot be moved", "can't be moved", "not possible", "export"]], "answerable": true}
+{"id": "Q14", "question": "How many projects fit in one workspace?", "evidence": ["A workspace can hold up to 50 projects"], "expect": [["50"]], "answerable": true}
+{"id": "Q15", "question": "What do production API keys start with?", "evidence": ["`nmb_live_` (production)"], "expect": [["nmb_live"]], "answerable": true}
+{"id": "Q16", "question": "After I revoke a key, how long until it stops working?", "evidence": ["Revoked keys stop working within 60 seconds"], "expect": [["60 seconds", "1 minute", "one minute"]], "answerable": true}
+{"id": "Q17", "question": "How long is an OAuth access token valid?", "evidence": ["OAuth access tokens expire after 1 hour"], "expect": [["1 hour", "one hour", "60 minutes"]], "answerable": true}
+{"id": "Q18", "question": "My key is valid but I get 403 Forbidden. Why?", "evidence": ["`403 Forbidden`: the key is valid but its role does not allow the action"], "expect": [["role", "permission"]], "answerable": true}
+{"id": "Q19", "question": "How many API requests per minute can a Pro key make?", "evidence": ["| Pro | 600 | 100 |"], "expect": [["600"]], "answerable": true}
+{"id": "Q20", "question": "What should my client do when the API says Too Many Requests?", "evidence": ["with a `Retry-After` header"], "expect": [["retry after"], ["backoff", "back off"]], "answerable": true}
+{"id": "Q21", "question": "How many runs can I trigger with a single batch call?", "evidence": ["accepts up to 500 runs per request"], "expect": [["500"]], "answerable": true}
+{"id": "Q22", "question": "Can we use Nimbus for HIPAA workloads?", "evidence": ["HIPAA support (with a signed BAA) is available **only on the Enterprise plan**"], "expect": [["enterprise"]], "answerable": true}
+{"id": "Q23", "question": "After we delete our workspace, how long until the data is gone?", "evidence": ["permanently erased within **30 days**"], "expect": [["30 days"]], "answerable": true}
+{"id": "Q24", "question": "Where do I report a vulnerability I found?", "evidence": ["Report security issues to security@nimbus.example"], "expect": [["security@nimbus.example"]], "answerable": true}
+{"id": "Q25", "question": "What uptime does Nimbus guarantee for Enterprise customers?", "evidence": ["**99.95% monthly uptime SLA**"], "expect": [["99.95"]], "answerable": true}
+{"id": "Q26", "question": "What credit do we get if monthly uptime falls below 99%?", "evidence": ["Below 99.0%: 25% credit"], "expect": [["25%"]], "answerable": true}
+{"id": "Q27", "question": "How quickly does support answer Pro customers?", "evidence": ["| Pro | Email (support@nimbus.example) | 1 business day |"], "expect": [["1 business day", "one business day"]], "answerable": true}
+{"id": "Q28", "question": "My job never starts and just sits waiting. Why?", "evidence": ["Runs stay queued when you have reached your plan's **concurrent run limit**"], "expect": [["concurrent"]], "answerable": true}
+{"id": "Q29", "question": "How big can my container image be?", "evidence": ["Docker images are limited to **10 GB**"], "expect": [["10 gb"]], "answerable": true}
+{"id": "Q30", "question": "The CLI keeps logging me out. How long do its tokens last?", "evidence": ["CLI tokens expire after 30 days"], "expect": [["30 days"]], "answerable": true}
+{"id": "Q31", "question": "If my endpoint is down, how many times will Nimbus resend a run event?", "evidence": ["up to **8 times over 24 hours**"], "expect": [["8 times", "eight times", "8 retries", "eight retries", "up to 8"]], "answerable": true}
+{"id": "Q32", "question": "How old can a webhook's timestamp be before I should reject it?", "evidence": ["more than **5 minutes** old"], "expect": [["5 minutes", "five minutes"]], "answerable": true}
+{"id": "Q33", "question": "What is the largest webhook payload Nimbus accepts?", "evidence": ["limited to **256 KB**"], "expect": [["256"]], "answerable": true}
+{"id": "U01", "question": "Can Nimbus jobs run on GPUs?", "evidence": [], "expect": [], "answerable": false}
+{"id": "U02", "question": "Does Nimbus offer a Kubernetes operator?", "evidence": [], "expect": [], "answerable": false}
+{"id": "U03", "question": "Who is the CEO of Nimbus?", "evidence": [], "expect": [], "answerable": false}
+{"id": "U04", "question": "Is there a mobile app for monitoring runs?", "evidence": [], "expect": [], "answerable": false}

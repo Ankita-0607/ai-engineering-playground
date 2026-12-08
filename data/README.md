@@ -6,6 +6,7 @@
 |---|---|---|
 | `corpus/*.md` | RAG, agents, evals, deployment, security | 9 product docs, dense with checkable facts (prices, limits, timeouts, policies) |
 | `tickets.jsonl` | Prompt engineering, evals | 40 support tickets labeled with `category`, `priority`, `sentiment` |
+| `golden/docsqa.jsonl` | RAG, evals | 37 questions: 33 answerable (with a verbatim evidence string from the docs + expected facts) and 4 the docs don't cover |
 
 ## Ticket labels
 
