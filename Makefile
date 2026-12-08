@@ -1,4 +1,4 @@
-.PHONY: install test lint fmt check p1 p2 p3 p3-retrieval
+.PHONY: install test lint fmt check p1 p2 p3 p3-retrieval p4
 
 install:
 	pip install -e ".[dev]"
@@ -25,3 +25,6 @@ p3-retrieval:
 
 p3:
 	python 03-rag/run_docsqa.py
+
+p4:
+	python 04-ai-agents/run_research.py

@@ -17,7 +17,7 @@ dev = ["pytest>=8", "ruff>=0.6"]
 packages = ["common"]
 
 [tool.pytest.ini_options]
-testpaths = ["tests", "01-prompt-engineering", "02-tool-calling", "03-rag"]
+testpaths = ["tests", "01-prompt-engineering", "02-tool-calling", "03-rag", "04-ai-agents"]
 pythonpath = ["."]
 
 [tool.ruff]
@@ -31,3 +31,4 @@ select = ["E", "F", "I", "UP", "B"]
 "**/prompts.py" = ["E501"]  # prompt text reads better unwrapped
 "02-tool-calling/concierge.py" = ["E501"]  # system prompt text
 "03-rag/docsqa.py" = ["E501"]  # system prompt text
+"04-ai-agents/{agent,team,workflow}.py" = ["E501"]  # system prompt text

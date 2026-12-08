@@ -1,0 +1,86 @@
+[
+  {
+    "id": "note_1",
+    "topic": "Pro plan overage and spend cap",
+    "text": "Source: plans-and-limits doc. Pro plan ($49/month, 100,000 included runs/month): runs beyond 100,000 billed at $0.40 per 1,000 runs. Spend cap set in Settings > Billing > Spend cap; when hit, new runs are paused (not rejected). Free plan: QUOTA_EXCEEDED at 1,000 runs, no overage. Pro: up to 20 members, extra seats $10/member/month.",
+    "saved_at": "2026-12-08T17:20:08+00:00"
+  },
+  {
+    "id": "note_2",
+    "topic": "Duplicate charges and billing errors refund policy",
+    "text": "Source: billing doc, Billing and Invoices > Refunds. Duplicate charges or billing errors are always refunded in full; contact billing@nimbus.example with the invoice number. Monthly plans: no refunds for partial months.",
+    "saved_at": "2026-12-08T17:20:28+00:00"
+  },
+  {
+    "id": "note_3",
+    "topic": "Pro plan overage",
+    "text": "Source: plans-and-limits doc, Overages. Pro: runs beyond 100,000/month billed at $0.40 per 1,000 runs. Spend cap in Settings > Billing > Spend cap; when hit, runs are paused, not rejected. Free: QUOTA_EXCEEDED at 1,000 runs, no overage.",
+    "saved_at": "2026-12-08T17:20:28+00:00"
+  },
+  {
+    "id": "note_4",
+    "topic": "Run failure fixes (troubleshooting docs)",
+    "text": "Source: troubleshooting doc. ModuleNotFoundError: list deps in requirements.txt next to job file; Nimbus installs at deploy time, so redeploy after editing. TIMED_OUT: plan max duration (Free 5 min, Pro 60 min, Enterprise 24 h); split jobs or use checkpoints. Timed-out runs count toward quota. QUEUED: stuck when concurrent limit reached (Free 2, Pro 25); queued runs expire after 1 hour as EXPIRED. Fix: wait, cancel stale runs, or upgrade.",
+    "saved_at": "2026-12-08T17:20:42+00:00"
+  },
+  {
+    "id": "note_5",
+    "topic": "Plan comparison table (Free/Pro/Enterprise)",
+    "text": "Source: plans-and-limits doc. Free: $0, 1,000 runs/mo, 5 min max duration, 2 concurrent, 3-day log retention. Pro: $49/mo, 100,000 runs/mo, 60 min max, 25 concurrent, 30-day logs. Enterprise: custom from $1,500, custom runs, 24 h max, 500+ concurrent, 1-year logs. Prices exclude sales tax/VAT.",
+    "saved_at": "2026-12-08T17:20:56+00:00"
+  },
+  {
+    "id": "note_6",
+    "topic": "Regions and data residency",
+    "text": "Nimbus has three regions: us-east (default), eu-west, ap-south. A project's region is set at creation and cannot be changed; moving requires exporting jobs and redeploying to a new project. EU data residency requires eu-west projects. Source: docs getting-started > Regions; security-and-data > Data residency.",
+    "saved_at": "2026-12-08T17:21:10+00:00"
+  },
+  {
+    "id": "note_7",
+    "topic": "Team member seats by plan",
+    "text": "Source: plans-and-limits doc, Team members. Free: up to 3 members. Pro ($49/mo): up to 20 members; additional seats cost $10 per member per month. Enterprise: unlimited members, SSO and SCIM. Prices exclude sales tax/VAT.",
+    "saved_at": "2026-12-08T17:21:24+00:00"
+  },
+  {
+    "id": "note_8",
+    "topic": "Plan comparison and run duration limits",
+    "text": "Source: plans-and-limits doc. Free: $0, 1,000 runs/mo, 5 min max duration, 2 concurrent, 3-day logs. Pro: $49/mo, 100,000 runs/mo, 60 min max, 25 concurrent, 30-day logs. Enterprise: custom from $1,500, custom runs, 24 h max, 500+ concurrent, 1-year logs. Timed-out runs still count toward monthly run quota (plans-and-limits, Run duration).",
+    "saved_at": "2026-12-08T17:21:34+00:00"
+  },
+  {
+    "id": "note_9",
+    "topic": "Plan limits table (verified)",
+    "text": "Source: plans-and-limits doc. Free: $0, 1,000 included runs/month, 5 min max duration, 2 concurrent, 3-day logs, up to 3 members. Pro: $49/mo, 100,000 included runs/month, 60 min, 25 concurrent, 30-day logs, up to 20 members (extra $10/member/month). Enterprise: custom from $1,500, custom runs, 24 h, 500+ concurrent, 1-year logs, unlimited members.",
+    "saved_at": "2026-12-08T17:21:43+00:00"
+  },
+  {
+    "id": "note_10",
+    "topic": "HIPAA eligibility",
+    "text": "Source: security-and-data > Compliance. SOC 2 Type II and GDPR compliant. HIPAA support (with signed BAA) is available only on the Enterprise plan. Not PCI DSS certified.",
+    "saved_at": "2026-12-08T17:21:54+00:00"
+  },
+  {
+    "id": "note_11",
+    "topic": "Enterprise plan price",
+    "text": "Source: plans-and-limits > Plans and Limits table. Enterprise: custom pricing from $1,500 per workspace per month; custom runs, 24h max duration, 500+ concurrent, 1-year logs. Prices exclude sales tax/VAT (billing doc). Enterprise overage terms defined in contract.",
+    "saved_at": "2026-12-08T17:21:54+00:00"
+  },
+  {
+    "id": "note_12",
+    "topic": "Annual billing discount",
+    "text": "Source: billing > Billing cycle. Annual billing available for Pro and Enterprise with 15% discount. Source: billing > Refunds: annual plans get prorated refund within first 30 days; monthly plans no partial-month refunds. Billing errors refunded in full (billing@nimbus.example).",
+    "saved_at": "2026-12-08T17:21:56+00:00"
+  },
+  {
+    "id": "note_13",
+    "topic": "Pro support response time",
+    "text": "Source: support-and-sla doc. Pro plan: email support (support@nimbus.example), first response target 1 business day. Free: community forum, best effort. Enterprise: Slack Connect/phone, Sev 1 1-hour response 24/7, Sev 2 4 hours, Sev 3 1 business day.",
+    "saved_at": "2026-12-08T17:22:07+00:00"
+  },
+  {
+    "id": "note_14",
+    "topic": "Pro overage price and spend cap",
+    "text": "Source: plans-and-limits doc, Overages. Pro: runs beyond 100,000/month billed at $0.40 per 1,000 runs. Spend cap set in Settings > Billing > Spend cap; when hit, new runs are paused (not rejected). Free: QUOTA_EXCEEDED rejection at 1,000 runs, no overage.",
+    "saved_at": "2026-12-08T17:22:07+00:00"
+  }
+]
