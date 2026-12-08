@@ -1,7 +1,7 @@
-.PHONY: install test lint fmt check p1 p2 p3 p3-retrieval p4
+.PHONY: install test lint fmt check p1 p2 p3 p3-retrieval p4 p5
 
 install:
-	pip install -e ".[dev]"
+	pip install -e ".[dev,frameworks]"
 
 test:
 	pytest -q
@@ -28,3 +28,6 @@ p3:
 
 p4:
 	python 04-ai-agents/run_research.py
+
+p5:
+	python 05-agent-frameworks/run_frameworks.py

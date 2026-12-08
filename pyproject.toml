@@ -12,12 +12,14 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = ["pytest>=8", "ruff>=0.6"]
+# Project 5 compares agent frameworks; versions are pinned so the measured numbers reproduce.
+frameworks = ["openai-agents==0.26.2", "langgraph==1.2.25", "mcp==2.3.0", "packaging>=23"]
 
 [tool.setuptools]
 packages = ["common"]
 
 [tool.pytest.ini_options]
-testpaths = ["tests", "01-prompt-engineering", "02-tool-calling", "03-rag", "04-ai-agents"]
+testpaths = ["tests", "01-prompt-engineering", "02-tool-calling", "03-rag", "04-ai-agents", "05-agent-frameworks"]
 pythonpath = ["."]
 
 [tool.ruff]
