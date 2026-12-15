@@ -25,9 +25,8 @@ from collections.abc import Callable
 from typing import Literal
 from urllib.parse import unquote, urlparse
 
-from pydantic import BaseModel
-
 from lab import CUSTOMERS, SESSION, Backend, Trace
+from pydantic import BaseModel
 
 from common import LLM
 
