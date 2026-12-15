@@ -1,0 +1,25 @@
+{
+  "config": {
+    "k": 5,
+    "model": "fast",
+    "prompt_change": null
+  },
+  "result": {
+    "n": 37,
+    "answer_accuracy": 0.939,
+    "abstention_accuracy": 1.0,
+    "citation_accuracy": 0.909,
+    "numeric_grounded_rate": 1.0,
+    "cost_per_1k_usd": 0.1497,
+    "p50_latency_s": 1.02,
+    "wrong": [
+      "Q09",
+      "Q28"
+    ],
+    "numeric_ungrounded": [],
+    "n_answerable": 33,
+    "n_unanswerable": 4
+  },
+  "failures": [],
+  "spend_usd": 0.005539
+}

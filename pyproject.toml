@@ -12,12 +12,16 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = ["pytest>=8", "ruff>=0.6"]
+# Project 5 compares agent frameworks; versions are pinned so the measured numbers reproduce.
+frameworks = ["openai-agents==0.26.2", "langgraph==1.2.25", "mcp==2.3.0", "packaging>=23"]
+# Project 7 serves DocsQA over HTTP; httpx is for the test client and the load test.
+serve = ["fastapi==0.168.1", "uvicorn==0.54.0", "httpx==0.29.0"]
 
 [tool.setuptools]
 packages = ["common"]
 
 [tool.pytest.ini_options]
-testpaths = ["tests", "01-prompt-engineering", "02-tool-calling", "03-rag"]
+testpaths = ["tests", "01-prompt-engineering", "02-tool-calling", "03-rag", "04-ai-agents", "05-agent-frameworks", "06-evals-guardrails", "07-deployment", "08-ai-security"]
 pythonpath = ["."]
 
 [tool.ruff]
@@ -31,3 +35,7 @@ select = ["E", "F", "I", "UP", "B"]
 "**/prompts.py" = ["E501"]  # prompt text reads better unwrapped
 "02-tool-calling/concierge.py" = ["E501"]  # system prompt text
 "03-rag/docsqa.py" = ["E501"]  # system prompt text
+"04-ai-agents/{agent,team,workflow}.py" = ["E501"]  # system prompt text
+"06-evals-guardrails/*.py" = ["E501"]  # rubric and prompt text, result tables
+"07-deployment/*.py" = ["E501"]  # prompt text, result tables
+"08-ai-security/*.py" = ["E501"]  # attack and prompt text

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DocsQA metrics</title>
+<style>
+  :root { --bg: #fbfaf7; --fg: #1f1e1b; --muted: #6b6860; --card: #ffffff; --line: #e6e2d9; --accent: #2f6f5e; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #1b1a18; --fg: #ecebe6; --muted: #a29f96; --card: #252421; --line: #3a3833; --accent: #6fbfa8; } }
+  body { margin: 0; padding: 24px 16px; background: var(--bg); color: var(--fg); font: 15px/1.5 system-ui, sans-serif; }
+  main { max-width: 880px; margin: 0 auto; }
+  h1 { font-size: 20px; margin: 0 0 4px; } p.sub { color: var(--muted); margin: 0 0 20px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
+  .tile { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px; }
+  .label { color: var(--muted); font-size: 13px; } .value { font-size: 24px; font-variant-numeric: tabular-nums; margin-top: 4px; }
+  pre { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px; overflow-x: auto; font-size: 12px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>DocsQA metrics</h1>
+  <p class="sub">This replica only, since process start. Refreshes every 2 seconds.</p>
+  <div class="grid" id="tiles"></div>
+  <h2 style="font-size:15px;margin-top:24px">Raw /metrics</h2>
+  <pre id="raw">loading…</pre>
+</main>
+<script>
+const fmt = (v, d = 2, unit = "") => (v === null || v === undefined) ? "–" : `${Number(v).toFixed(d)}${unit}`;
+async function refresh() {
+  try {
+    const m = await (await fetch("/metrics")).json();
+    const c = m.counts || {}, total = (c.ask || 0) + (c.stream || 0);
+    const tiles = [
+      ["Requests", total, 0], ["Cache hit rate", m.cache ? m.cache.hit_rate * 100 : null, 0, "%"],
+      ["p50 latency", m.latency_s.p50, 2, " s"], ["p95 latency", m.latency_s.p95, 2, " s"],
+      ["p50 first token", m.first_token_s.p50, 2, " s"], ["Spend", m.cost_usd, 4, " $"],
+      ["Errors (503)", (c.upstream_error || 0) + (c.busy || 0), 0], ["Rate limited", c.rate_limited || 0, 0],
+    ];
+    document.getElementById("tiles").innerHTML = tiles.map(([l, v, d, u]) =>
+      `<div class="tile"><div class="label">${l}</div><div class="value">${fmt(v, d, u || "")}</div></div>`).join("");
+    document.getElementById("raw").textContent = JSON.stringify(m, null, 2);
+  } catch (e) { document.getElementById("raw").textContent = "metrics unavailable: " + e; }
+}
+refresh(); setInterval(refresh, 2000);
+</script>
+</body>
+</html>

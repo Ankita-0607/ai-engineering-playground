@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import json
 import os
+import threading
 import time
 from dataclasses import asdict, dataclass, field
 from datetime import UTC, datetime
@@ -92,8 +93,13 @@ class UsageTracker:
     def __init__(self, log_file: str | Path | None = None):
         self.records: list[CallRecord] = []
         self.log_file = Path(log_file) if log_file else None
+        self._lock = threading.Lock()
 
     def add(self, record: CallRecord) -> None:
+        with self._lock:
+            self._add(record)
+
+    def _add(self, record: CallRecord) -> None:
         self.records.append(record)
         if self.log_file:
             self.log_file.parent.mkdir(parents=True, exist_ok=True)
@@ -176,6 +182,24 @@ class LLM:
         result = self._finish(response, latency, tag)
         return response.parsed_output, result
 
+    def stream(
+        self,
+        prompt: str | list[dict[str, Any]],
+        *,
+        system: str | list[dict[str, Any]] | None = None,
+        model: str = "smart",
+        max_tokens: int = 16000,
+        effort: str | None = None,
+        cache_system: bool = False,
+        tag: str = "default",
+        **kwargs: Any,
+    ) -> LLMStream:
+        """Streaming completion. Iterate the result for text deltas; once it is exhausted,
+        `.result` holds the usual LLMResult (tracked like any call) and `.first_token_s`
+        the time to the first text delta."""
+        params = self._build_params(prompt, system, model, max_tokens, effort, cache_system, kwargs)
+        return LLMStream(self, params, tag)
+
     # ----------------------------------------------------------------- private
 
     def _build_params(self, prompt, system, model, max_tokens, effort, cache_system, extra):
@@ -191,15 +215,15 @@ class LLM:
         params.update(extra)
         return params
 
-    def _call(self, method: str, params: dict[str, Any]):
-        model_id = params["model"]
-        if self.use_fallbacks and model_id in FALLBACK_CAPABLE:
+    def _endpoint(self, params: dict[str, Any]):
+        if self.use_fallbacks and params["model"] in FALLBACK_CAPABLE:
             # Server-side fallback: if a safety classifier declines, the API
             # re-runs the request on a fallback model inside the same call.
-            endpoint = self.client.beta.messages
-            params = {**params, "betas": [FALLBACK_BETA], "fallbacks": "default"}
-        else:
-            endpoint = self.client.messages
+            return self.client.beta.messages, {**params, "betas": [FALLBACK_BETA], "fallbacks": "default"}
+        return self.client.messages, params
+
+    def _call(self, method: str, params: dict[str, Any]):
+        endpoint, params = self._endpoint(params)
         start = time.perf_counter()
         response = getattr(endpoint, method)(**params)
         return response, time.perf_counter() - start
@@ -227,3 +251,23 @@ class LLM:
 
         text = "".join(b.text for b in response.content if getattr(b, "type", None) == "text")
         return LLMResult(text=text, response=response, record=record)
+
+
+class LLMStream:
+    """A streamed call: `for text in stream: ...`, then `stream.result` and `stream.first_token_s`."""
+
+    def __init__(self, llm: LLM, params: dict[str, Any], tag: str):
+        self.llm, self.params, self.tag = llm, params, tag
+        self.result: LLMResult | None = None
+        self.first_token_s: float | None = None
+
+    def __iter__(self):
+        endpoint, params = self.llm._endpoint(self.params)
+        start = time.perf_counter()
+        with endpoint.stream(**params) as s:
+            for text in s.text_stream:
+                if self.first_token_s is None:
+                    self.first_token_s = time.perf_counter() - start
+                yield text
+            final = s.get_final_message()
+        self.result = self.llm._finish(final, time.perf_counter() - start, self.tag)

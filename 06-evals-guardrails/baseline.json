@@ -1,0 +1,82 @@
+{
+  "config": {
+    "k": 5,
+    "model": "fast"
+  },
+  "runs": [
+    {
+      "n": 37,
+      "answer_accuracy": 0.939,
+      "abstention_accuracy": 1.0,
+      "citation_accuracy": 0.909,
+      "numeric_grounded_rate": 1.0,
+      "cost_per_1k_usd": 0.1466,
+      "p50_latency_s": 0.91,
+      "wrong": [
+        "Q09",
+        "Q28"
+      ],
+      "numeric_ungrounded": [],
+      "n_answerable": 33,
+      "n_unanswerable": 4
+    },
+    {
+      "n": 37,
+      "answer_accuracy": 0.939,
+      "abstention_accuracy": 1.0,
+      "citation_accuracy": 0.909,
+      "numeric_grounded_rate": 1.0,
+      "cost_per_1k_usd": 0.1456,
+      "p50_latency_s": 0.84,
+      "wrong": [
+        "Q09",
+        "Q28"
+      ],
+      "numeric_ungrounded": [],
+      "n_answerable": 33,
+      "n_unanswerable": 4
+    },
+    {
+      "n": 37,
+      "answer_accuracy": 0.939,
+      "abstention_accuracy": 1.0,
+      "citation_accuracy": 0.909,
+      "numeric_grounded_rate": 1.0,
+      "cost_per_1k_usd": 0.1475,
+      "p50_latency_s": 0.71,
+      "wrong": [
+        "Q09",
+        "Q28"
+      ],
+      "numeric_ungrounded": [],
+      "n_answerable": 33,
+      "n_unanswerable": 4
+    }
+  ],
+  "thresholds": {
+    "answer_accuracy": {
+      "min": 0.909,
+      "worst_seen": 0.939,
+      "slack": "1 question"
+    },
+    "abstention_accuracy": {
+      "min": 0.75,
+      "worst_seen": 1.0,
+      "slack": "1 question"
+    },
+    "citation_accuracy": {
+      "min": 0.879,
+      "worst_seen": 0.909,
+      "slack": "1 question"
+    },
+    "numeric_grounded_rate": {
+      "min": 0.973,
+      "worst_seen": 1.0,
+      "slack": "1 question"
+    },
+    "cost_per_1k_usd": {
+      "max": 0.2213
+    }
+  },
+  "spend_usd": 0.0163
+}

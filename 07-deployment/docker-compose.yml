@@ -1,0 +1,17 @@
+# Local run of the service image:  docker compose -f 07-deployment/docker-compose.yml up --build
+services:
+  docsqa:
+    build:
+      context: ..
+      dockerfile: 07-deployment/Dockerfile
+    ports: ["8080:8080"]
+    environment:
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:?set ANTHROPIC_API_KEY}
+      DOCSQA_MODEL: fast
+      DOCSQA_CACHE: "1"
+      DOCSQA_MAX_CONCURRENCY: "8"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8080/readyz')"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
