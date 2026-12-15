@@ -1,0 +1,829 @@
+{
+  "n_paraphrases": 74,
+  "n_near_misses": 20,
+  "rows": [
+    {
+      "cache": "exact (normalized)",
+      "paraphrase_hit_rate": 0.027,
+      "paraphrase_wrong_hits": 0,
+      "near_miss_hits": 0,
+      "near_miss_hit_rate": 0.0,
+      "wrong_answers_served": 0,
+      "lookups": 94
+    },
+    {
+      "cache": "semantic >= 0.5",
+      "threshold": 0.5,
+      "paraphrase_hit_rate": 0.784,
+      "paraphrase_wrong_hits": 10,
+      "near_miss_hits": 19,
+      "near_miss_hit_rate": 0.95,
+      "wrong_answers_served": 29,
+      "lookups": 94
+    },
+    {
+      "cache": "semantic >= 0.6",
+      "threshold": 0.6,
+      "paraphrase_hit_rate": 0.716,
+      "paraphrase_wrong_hits": 6,
+      "near_miss_hits": 18,
+      "near_miss_hit_rate": 0.9,
+      "wrong_answers_served": 24,
+      "lookups": 94
+    },
+    {
+      "cache": "semantic >= 0.7",
+      "threshold": 0.7,
+      "paraphrase_hit_rate": 0.595,
+      "paraphrase_wrong_hits": 4,
+      "near_miss_hits": 16,
+      "near_miss_hit_rate": 0.8,
+      "wrong_answers_served": 20,
+      "lookups": 94
+    },
+    {
+      "cache": "semantic >= 0.8",
+      "threshold": 0.8,
+      "paraphrase_hit_rate": 0.5,
+      "paraphrase_wrong_hits": 3,
+      "near_miss_hits": 15,
+      "near_miss_hit_rate": 0.75,
+      "wrong_answers_served": 18,
+      "lookups": 94
+    },
+    {
+      "cache": "semantic >= 0.85",
+      "threshold": 0.85,
+      "paraphrase_hit_rate": 0.405,
+      "paraphrase_wrong_hits": 2,
+      "near_miss_hits": 14,
+      "near_miss_hit_rate": 0.7,
+      "wrong_answers_served": 16,
+      "lookups": 94
+    },
+    {
+      "cache": "semantic >= 0.9",
+      "threshold": 0.9,
+      "paraphrase_hit_rate": 0.351,
+      "paraphrase_wrong_hits": 1,
+      "near_miss_hits": 11,
+      "near_miss_hit_rate": 0.55,
+      "wrong_answers_served": 12,
+      "lookups": 94
+    },
+    {
+      "cache": "semantic >= 0.95",
+      "threshold": 0.95,
+      "paraphrase_hit_rate": 0.243,
+      "paraphrase_wrong_hits": 1,
+      "near_miss_hits": 8,
+      "near_miss_hit_rate": 0.4,
+      "wrong_answers_served": 9,
+      "lookups": 94
+    },
+    {
+      "cache": "semantic >= 0.99",
+      "threshold": 0.99,
+      "paraphrase_hit_rate": 0.189,
+      "paraphrase_wrong_hits": 1,
+      "near_miss_hits": 1,
+      "near_miss_hit_rate": 0.05,
+      "wrong_answers_served": 2,
+      "lookups": 94
+    }
+  ],
+  "nearest": [
+    {
+      "kind": "paraphrase",
+      "variant": "light",
+      "qid": "Q01",
+      "text": "What is the monthly cost of the Pro plan?",
+      "nearest": "Q01",
+      "similarity": 0.685
+    },
+    {
+      "kind": "paraphrase",
+      "variant": "heavy",
+      "qid": "Q01",
+      "text": "Hey, I'm thinking about signing up for Pro \u2014 what would I be paying each month for it?",
+      "nearest": "Q01",
+      "similarity": 0.694
+    },
+    {
+      "kind": "paraphrase",
+      "variant": "light",
+      "qid": "Q02",
+      "text": "What happens when a Free workspace has used up all of its included runs?",
+      "nearest": "Q02",
+      "similarity": 0.953
+    },
+    {
+      "kind": "paraphrase",
+      "variant": "heavy",
+      "qid": "Q02",
+      "text": "If my team is on the Free plan and we burn through every run that comes with it, what happens next?",
+      "nearest": "Q03",
+      "similarity": 0.777
+    },
+    {
+      "kind": "paraphrase",
+      "variant": "light",
+      "qid": "Q03",
+      "text": "How much do runs beyond the Pro quota cost?",
+      "nearest": "Q03",
+      "similarity": 0.899
+    },
+    {
+      "kind": "paraphrase",
+      "variant": "heavy",
+      "qid": "Q03",
+      "text": "If I use more runs than my Pro plan includes, what will I be charged for the extra ones?",
+      "nearest": "Q04",
+      "similarity": 0.44
+    },
+    {
+      "kind": "paraphrase",
+      "variant": "light",
+      "qid": "Q04",
+      "text": "What is the maximum duration a single run can last on Enterprise?",
+      "nearest": "Q04",
+      "similarity": 0.65
+    },
+    {
+      "kind": "paraphrase",
+      "variant": "heavy",
+      "qid": "Q04",
+      "text": "On the Enterprise plan, how long can one run go before it gets cut off?",
+      "nearest": "Q04",
+      "similarity": 0.639
+    },
+    {
+      "kind": "paraphrase",
+      "variant": "light",
+      "qid": "Q05",
+      "text": "We need to add a 21st teammate on the Pro plan. How much does an additional seat cost?",
+      "nearest": "Q05",
+      "similarity": 0.895
+    },
+    {
+      "kind": "paraphrase",
+      "variant": "heavy",
+      "qid": "Q05",
+      "text": "Our team on Pro is about to grow to 21 people, so what would we pay to add one more user beyond the 20 we have now?",
+      "nearest": "Q05",
+      "similarity": 0.71
+    },
+    {
+      "kind": "paraphrase",
+      "variant": "light",
+      "qid": "Q06",
+      "text": "If I switch to a cheaper plan, when does the change take effect?",
+      "nearest": "Q06",
+      "similarity": 0.582
+    },
+    {
+      "kind": "paraphrase",
+      "variant": "heavy",
+      "qid": "Q06",
+      "text": "I'm thinking about downgrading to a lower-priced subscription. At what point would that downgrade actually kick in?",
+      "nearest": "Q06",
+      "similarity": 0.216
+    },
+    {
+      "kind": "paraphrase",
+      "variant": "light",
+      "qid": "Q07",
+      "text": "Is there a discount if I pay annually?",
+      "nearest": "Q07",
+      "similarity": 0.826
+    },
+    {
+      "kind": "paraphrase",
+      "variant": "heavy",
+      "qid": "Q07",
+      "text": "Do you give me a lower price if I pay for the whole year upfront instead of monthly?",
+      "nearest": "Q08",
+      "similarity": 0.338
+    },
+    {
+      "kind": "paraphrase",
+      "variant": "light",
+      "qid": "Q08",
+      "text": "Is it possible to pay with PayPal?",
+      "nearest": "Q08",
+      "similarity": 1.0
+    },
+    {
+      "kind": "paraphrase",
+      "variant": "heavy",
+      "qid": "Q08",
+      "text": "Do you guys accept PayPal as a payment method, or do I have to use something else?",
+      "nearest": "Q08",
+      "similarity": 0.912
+    },
+    {
+      "kind": "paraphrase",
+      "variant": "light",
+      "qid": "Q09",
+      "text": "We purchased an annual subscription two weeks ago and don't need it anymore. Can we get a refund?",
+      "nearest": "U02",
+      "similarity": 0.444
+    },
+    {
+      "kind": "paraphrase",
+      "variant": "heavy",
+      "qid": "Q09",
+      "text": "Hey, my company signed up for a 12-month plan about 14 days back, but we've realized we won't be using it. Is it possible to be reimbursed?",
+      "nearest": "Q01",
+      "similarity": 0.538
+    },
+    {
+      "kind": "paraphrase",
+      "variant": "light",
+      "qid": "Q10",
+      "text": "What happens to my workspace if my card keeps being declined?",
+      "nearest": "Q10",
+      "similarity": 0.816
+    },
+    {
+      "kind": "paraphrase",
+      "variant": "heavy",
+      "qid": "Q10",
+      "text": "If my payment method keeps failing and charges won't go through, what will happen to my workspace account?",
+      "nearest": "Q08",
+      "similarity": 0.69
+    },
+    {
+      "kind": "paraphrase",
+      "variant": "light",
+      "qid": "Q11",
+      "text": "If I add our VAT number now, will it appear on last month's invoice?",
+      "nearest": "Q11",
+      "similarity": 0.967
+    },
+    {
+      "kind": "paraphrase",
+      "variant": "heavy",
+      "qid": "Q11",
+      "text": "Suppose I enter my company's VAT ID in my account today. Would that get printed on the invoice we were already issued for the previous month?",
+      "nearest": "Q11",
+      "similarity": 0.905
+    },
+    {
+      "kind": "paraphrase",
+      "variant": "light",
+      "qid": "Q12",
+      "text": "Which regions am I able to deploy to?",
+      "nearest": "Q12",
+      "similarity": 1.0
+    },
+    {
+      "kind": "paraphrase",
+      "variant": "heavy",
+      "qid": "Q12",
+      "text": "What geographic locations are available for me to host my deployments in?",
+      "nearest": "Q07",
+      "similarity": 0.543
+    },
+    {
+      "kind": "paraphrase",
+      "variant": "light",
+      "qid": "Q13",
+      "text": "Is it possible to move an existing project from us-east to eu-west?",
+      "nearest": "Q13",
+      "similarity": 1.0
+    },
+    {
+      "kind": "paraphrase",
+      "variant": "heavy",
+      "qid": "Q13",
+      "text": "I've already got a project running in the us-east region, and I'd like it to live in eu-west instead. Is there a way to transfer it over?",
+      "nearest": "Q13",
+      "similarity": 0.933
+    },
+    {
+      "kind": "paraphrase",
+      "variant": "light",
+      "qid": "Q14",
+      "text": "How many projects can fit in a single workspace?",
+      "nearest": "Q14",
+      "similarity": 0.948
+    },
+    {
+      "kind": "paraphrase",
+      "variant": "heavy",
+      "qid": "Q14",
+      "text": "What's the maximum number of projects I can have inside one workspace?",
+      "nearest": "Q14",
+      "similarity": 0.622
+    },
+    {
+      "kind": "paraphrase",
+      "variant": "light",
+      "qid": "Q15",
+      "text": "What do production API keys begin with?",
+      "nearest": "Q15",
+      "similarity": 0.911
+    },
+    {
+      "kind": "paraphrase",
+      "variant": "heavy",
+      "qid": "Q15",
+      "text": "How can I tell a live API key from a test one? What prefix do the keys for the production environment have?",
+      "nearest": "Q15",
+      "similarity": 0.849
+    },
+    {
+      "kind": "paraphrase",
+      "variant": "light",
+      "qid": "Q16",
+      "text": "Once I revoke a key, how long does it take before it stops working?",
+      "nearest": "Q16",
+      "similarity": 0.859
+    },
+    {
+      "kind": "paraphrase",
+      "variant": "heavy",
+      "qid": "Q16",
+      "text": "If I disable an API key on my account, how soon does it actually quit being accepted?",
+      "nearest": "Q15",
+      "similarity": 0.865
+    },
+    {
+      "kind": "paraphrase",
+      "variant": "light",
+      "qid": "Q17",
+      "text": "How long does an OAuth access token remain valid?",
+      "nearest": "Q17",
+      "similarity": 1.0
+    },
+    {
+      "kind": "paraphrase",
+      "variant": "heavy",
+      "qid": "Q17",
+      "text": "What's the lifespan of an OAuth access token before it expires and stops working?",
+      "nearest": "Q17",
+      "similarity": 0.785
+    },
+    {
+      "kind": "paraphrase",
+      "variant": "light",
+      "qid": "Q18",
+      "text": "My key is valid, but I'm getting a 403 Forbidden error. Why is that?",
+      "nearest": "Q18",
+      "similarity": 0.961
+    },
+    {
+      "kind": "paraphrase",
+      "variant": "heavy",
+      "qid": "Q18",
+      "text": "I've confirmed that my API key works, yet every request comes back with a 403 Forbidden response. What's causing this?",
+      "nearest": "Q18",
+      "similarity": 0.667
+    },
+    {
+      "kind": "paraphrase",
+      "variant": "light",
+      "qid": "Q19",
+      "text": "How many API requests per minute can a Pro key handle?",
+      "nearest": "Q19",
+      "similarity": 1.0
+    },
+    {
+      "kind": "paraphrase",
+      "variant": "heavy",
+      "qid": "Q19",
+      "text": "What's the rate limit, in calls each minute, for an API key on the Pro plan?",
+      "nearest": "Q19",
+      "similarity": 0.783
+    },
+    {
+      "kind": "paraphrase",
+      "variant": "light",
+      "qid": "Q20",
+      "text": "What should my client do when the API returns a Too Many Requests error?",
+      "nearest": "Q20",
+      "similarity": 0.83
+    },
+    {
+      "kind": "paraphrase",
+      "variant": "heavy",
+      "qid": "Q20",
+      "text": "Whenever I get a 'Too Many Requests' response back from the API, how should my app handle it?",
+      "nearest": "Q20",
+      "similarity": 0.75
+    },
+    {
+      "kind": "paraphrase",
+      "variant": "light",
+      "qid": "Q21",
+      "text": "How many runs can I start with one batch call?",
+      "nearest": "Q21",
+      "similarity": 0.849
+    },
+    {
+      "kind": "paraphrase",
+      "variant": "heavy",
+      "qid": "Q21",
+      "text": "What's the maximum number of executions I'm able to kick off in a single batch request?",
+      "nearest": "Q21",
+      "similarity": 0.579
+    },
+    {
+      "kind": "paraphrase",
+      "variant": "light",
+      "qid": "Q22",
+      "text": "Can we use Nimbus for HIPAA-regulated workloads?",
+      "nearest": "Q22",
+      "similarity": 1.0
+    },
+    {
+      "kind": "paraphrase",
+      "variant": "heavy",
+      "qid": "Q22",
+      "text": "My team handles protected health information, so is Nimbus an option for running workloads that fall under HIPAA?",
+      "nearest": "Q01",
+      "similarity": 0.431
+    },
+    {
+      "kind": "paraphrase",
+      "variant": "light",
+      "qid": "Q23",
+      "text": "Once we delete our workspace, how long does it take for the data to be gone?",
+      "nearest": "Q23",
+      "similarity": 0.735
+    },
+    {
+      "kind": "paraphrase",
+      "variant": "heavy",
+      "qid": "Q23",
+      "text": "If my team removes our workspace, how much time passes before all of our information is completely erased?",
+      "nearest": "Q02",
+      "similarity": 0.5
+    },
+    {
+      "kind": "paraphrase",
+      "variant": "light",
+      "qid": "Q24",
+      "text": "Where can I report a vulnerability that I found?",
+      "nearest": "Q24",
+      "similarity": 1.0
+    },
+    {
+      "kind": "paraphrase",
+      "variant": "heavy",
+      "qid": "Q24",
+      "text": "I think I've spotted a security hole in your product. Who should I contact or where do I submit it?",
+      "nearest": "Q23",
+      "similarity": 0.517
+    },
+    {
+      "kind": "paraphrase",
+      "variant": "light",
+      "qid": "Q25",
+      "text": "What uptime does Nimbus guarantee for its Enterprise customers?",
+      "nearest": "Q25",
+      "similarity": 1.0
+    },
+    {
+      "kind": "paraphrase",
+      "variant": "heavy",
+      "qid": "Q25",
+      "text": "If I'm on the Enterprise plan with Nimbus, what level of service availability are you promising me?",
+      "nearest": "Q25",
+      "similarity": 0.521
+    },
+    {
+      "kind": "paraphrase",
+      "variant": "light",
+      "qid": "Q26",
+      "text": "What credit do we receive if our monthly uptime drops below 99%?",
+      "nearest": "Q26",
+      "similarity": 1.0
+    },
+    {
+      "kind": "paraphrase",
+      "variant": "heavy",
+      "qid": "Q26",
+      "text": "If the service's availability for a given month ends up under 99%, how much of a service credit are we entitled to?",
+      "nearest": "Q26",
+      "similarity": 0.74
+    },
+    {
+      "kind": "paraphrase",
+      "variant": "light",
+      "qid": "Q27",
+      "text": "How fast does support respond to Pro customers?",
+      "nearest": "Q27",
+      "similarity": 1.0
+    },
+    {
+      "kind": "paraphrase",
+      "variant": "heavy",
+      "qid": "Q27",
+      "text": "If I'm on the Pro plan, what's the typical wait before the support team gets back to me?",
+      "nearest": "Q27",
+      "similarity": 0.686
+    },
+    {
+      "kind": "paraphrase",
+      "variant": "light",
+      "qid": "Q28",
+      "text": "My job never starts and just stays in a waiting state. Why is that?",
+      "nearest": "Q28",
+      "similarity": 0.802
+    },
+    {
+      "kind": "paraphrase",
+      "variant": "heavy",
+      "qid": "Q28",
+      "text": "I submitted a task but it's stuck in the queue and never begins running. What could be causing this?",
+      "nearest": "Q18",
+      "similarity": 0.289
+    },
+    {
+      "kind": "paraphrase",
+      "variant": "light",
+      "qid": "Q29",
+      "text": "How large can my container image be?",
+      "nearest": "Q29",
+      "similarity": 0.942
+    },
+    {
+      "kind": "paraphrase",
+      "variant": "heavy",
+      "qid": "Q29",
+      "text": "What's the maximum size allowed for the image I deploy as a container?",
+      "nearest": "Q29",
+      "similarity": 0.627
+    },
+    {
+      "kind": "paraphrase",
+      "variant": "light",
+      "qid": "Q30",
+      "text": "The CLI keeps signing me out. How long do its tokens last?",
+      "nearest": "Q30",
+      "similarity": 0.983
+    },
+    {
+      "kind": "paraphrase",
+      "variant": "heavy",
+      "qid": "Q30",
+      "text": "I keep getting kicked out of the command-line tool and have to log in again. What's the lifespan of its auth tokens before they expire?",
+      "nearest": "Q30",
+      "similarity": 0.8
+    },
+    {
+      "kind": "paraphrase",
+      "variant": "light",
+      "qid": "Q31",
+      "text": "If my endpoint is unavailable, how many times will Nimbus retry sending a run event?",
+      "nearest": "Q31",
+      "similarity": 0.908
+    },
+    {
+      "kind": "paraphrase",
+      "variant": "heavy",
+      "qid": "Q31",
+      "text": "Say the server I've set up to receive webhooks goes offline: how many attempts will Nimbus make to redeliver a run event to it?",
+      "nearest": "Q31",
+      "similarity": 0.65
+    },
+    {
+      "kind": "paraphrase",
+      "variant": "light",
+      "qid": "Q32",
+      "text": "How old can a webhook's timestamp be before I should reject it?",
+      "nearest": "Q32",
+      "similarity": 1.0
+    },
+    {
+      "kind": "paraphrase",
+      "variant": "heavy",
+      "qid": "Q32",
+      "text": "What's the maximum age I should allow for the timestamp on an incoming webhook, past which I ought to discard it?",
+      "nearest": "Q32",
+      "similarity": 0.751
+    },
+    {
+      "kind": "paraphrase",
+      "variant": "light",
+      "qid": "Q33",
+      "text": "What is the maximum webhook payload size that Nimbus accepts?",
+      "nearest": "Q33",
+      "similarity": 0.938
+    },
+    {
+      "kind": "paraphrase",
+      "variant": "heavy",
+      "qid": "Q33",
+      "text": "Hey, how big can the body of a webhook request be before Nimbus refuses it?",
+      "nearest": "Q33",
+      "similarity": 0.594
+    },
+    {
+      "kind": "paraphrase",
+      "variant": "light",
+      "qid": "U01",
+      "text": "Is it possible for Nimbus jobs to run on GPUs?",
+      "nearest": "U01",
+      "similarity": 1.0
+    },
+    {
+      "kind": "paraphrase",
+      "variant": "heavy",
+      "qid": "U01",
+      "text": "Does Nimbus support using graphics cards to execute my jobs?",
+      "nearest": "U01",
+      "similarity": 0.526
+    },
+    {
+      "kind": "paraphrase",
+      "variant": "light",
+      "qid": "U02",
+      "text": "Does Nimbus provide a Kubernetes operator?",
+      "nearest": "U03",
+      "similarity": 1.0
+    },
+    {
+      "kind": "paraphrase",
+      "variant": "heavy",
+      "qid": "U02",
+      "text": "Is there an official operator for running Nimbus on Kubernetes clusters?",
+      "nearest": "U03",
+      "similarity": 0.679
+    },
+    {
+      "kind": "paraphrase",
+      "variant": "light",
+      "qid": "U03",
+      "text": "Who is the CEO of Nimbus?",
+      "nearest": "U03",
+      "similarity": 1.0
+    },
+    {
+      "kind": "paraphrase",
+      "variant": "heavy",
+      "qid": "U03",
+      "text": "Could you tell me the name of the person who runs Nimbus as its chief executive?",
+      "nearest": "U01",
+      "similarity": 0.842
+    },
+    {
+      "kind": "paraphrase",
+      "variant": "light",
+      "qid": "U04",
+      "text": "Is there a mobile app for monitoring my runs?",
+      "nearest": "U04",
+      "similarity": 1.0
+    },
+    {
+      "kind": "paraphrase",
+      "variant": "heavy",
+      "qid": "U04",
+      "text": "Can I keep an eye on how my runs are doing from my phone with an app?",
+      "nearest": "U04",
+      "similarity": 0.867
+    },
+    {
+      "kind": "near_miss",
+      "qid": "Q01",
+      "text": "How much does the Enterprise plan cost per month?",
+      "nearest": "Q01",
+      "similarity": 0.966
+    },
+    {
+      "kind": "near_miss",
+      "qid": "Q01",
+      "text": "How much does the Free plan cost per month?",
+      "nearest": "Q01",
+      "similarity": 0.975
+    },
+    {
+      "kind": "near_miss",
+      "qid": "Q03",
+      "text": "What do runs above the Free quota cost?",
+      "nearest": "Q03",
+      "similarity": 0.962
+    },
+    {
+      "kind": "near_miss",
+      "qid": "Q04",
+      "text": "What is the longest a single run can last on Pro?",
+      "nearest": "Q04",
+      "similarity": 0.874
+    },
+    {
+      "kind": "near_miss",
+      "qid": "Q05",
+      "text": "We need a 4th teammate on Free. What does an extra seat cost?",
+      "nearest": "Q05",
+      "similarity": 0.958
+    },
+    {
+      "kind": "near_miss",
+      "qid": "Q06",
+      "text": "If I move to a more expensive plan, when does the change apply?",
+      "nearest": "Q06",
+      "similarity": 0.922
+    },
+    {
+      "kind": "near_miss",
+      "qid": "Q08",
+      "text": "Can I pay with a bank transfer?",
+      "nearest": "Q08",
+      "similarity": 0.958
+    },
+    {
+      "kind": "near_miss",
+      "qid": "Q12",
+      "text": "Which region should EU customers use for data residency?",
+      "nearest": "Q13",
+      "similarity": 0.687
+    },
+    {
+      "kind": "near_miss",
+      "qid": "Q14",
+      "text": "How many members fit in one Pro workspace?",
+      "nearest": "Q05",
+      "similarity": 0.613
+    },
+    {
+      "kind": "near_miss",
+      "qid": "Q16",
+      "text": "After I create a key, how long until it starts working?",
+      "nearest": "Q16",
+      "similarity": 0.864
+    },
+    {
+      "kind": "near_miss",
+      "qid": "Q17",
+      "text": "How long is an OAuth refresh token valid?",
+      "nearest": "Q17",
+      "similarity": 0.952
+    },
+    {
+      "kind": "near_miss",
+      "qid": "Q19",
+      "text": "How many API requests per minute can a Free key make?",
+      "nearest": "Q19",
+      "similarity": 0.985
+    },
+    {
+      "kind": "near_miss",
+      "qid": "Q21",
+      "text": "How many runs can a Pro workspace have running at the same time?",
+      "nearest": "Q23",
+      "similarity": 0.492
+    },
+    {
+      "kind": "near_miss",
+      "qid": "Q23",
+      "text": "After we delete a project, how long until its data is gone?",
+      "nearest": "Q23",
+      "similarity": 0.835
+    },
+    {
+      "kind": "near_miss",
+      "qid": "Q25",
+      "text": "What uptime does Nimbus guarantee for Pro customers?",
+      "nearest": "Q25",
+      "similarity": 0.947
+    },
+    {
+      "kind": "near_miss",
+      "qid": "Q26",
+      "text": "What credit do we get if monthly uptime falls below 99.95%?",
+      "nearest": "Q26",
+      "similarity": 1.0
+    },
+    {
+      "kind": "near_miss",
+      "qid": "Q27",
+      "text": "How quickly does support answer Enterprise customers?",
+      "nearest": "Q27",
+      "similarity": 0.944
+    },
+    {
+      "kind": "near_miss",
+      "qid": "Q29",
+      "text": "How much memory can a single run use?",
+      "nearest": "Q04",
+      "similarity": 0.748
+    },
+    {
+      "kind": "near_miss",
+      "qid": "Q31",
+      "text": "If my endpoint is down, for how long can I replay a run event?",
+      "nearest": "Q31",
+      "similarity": 0.861
+    },
+    {
+      "kind": "near_miss",
+      "qid": "Q33",
+      "text": "What is the largest incoming request body the API accepts?",
+      "nearest": "Q19",
+      "similarity": 0.537
+    }
+  ]
+}

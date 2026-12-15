@@ -1,0 +1,45 @@
+{
+  "image": "docsqa:p7",
+  "base": "mirror.gcr.io/library/python:3.12-slim",
+  "build_s_no_cache": 20.4,
+  "image_size_mb": 345.1,
+  "cold_start_s": [
+    2.774,
+    2.36,
+    2.967,
+    3.502,
+    2.315
+  ],
+  "cold_start_p50_s": 2.774,
+  "memory_after_requests": "100.4MiB / 15.71GiB",
+  "first_requests": [
+    {
+      "question": "How much does the Pro plan cost per month?",
+      "status": 200,
+      "latency_s": 1.193,
+      "answerable": true,
+      "answer": "The Pro plan costs $49 per workspace per month."
+    },
+    {
+      "question": "Can Nimbus jobs run on GPUs?",
+      "status": 200,
+      "latency_s": 1.146,
+      "answerable": false,
+      "answer": "The docs don't cover whether Nimbus jobs can run on GPUs."
+    },
+    {
+      "question": "How long do CLI tokens last?",
+      "status": 200,
+      "latency_s": 0.838,
+      "answerable": true,
+      "answer": "CLI tokens expire after 30 days."
+    },
+    {
+      "question": "What is the largest webhook payload Nimbus accepts?",
+      "status": 200,
+      "latency_s": 1.404,
+      "answerable": true,
+      "answer": "Nimbus accepts webhook payloads up to 256 KB, both outgoing and incoming. Larger payloads are rejected with 413 Payload Too Large."
+    }
+  ]
+}

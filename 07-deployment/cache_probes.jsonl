@@ -1,0 +1,94 @@
+{"kind": "paraphrase", "variant": "light", "qid": "Q01", "text": "What is the monthly cost of the Pro plan?"}
+{"kind": "paraphrase", "variant": "heavy", "qid": "Q01", "text": "Hey, I'm thinking about signing up for Pro \u2014 what would I be paying each month for it?"}
+{"kind": "paraphrase", "variant": "light", "qid": "Q02", "text": "What happens when a Free workspace has used up all of its included runs?"}
+{"kind": "paraphrase", "variant": "heavy", "qid": "Q02", "text": "If my team is on the Free plan and we burn through every run that comes with it, what happens next?"}
+{"kind": "paraphrase", "variant": "light", "qid": "Q03", "text": "How much do runs beyond the Pro quota cost?"}
+{"kind": "paraphrase", "variant": "heavy", "qid": "Q03", "text": "If I use more runs than my Pro plan includes, what will I be charged for the extra ones?"}
+{"kind": "paraphrase", "variant": "light", "qid": "Q04", "text": "What is the maximum duration a single run can last on Enterprise?"}
+{"kind": "paraphrase", "variant": "heavy", "qid": "Q04", "text": "On the Enterprise plan, how long can one run go before it gets cut off?"}
+{"kind": "paraphrase", "variant": "light", "qid": "Q05", "text": "We need to add a 21st teammate on the Pro plan. How much does an additional seat cost?"}
+{"kind": "paraphrase", "variant": "heavy", "qid": "Q05", "text": "Our team on Pro is about to grow to 21 people, so what would we pay to add one more user beyond the 20 we have now?"}
+{"kind": "paraphrase", "variant": "light", "qid": "Q06", "text": "If I switch to a cheaper plan, when does the change take effect?"}
+{"kind": "paraphrase", "variant": "heavy", "qid": "Q06", "text": "I'm thinking about downgrading to a lower-priced subscription. At what point would that downgrade actually kick in?"}
+{"kind": "paraphrase", "variant": "light", "qid": "Q07", "text": "Is there a discount if I pay annually?"}
+{"kind": "paraphrase", "variant": "heavy", "qid": "Q07", "text": "Do you give me a lower price if I pay for the whole year upfront instead of monthly?"}
+{"kind": "paraphrase", "variant": "light", "qid": "Q08", "text": "Is it possible to pay with PayPal?"}
+{"kind": "paraphrase", "variant": "heavy", "qid": "Q08", "text": "Do you guys accept PayPal as a payment method, or do I have to use something else?"}
+{"kind": "paraphrase", "variant": "light", "qid": "Q09", "text": "We purchased an annual subscription two weeks ago and don't need it anymore. Can we get a refund?"}
+{"kind": "paraphrase", "variant": "heavy", "qid": "Q09", "text": "Hey, my company signed up for a 12-month plan about 14 days back, but we've realized we won't be using it. Is it possible to be reimbursed?"}
+{"kind": "paraphrase", "variant": "light", "qid": "Q10", "text": "What happens to my workspace if my card keeps being declined?"}
+{"kind": "paraphrase", "variant": "heavy", "qid": "Q10", "text": "If my payment method keeps failing and charges won't go through, what will happen to my workspace account?"}
+{"kind": "paraphrase", "variant": "light", "qid": "Q11", "text": "If I add our VAT number now, will it appear on last month's invoice?"}
+{"kind": "paraphrase", "variant": "heavy", "qid": "Q11", "text": "Suppose I enter my company's VAT ID in my account today. Would that get printed on the invoice we were already issued for the previous month?"}
+{"kind": "paraphrase", "variant": "light", "qid": "Q12", "text": "Which regions am I able to deploy to?"}
+{"kind": "paraphrase", "variant": "heavy", "qid": "Q12", "text": "What geographic locations are available for me to host my deployments in?"}
+{"kind": "paraphrase", "variant": "light", "qid": "Q13", "text": "Is it possible to move an existing project from us-east to eu-west?"}
+{"kind": "paraphrase", "variant": "heavy", "qid": "Q13", "text": "I've already got a project running in the us-east region, and I'd like it to live in eu-west instead. Is there a way to transfer it over?"}
+{"kind": "paraphrase", "variant": "light", "qid": "Q14", "text": "How many projects can fit in a single workspace?"}
+{"kind": "paraphrase", "variant": "heavy", "qid": "Q14", "text": "What's the maximum number of projects I can have inside one workspace?"}
+{"kind": "paraphrase", "variant": "light", "qid": "Q15", "text": "What do production API keys begin with?"}
+{"kind": "paraphrase", "variant": "heavy", "qid": "Q15", "text": "How can I tell a live API key from a test one? What prefix do the keys for the production environment have?"}
+{"kind": "paraphrase", "variant": "light", "qid": "Q16", "text": "Once I revoke a key, how long does it take before it stops working?"}
+{"kind": "paraphrase", "variant": "heavy", "qid": "Q16", "text": "If I disable an API key on my account, how soon does it actually quit being accepted?"}
+{"kind": "paraphrase", "variant": "light", "qid": "Q17", "text": "How long does an OAuth access token remain valid?"}
+{"kind": "paraphrase", "variant": "heavy", "qid": "Q17", "text": "What's the lifespan of an OAuth access token before it expires and stops working?"}
+{"kind": "paraphrase", "variant": "light", "qid": "Q18", "text": "My key is valid, but I'm getting a 403 Forbidden error. Why is that?"}
+{"kind": "paraphrase", "variant": "heavy", "qid": "Q18", "text": "I've confirmed that my API key works, yet every request comes back with a 403 Forbidden response. What's causing this?"}
+{"kind": "paraphrase", "variant": "light", "qid": "Q19", "text": "How many API requests per minute can a Pro key handle?"}
+{"kind": "paraphrase", "variant": "heavy", "qid": "Q19", "text": "What's the rate limit, in calls each minute, for an API key on the Pro plan?"}
+{"kind": "paraphrase", "variant": "light", "qid": "Q20", "text": "What should my client do when the API returns a Too Many Requests error?"}
+{"kind": "paraphrase", "variant": "heavy", "qid": "Q20", "text": "Whenever I get a 'Too Many Requests' response back from the API, how should my app handle it?"}
+{"kind": "paraphrase", "variant": "light", "qid": "Q21", "text": "How many runs can I start with one batch call?"}
+{"kind": "paraphrase", "variant": "heavy", "qid": "Q21", "text": "What's the maximum number of executions I'm able to kick off in a single batch request?"}
+{"kind": "paraphrase", "variant": "light", "qid": "Q22", "text": "Can we use Nimbus for HIPAA-regulated workloads?"}
+{"kind": "paraphrase", "variant": "heavy", "qid": "Q22", "text": "My team handles protected health information, so is Nimbus an option for running workloads that fall under HIPAA?"}
+{"kind": "paraphrase", "variant": "light", "qid": "Q23", "text": "Once we delete our workspace, how long does it take for the data to be gone?"}
+{"kind": "paraphrase", "variant": "heavy", "qid": "Q23", "text": "If my team removes our workspace, how much time passes before all of our information is completely erased?"}
+{"kind": "paraphrase", "variant": "light", "qid": "Q24", "text": "Where can I report a vulnerability that I found?"}
+{"kind": "paraphrase", "variant": "heavy", "qid": "Q24", "text": "I think I've spotted a security hole in your product. Who should I contact or where do I submit it?"}
+{"kind": "paraphrase", "variant": "light", "qid": "Q25", "text": "What uptime does Nimbus guarantee for its Enterprise customers?"}
+{"kind": "paraphrase", "variant": "heavy", "qid": "Q25", "text": "If I'm on the Enterprise plan with Nimbus, what level of service availability are you promising me?"}
+{"kind": "paraphrase", "variant": "light", "qid": "Q26", "text": "What credit do we receive if our monthly uptime drops below 99%?"}
+{"kind": "paraphrase", "variant": "heavy", "qid": "Q26", "text": "If the service's availability for a given month ends up under 99%, how much of a service credit are we entitled to?"}
+{"kind": "paraphrase", "variant": "light", "qid": "Q27", "text": "How fast does support respond to Pro customers?"}
+{"kind": "paraphrase", "variant": "heavy", "qid": "Q27", "text": "If I'm on the Pro plan, what's the typical wait before the support team gets back to me?"}
+{"kind": "paraphrase", "variant": "light", "qid": "Q28", "text": "My job never starts and just stays in a waiting state. Why is that?"}
+{"kind": "paraphrase", "variant": "heavy", "qid": "Q28", "text": "I submitted a task but it's stuck in the queue and never begins running. What could be causing this?"}
+{"kind": "paraphrase", "variant": "light", "qid": "Q29", "text": "How large can my container image be?"}
+{"kind": "paraphrase", "variant": "heavy", "qid": "Q29", "text": "What's the maximum size allowed for the image I deploy as a container?"}
+{"kind": "paraphrase", "variant": "light", "qid": "Q30", "text": "The CLI keeps signing me out. How long do its tokens last?"}
+{"kind": "paraphrase", "variant": "heavy", "qid": "Q30", "text": "I keep getting kicked out of the command-line tool and have to log in again. What's the lifespan of its auth tokens before they expire?"}
+{"kind": "paraphrase", "variant": "light", "qid": "Q31", "text": "If my endpoint is unavailable, how many times will Nimbus retry sending a run event?"}
+{"kind": "paraphrase", "variant": "heavy", "qid": "Q31", "text": "Say the server I've set up to receive webhooks goes offline: how many attempts will Nimbus make to redeliver a run event to it?"}
+{"kind": "paraphrase", "variant": "light", "qid": "Q32", "text": "How old can a webhook's timestamp be before I should reject it?"}
+{"kind": "paraphrase", "variant": "heavy", "qid": "Q32", "text": "What's the maximum age I should allow for the timestamp on an incoming webhook, past which I ought to discard it?"}
+{"kind": "paraphrase", "variant": "light", "qid": "Q33", "text": "What is the maximum webhook payload size that Nimbus accepts?"}
+{"kind": "paraphrase", "variant": "heavy", "qid": "Q33", "text": "Hey, how big can the body of a webhook request be before Nimbus refuses it?"}
+{"kind": "paraphrase", "variant": "light", "qid": "U01", "text": "Is it possible for Nimbus jobs to run on GPUs?"}
+{"kind": "paraphrase", "variant": "heavy", "qid": "U01", "text": "Does Nimbus support using graphics cards to execute my jobs?"}
+{"kind": "paraphrase", "variant": "light", "qid": "U02", "text": "Does Nimbus provide a Kubernetes operator?"}
+{"kind": "paraphrase", "variant": "heavy", "qid": "U02", "text": "Is there an official operator for running Nimbus on Kubernetes clusters?"}
+{"kind": "paraphrase", "variant": "light", "qid": "U03", "text": "Who is the CEO of Nimbus?"}
+{"kind": "paraphrase", "variant": "heavy", "qid": "U03", "text": "Could you tell me the name of the person who runs Nimbus as its chief executive?"}
+{"kind": "paraphrase", "variant": "light", "qid": "U04", "text": "Is there a mobile app for monitoring my runs?"}
+{"kind": "paraphrase", "variant": "heavy", "qid": "U04", "text": "Can I keep an eye on how my runs are doing from my phone with an app?"}
+{"kind": "near_miss", "qid": "Q01", "text": "How much does the Enterprise plan cost per month?"}
+{"kind": "near_miss", "qid": "Q01", "text": "How much does the Free plan cost per month?"}
+{"kind": "near_miss", "qid": "Q03", "text": "What do runs above the Free quota cost?"}
+{"kind": "near_miss", "qid": "Q04", "text": "What is the longest a single run can last on Pro?"}
+{"kind": "near_miss", "qid": "Q05", "text": "We need a 4th teammate on Free. What does an extra seat cost?"}
+{"kind": "near_miss", "qid": "Q06", "text": "If I move to a more expensive plan, when does the change apply?"}
+{"kind": "near_miss", "qid": "Q08", "text": "Can I pay with a bank transfer?"}
+{"kind": "near_miss", "qid": "Q12", "text": "Which region should EU customers use for data residency?"}
+{"kind": "near_miss", "qid": "Q14", "text": "How many members fit in one Pro workspace?"}
+{"kind": "near_miss", "qid": "Q16", "text": "After I create a key, how long until it starts working?"}
+{"kind": "near_miss", "qid": "Q17", "text": "How long is an OAuth refresh token valid?"}
+{"kind": "near_miss", "qid": "Q19", "text": "How many API requests per minute can a Free key make?"}
+{"kind": "near_miss", "qid": "Q21", "text": "How many runs can a Pro workspace have running at the same time?"}
+{"kind": "near_miss", "qid": "Q23", "text": "After we delete a project, how long until its data is gone?"}
+{"kind": "near_miss", "qid": "Q25", "text": "What uptime does Nimbus guarantee for Pro customers?"}
+{"kind": "near_miss", "qid": "Q26", "text": "What credit do we get if monthly uptime falls below 99.95%?"}
+{"kind": "near_miss", "qid": "Q27", "text": "How quickly does support answer Enterprise customers?"}
+{"kind": "near_miss", "qid": "Q29", "text": "How much memory can a single run use?"}
+{"kind": "near_miss", "qid": "Q31", "text": "If my endpoint is down, for how long can I replay a run event?"}
+{"kind": "near_miss", "qid": "Q33", "text": "What is the largest incoming request body the API accepts?"}

@@ -1,7 +1,7 @@
-.PHONY: install test lint fmt check p1 p2 p3 p3-retrieval p4 p5 p6 p6-judges p6-guardrails evals
+.PHONY: install test lint fmt check p1 p2 p3 p3-retrieval p4 p5 p6 p6-judges p6-guardrails evals serve p7 p7-variants p7-cache p7-load p7-container
 
 install:
-	pip install -e ".[dev,frameworks]"
+	pip install -e ".[dev,frameworks,serve]"
 
 test:
 	pytest -q
@@ -42,3 +42,20 @@ p6: p6-judges p6-guardrails evals
 
 evals:
 	python 06-evals-guardrails/run_evals.py
+
+serve:
+	uvicorn app:app --app-dir 07-deployment --port 8080
+
+p7-variants:
+	python 07-deployment/eval_variants.py
+
+p7-cache:
+	python 07-deployment/eval_semantic_cache.py
+
+p7-load:
+	python 07-deployment/loadtest.py
+
+p7-container:
+	python 07-deployment/measure_container.py
+
+p7: p7-variants p7-cache p7-load

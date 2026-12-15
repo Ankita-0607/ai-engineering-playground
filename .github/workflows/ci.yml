@@ -13,7 +13,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install -e ".[dev,frameworks]"
+      - run: pip install -e ".[dev,frameworks,serve]"
       - run: ruff check .
       - run: pytest -q
       - run: python 06-evals-guardrails/golden.py  # validate the golden set, no API key needed

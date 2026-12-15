@@ -44,6 +44,28 @@ def fake_tool_message(calls: list[tuple[str, dict]], text: str = "", **kwargs):
     return fake_message(stop_reason="tool_use", content=blocks, **kwargs)
 
 
+class FakeStream:
+    """Context manager shaped like the SDK's MessageStream: text_stream, then get_final_message()."""
+
+    def __init__(self, response, chunk: int = 8):
+        self.response, self.chunk = response, chunk
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *exc):
+        return False
+
+    @property
+    def text_stream(self):
+        text = "".join(getattr(b, "text", "") for b in self.response.content if getattr(b, "type", "") == "text")
+        for i in range(0, len(text), self.chunk):
+            yield text[i : i + self.chunk]
+
+    def get_final_message(self):
+        return self.response
+
+
 class _Endpoint:
     def __init__(self, owner: FakeClient, name: str):
         self.owner, self.name = owner, name
@@ -55,6 +77,10 @@ class _Endpoint:
     def parse(self, **params):
         self.owner.calls.append((self.name, "parse", params))
         return self.owner.next_response(params)
+
+    def stream(self, **params):
+        self.owner.calls.append((self.name, "stream", params))
+        return FakeStream(self.owner.next_response(params))
 
 
 class FakeClient:
