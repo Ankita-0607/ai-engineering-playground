@@ -4,7 +4,7 @@ Drafts live in this folder as Markdown, ready to paste into Medium. Each part li
 
 | Part | Title (working) | Project | Status |
 |---|---|---|---|
-| 0 | I built 8 small AI projects to prepare for AI Engineering Manager interviews. Here's the map | overview | 🔜 |
+| 0 | I built 8 small AI projects to prepare for AI Engineering Manager interviews. Here's the map | overview | 📝 [draft](00-overview.md) |
 | 1 | Prompt engineering is an experiment, not an art: measuring zero-shot vs few-shot vs model choice | 01 | 🔜 |
 | 2 | Tool calling without a framework: the 40-line loop behind every AI agent | 02 | 🔜 |
 | 3 | RAG that you can actually measure: hybrid search, reranking and recall@k | 03 | 🔜 |
