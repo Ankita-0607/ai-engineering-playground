@@ -2,7 +2,7 @@
 
 Eight projects in this repo built and measured the parts of an AI product: prompts, tools, retrieval, agents, frameworks, evals, deployment and security. This playbook turns their results into what an AI Engineering Manager is asked in interviews: how to design these systems, how to know they work, what they cost and are worth, and what to do when they fail.
 
-**Every number here was measured in this repo**, and each links to the project that measured it. They come from one fictional product (Nimbus Cloud), small eval sets (12–164 items) and the Claude 5.5 tiers, so quote them as *what I measured and how*, not as industry benchmarks. The method transfers; the exact numbers will not.
+**Every number here was measured in this repo**, and each links to the project that measured it. They come from one fictional product (Nimbus Cloud), small eval sets (10–164 items) and the Claude 5.5 tiers, so quote them as *what I measured and how*, not as industry benchmarks. The method transfers; the exact numbers will not.
 
 | Guide | Use it for |
 |---|---|

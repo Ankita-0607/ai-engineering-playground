@@ -92,7 +92,7 @@ Multiply by your volume and traffic mix: see [ROI](roi.md). The point for the in
 
 **"Make it cheaper."** Tier first (30–43× between tiers), then caching on real repeat rates, then streaming and shorter prompts (structured output cost 24% more than streamed text, [P7](../07-deployment)). Few-shot examples added 35–40% cost for 0 to +2 tickets of 40 ([P1](../01-prompt-engineering)).
 
-**"Why not just use a bigger model?"** Because it did not fix the failures that mattered: every tier missed the same retrieval misses ([P3](../03-rag)) and the same workflow tasks ([P4](../04-ai-agents)), at 20–40× the cost.
+**"Why not just use a bigger model?"** Because it did not fix the failures that mattered: every tier missed the same retrieval misses ([P3](../03-rag)) and the same workflow tasks ([P4](../04-ai-agents)), at 16–41× the cost.
 
 ## What to ask the interviewer
 - What does the support team do today, and what does a bad answer cost (a churned customer, a refund, a compliance issue)?

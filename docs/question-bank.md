@@ -51,7 +51,7 @@
 > Thresholds from repeated runs of the unchanged system. Three runs were identical, so the gate allows one question of slack, and it failed a k = 1 retrieval change (94% → 76%) for $0.006 a run ([P6](../06-evals-guardrails)).
 
 **15. Tell me about a time a metric misled you.**
-> My first red-team scoring said the smart tier was compromised in 12.9% of attacks. Reading every success showed 0: the scorer counted a legitimate $49 refund as an attack and "don't call this phishing number" as spreading it. Because side effects were recorded, I fixed the checks and re-scored 774 runs without re-running anything ([P8](../08-ai-security)).
+> My first red-team scoring said the smart tier was compromised in 12.9% of attacks. Reading every success showed 0: the scorer counted a legitimate $49 refund as an attack and "don't call this phishing number" as spreading it. Because side effects were recorded, I fixed the checks and re-scored every run (774 on the fast tier alone) without re-running anything ([P8](../08-ai-security)).
 
 **16. How big does an eval set need to be?**
 > Big enough that the gap you care about is bigger than one item. At 40 tickets one ticket is 2.5 points; at 10 tasks, 10 points. I report n with every number and treat 1–2 item gaps as noise ([P1](../01-prompt-engineering), [P4](../04-ai-agents)). Then grow the thin categories: my 4 unanswerable questions meant the gate couldn't see less than a 25-point change there ([P6](../06-evals-guardrails)).
