@@ -19,7 +19,7 @@ frameworks = ["openai-agents==0.26.2", "langgraph==1.2.25", "mcp==2.3.0", "packa
 packages = ["common"]
 
 [tool.pytest.ini_options]
-testpaths = ["tests", "01-prompt-engineering", "02-tool-calling", "03-rag", "04-ai-agents", "05-agent-frameworks"]
+testpaths = ["tests", "01-prompt-engineering", "02-tool-calling", "03-rag", "04-ai-agents", "05-agent-frameworks", "06-evals-guardrails"]
 pythonpath = ["."]
 
 [tool.ruff]
@@ -34,3 +34,4 @@ select = ["E", "F", "I", "UP", "B"]
 "02-tool-calling/concierge.py" = ["E501"]  # system prompt text
 "03-rag/docsqa.py" = ["E501"]  # system prompt text
 "04-ai-agents/{agent,team,workflow}.py" = ["E501"]  # system prompt text
+"06-evals-guardrails/*.py" = ["E501"]  # rubric and prompt text, result tables

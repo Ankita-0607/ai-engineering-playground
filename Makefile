@@ -1,4 +1,4 @@
-.PHONY: install test lint fmt check p1 p2 p3 p3-retrieval p4 p5
+.PHONY: install test lint fmt check p1 p2 p3 p3-retrieval p4 p5 p6 p6-judges p6-guardrails evals
 
 install:
 	pip install -e ".[dev,frameworks]"
@@ -31,3 +31,14 @@ p4:
 
 p5:
 	python 05-agent-frameworks/run_frameworks.py
+
+p6-judges:
+	python 06-evals-guardrails/calibrate_judges.py
+
+p6-guardrails:
+	python 06-evals-guardrails/eval_guardrails.py
+
+p6: p6-judges p6-guardrails evals
+
+evals:
+	python 06-evals-guardrails/run_evals.py
