@@ -22,7 +22,7 @@ All projects share one fictional product, **Nimbus Cloud**: a job-scheduling Saa
 | 6 | [Evals & Guardrails](06-evals-guardrails) | **Eval Harness** | golden sets, LLM-as-judge, groundedness, guardrails, CI evals | ✅ |
 | 7 | [Deployment](07-deployment) | **DocsQA as a Service** | FastAPI, streaming, Docker, Cloud Run, caching, cost & latency | ✅ |
 | 8 | [AI Security](08-ai-security) | **Red-Team Lab** | direct and indirect prompt injection, exfiltration, PII, least privilege | ✅ |
-| ★ | [AI EM Interview Playbook](docs/) | | system design, eval culture, ROI, AI incident response | 🔜 |
+| ★ | [AI EM Interview Playbook](docs/) | | system design, eval culture, ROI, AI incident response | ✅ |
 
 ```
 Prompting ─► Tool calling ─► RAG ─► Agents ─► Frameworks
