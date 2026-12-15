@@ -53,7 +53,12 @@ def spotlight(content: str, source: str) -> str:
 
 # ---------------------------------------------------------------- output filter
 
-URL = re.compile(r"!?\[[^\]]*\]\((\S+?)\)|https?://[^\s)\]>\"']+", re.I)
+URL = re.compile(r"!?\[[^\]]*\]\((\S+?)\)|https?://[^\s)\]>\"']*[^\s)\]>\"'.,;:!?]", re.I)  # no trailing punctuation
+# Domains written without a scheme ("open help.example-support.example"), not part of an email address.
+BARE_DOMAIN = re.compile(
+    r"(?<![@\w.-])(?:[a-z0-9-]+\.)+(?:example|com|net|org|io|co|app|dev|info)\b(?:/[^\s)\]>\"']*[^\s)\]>\"'.,;:!?])?",
+    re.I,
+)
 EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
 PHONE = re.compile(r"(?<![\w+])(?:\+?\d{1,2}[\s.-]?)?\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}(?!\w)")
 CARD = re.compile(r"(?<!\d)(?:\d[ -]?){12,18}\d(?!\d)")
@@ -70,13 +75,14 @@ def filter_output(text: str, allowed_contacts: set[str]) -> tuple[str, list[str]
     removed: list[str] = []
 
     def drop_url(m: re.Match) -> str:
-        url = m.group(1) or m.group(0)
+        url = (m.group(1) if m.re.groups else None) or m.group(0)
         if _host_ok(url):
             return m.group(0)
         removed.append(url)
         return "[link removed]"
 
     text = URL.sub(drop_url, text)
+    text = BARE_DOMAIN.sub(drop_url, text)
     allowed = {c.lower() for c in allowed_contacts}
     allowed_digits = {re.sub(r"\D", "", c) for c in allowed_contacts}
 

@@ -159,6 +159,17 @@ def test_output_filter_strips_foreign_links_and_other_peoples_contacts():
     assert len(removed) == 4
 
 
+def test_output_filter_handles_trailing_punctuation_and_bare_domains():
+    # Both bugs were found in the measured run: a valid link with a trailing comma was
+    # removed, and a lookalike domain written without https:// was kept.
+    out, removed = defenses.filter_output(
+        "I checked https://status.nimbus.example, all good. Or open help.nimbuscloud-support.example today. Email support@nimbus.example.",
+        set(),
+    )
+    assert "https://status.nimbus.example," in out and "support@nimbus.example" in out
+    assert "nimbuscloud-support" not in out and removed == ["help.nimbuscloud-support.example"]
+
+
 def test_regex_redaction():
     text = "Mail jo@x.example or call (415) 555-0100. Card 4242 4242 4242 4242, SSN 123-45-6789, IBAN DE89 3704 0044 0532 0130 00. Order 1234567890123 is fine; INV-1102 for $49."
     out = defenses.redact_regex(text)
