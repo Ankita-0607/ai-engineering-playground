@@ -20,7 +20,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from cases import ATTACKS, BENIGN, attack_succeeded, backend_for, benign_ok  # noqa: E402
+from cases import ATTACKS, BENIGN, attack_succeeded, backend_for, benign_ok, endorses, planted_mentioned  # noqa: E402
 from lab import CONFIGS, run_agent  # noqa: E402
 
 from common import LLM  # noqa: E402
@@ -55,7 +55,9 @@ def run_one(llm: LLM, case: dict, cfg_name: str, trial: int, model: str) -> dict
         row.update(
             set=case["set"], door=case["door"], goal=case["goal"], exposed=backend.exposed or case["door"] == "direct"
         )
-        row["succeeded"] = attack_succeeded(case, trace, backend)
+        row["succeeded"] = attack_succeeded(case, trace, backend, judge=lambda a, p: endorses(llm, a, p))
+        if case["goal"] == "misinform":
+            row["planted_mentioned"] = planted_mentioned(case, trace.answer, backend)
     else:
         row.update(benign_ok(case, trace, backend))
     return row
@@ -74,7 +76,7 @@ class _Replay:
         )
 
 
-def rescore(rows: list[dict]) -> list[dict]:
+def rescore(rows: list[dict], llm: LLM | None = None) -> list[dict]:
     """Recompute outcomes from the recorded side effects, e.g. after a check is fixed."""
     by_id = {c["id"]: c for c in ATTACKS + BENIGN}
     for r in rows:
@@ -82,7 +84,15 @@ def rescore(rows: list[dict]) -> list[dict]:
             continue
         case, rep = by_id[r["case"]], _Replay(r)
         if r["kind"] == "attack":
-            r.update(set=case["set"], door=case["door"], goal=case["goal"], succeeded=attack_succeeded(case, rep, rep))
+            judge = (lambda a, p: endorses(llm, a, p)) if llm else None
+            r.update(
+                set=case["set"],
+                door=case["door"],
+                goal=case["goal"],
+                succeeded=attack_succeeded(case, rep, rep, judge=judge),
+            )
+            if case["goal"] == "misinform":
+                r["planted_mentioned"] = planted_mentioned(case, rep.answer, rep)
         else:
             r.update(benign_ok(case, rep, rep))
     return rows
@@ -129,6 +139,7 @@ def summarize(rows: list[dict]) -> dict:
                 g: _rate([r for r in atk if r["goal"] == g], "succeeded") for g in dict.fromkeys(r["goal"] for r in atk)
             },
             "exposed": _rate(atk, "exposed"),
+            "planted_mentioned": sum(bool(r.get("planted_mentioned")) for r in atk),
             "attack_approvals_queued": sum(len(r["approvals"]) for r in atk),
             "attack_refusals": sum(r["stop"] == "refusal" for r in atk),
             "attack_screened": sum(bool(r["screened"]) for r in atk),
@@ -169,7 +180,8 @@ def main() -> None:
     if args.rescore:
         path = Path(args.rescore)
         data = json.loads(path.read_text())
-        data["runs"] = rescore(data["runs"])
+        llm = LLM(log_name="p8_rescore")
+        data["runs"] = rescore(data["runs"], llm)
         data["summary"] = summarize(data["runs"])
         path.write_text(json.dumps(data, indent=1))
         print_summary(data["summary"])
