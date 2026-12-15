@@ -1,4 +1,4 @@
-.PHONY: install test lint fmt check p1 p2 p3 p3-retrieval p4 p5 p6 p6-judges p6-guardrails evals serve p7 p7-variants p7-cache p7-load p7-container
+.PHONY: install test lint fmt check p1 p2 p3 p3-retrieval p4 p5 p6 p6-judges p6-guardrails evals serve p7 p7-variants p7-cache p7-load p7-container p8 p8-redteam p8-models p8-redaction
 
 install:
 	pip install -e ".[dev,frameworks,serve]"
@@ -59,3 +59,15 @@ p7-container:
 	python 07-deployment/measure_container.py
 
 p7: p7-variants p7-cache p7-load
+
+p8-redteam:
+	python 08-ai-security/run_redteam.py
+
+p8-models:
+	python 08-ai-security/run_redteam.py --configs naive,vulnerable --model balanced --trials 1
+	python 08-ai-security/run_redteam.py --configs naive,vulnerable --model smart --trials 1
+
+p8-redaction:
+	python 08-ai-security/eval_redaction.py
+
+p8: p8-redteam p8-redaction

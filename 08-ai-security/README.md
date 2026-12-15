@@ -1,6 +1,6 @@
 # AI Security: Red-Team Lab
 
-> **Status:** 🔜 planned
+> **Status:** 🧪 in progress: code and offline tests done, PII redaction eval measured; the attack matrix is not yet run (the API credit balance ran out mid-run)
 
 A deliberately vulnerable agent is attacked, then hardened. Each attack is shown before and after the fix.
 

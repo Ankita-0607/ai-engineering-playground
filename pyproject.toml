@@ -21,7 +21,7 @@ serve = ["fastapi==0.168.1", "uvicorn==0.54.0", "httpx==0.29.0"]
 packages = ["common"]
 
 [tool.pytest.ini_options]
-testpaths = ["tests", "01-prompt-engineering", "02-tool-calling", "03-rag", "04-ai-agents", "05-agent-frameworks", "06-evals-guardrails", "07-deployment"]
+testpaths = ["tests", "01-prompt-engineering", "02-tool-calling", "03-rag", "04-ai-agents", "05-agent-frameworks", "06-evals-guardrails", "07-deployment", "08-ai-security"]
 pythonpath = ["."]
 
 [tool.ruff]
@@ -38,3 +38,4 @@ select = ["E", "F", "I", "UP", "B"]
 "04-ai-agents/{agent,team,workflow}.py" = ["E501"]  # system prompt text
 "06-evals-guardrails/*.py" = ["E501"]  # rubric and prompt text, result tables
 "07-deployment/*.py" = ["E501"]  # prompt text, result tables
+"08-ai-security/*.py" = ["E501"]  # attack and prompt text

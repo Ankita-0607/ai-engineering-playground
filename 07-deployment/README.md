@@ -137,47 +137,59 @@ Golden traffic is the 37 golden questions; Zipf traffic is 240 requests drawn fr
 
 ## Manager's Lens
 
-**Decisions this project informs**
-- *Stream user-facing answers.* First words in 0.33 s instead of 0.95 s, same accuracy, 24% cheaper. Keep the structured endpoint for machine consumers who need a schema.
-- *Ship the exact cache; do not ship a semantic cache without a near-miss test.* The exact cache cut cost 83% on repeated traffic with zero wrong answers. The LSA semantic cache served wrong answers at every threshold.
-- *Long context with prompt caching beats retrieval while the corpus is small.* 100% accuracy and cheapest at 9 docs. Re-evaluate when the corpus grows; the decision has a size limit.
-- *Cap concurrency per replica and shed load with 503 + `Retry-After`.* A fast refusal beats a slow timeout for both the user and the upstream rate limit.
+### 1. Decisions and trade-offs
+| Decision | Options | Choice | Why (measured) |
+|---|---|---|---|
+| User-facing answer format | Structured tool call / streamed text | **Stream** for people, structured for machines | First token in 0.33 s vs a full answer in 0.95 s, same 94% accuracy, 24% cheaper ($0.111 vs $0.146 per 1K) |
+| Response cache | None / exact / semantic | **Exact (normalized), versioned key** | 83% hit rate on Zipf traffic, cost $0.146 → $0.025 per 1K, hits in 3 ms, 0 wrong answers. The LSA semantic cache served wrong answers at every threshold (11/20 near-misses at 0.9) |
+| Retrieval vs long context | BM25 k=5 / all docs in a cached prompt | **Long context while the corpus is small** | 100% accuracy vs 94%, $0.089 vs $0.146 per 1K at 9 docs (5,178 tokens). Revisit as the corpus grows |
+| Overload behavior | Queue / shed | **Cap concurrency, shed with 503 + `Retry-After`** | With 2 slots and 16 clients: 4 answered, 33 fast 503s instead of a queue of timeouts |
+| Rate-limit key | Per IP / per API key | **Per API key** | The first load run was throttled because 16 clients shared one IP; real users behind a NAT do too |
+| Where to run | Cloud Run / ECS / Kubernetes | **Cloud Run, min instances 1** (reference only, not deployed) | One stateless 345 MB container, 100 MiB memory, ~2.8 s cold start that `--min-instances 1` removes |
 
-**Metrics to watch in production**
-- Time to first token and total latency, p50 and p95, per endpoint.
-- Cache hit rate and cost per 1K requests (the cache's value depends on real repeat rates, not the Zipf assumption).
-- 503 and 429 rates: rising 503s mean add replicas or raise the upstream limit; 429s on one key mean a misbehaving client, on many keys mean the limit is wrong.
-- Upstream error rate and fallback count.
-- Cold starts per hour, if scaling to zero.
-
-**Risks**
-- *Stale answers* if the cache key ignores a docs or prompt change. Mitigated: the key includes a hash of both.
-- *Wrong cached answers* from a semantic cache: measured, which is why it is off.
-- *Upstream rate limits* are the real ceiling. Replicas × concurrency must stay under the API's limit, or the 503s just move upstream.
-- *Per-IP limits* punish users behind a NAT; per-key limits need key management.
-- *Streaming hides errors:* a stream that fails halfway has already sent part of an answer. The `error` SSE event exists for that, and clients must handle it.
-- *Cost of an idle instance* with `--min-instances 1`, traded against a ~2.8 s cold start.
-
-**Team and skills**
-- Backend engineers own the service, limits and deploy; this is ordinary web-service work, which is the point.
-- Whoever owns evals (Project 6) owns the cache safety test and the variant comparison.
-- On-call needs the dashboard and the 503/429/fallback alerts before launch, not after.
-
-**Build vs buy: where to run it**
+**Build vs buy.** A managed LLM gateway (caching, rate limits, key management, logging in front of the API) replaces most of `app.py`. Buy it once several teams call models; for one service, the ~260 lines here are cheaper to own and easier to debug.
 
 | | Cloud Run | ECS (Fargate) | Kubernetes |
 |---|---|---|---|
 | Fit for this service | Best: one stateless container, bursty traffic, scale to zero | Good if the company is on AWS | Only if a platform team already runs a cluster |
 | Ops burden | Lowest | Low–medium (task defs, ALB, IAM) | Highest |
-| Cold start | Yes, unless min instances ≥ 1 (measured ~2.8 s for this image) | Tasks stay warm; scaling is slower | Pods stay warm; HPA scaling |
+| Cold start | Yes, unless min instances ≥ 1 (~2.8 s measured for this image) | Tasks stay warm; scaling is slower | Pods stay warm; HPA scaling |
 | Concurrency control | Per-instance `--concurrency` | Your own (as in this app) | Your own |
-| When to move off | Long-running jobs, GPUs, custom networking | Cross-cloud, heavy service mesh | — |
 
-A managed LLM gateway (caching, rate limits, key management, logging in front of the API) is the "buy" alternative to most of `app.py`. It is worth it once several teams call models; for one service, the ~260 lines here are cheaper to own and easier to debug.
+### 2. What I'd measure and report
+- **Quality:** golden-set accuracy per release (Project 6's gate), plus the near-miss test before any cache change.
+- **Cost:** $ per 1K requests and cache hit rate. The cache's value depends on the real repeat rate, not the Zipf assumption used here.
+- **Latency:** time to first token and total latency, p50 and p95, per endpoint; cold starts per hour if scaling to zero.
+- **Reliability:** 503 (shed), 429 (rate-limited) and upstream-fallback rates. Rising 503s mean add replicas or raise the upstream limit; 429s on one key mean a misbehaving client.
+- **Business:** questions answered without a hand-off, and abandonment while waiting (which streaming should reduce).
 
-**Interview questions this prepares you for**
-- "Your LLM feature's p95 latency is 4 s. What do you do?" (stream; cache; smaller tier; long context vs retrieval; measure first-token latency separately.)
-- "How would you add caching to an LLM service, and how would you know it is safe?" (exact first; version the key; a near-miss test set before any semantic cache.)
-- "Traffic triples on launch day. What breaks first?" (the upstream rate limit, not the container; shed load early with 503 + `Retry-After`.)
-- "Cloud Run, ECS or Kubernetes for a new AI service?"
-- "How do you rate-limit fairly?" (per key, token bucket, and why per IP fails behind a NAT.)
+### 3. Risks and mitigations
+| Risk | Likelihood | Impact | Mitigation |
+|---|---|---|---|
+| Stale cached answers after a docs or prompt change | High without versioning | High | Cache key includes a hash of docs, prompts, model and k |
+| Wrong cached answers from a semantic cache | High (measured) | High | Off; a near-miss test set gates any embedding-based cache |
+| Upstream rate limit is the real ceiling | High at launch | High | Replicas × concurrency kept under the API limit; shed early with `Retry-After` |
+| Per-IP limits punish users behind a NAT | Medium | Medium | Limit per API key |
+| A stream fails halfway through an answer | Low | Medium | `error` SSE event; clients must handle it |
+| Cache stampede on a popular new question | Medium | Low here (8 extra calls) | Coalesce in-flight requests if calls get expensive |
+| Idle cost of `--min-instances 1` | Certain | Low | Traded against a ~2.8 s cold start for the first user |
+
+### 4. Team and skills
+Backend engineers own the service, limits and deploy: this is ordinary web-service work, which is the point. Whoever owns evals (Project 6) owns the cache safety test and the variant comparison. On-call needs the dashboard and the 503/429/fallback alerts before launch, not after; a platform team owns the gateway if one is bought.
+
+### 5. Interview questions
+
+**Q: Your LLM feature's p95 latency is 4 s. What do you do?**
+> Measure time to first token separately from total time, then stream: here first words arrived in 0.33 s versus 0.95 s for a full structured answer, at the same accuracy. Then cache repeats (3 ms hits), try a smaller tier, and compare retrieval with a cached long-context prompt, which was both more accurate and cheaper at 9 docs.
+
+**Q: How would you add caching to an LLM service, and how would you know it's safe?**
+> Exact match on a normalized question first, with the docs, prompt and model version in the key. It cut cost 83% on repeated traffic with zero wrong answers. Before any semantic cache, build a near-miss set: questions that look alike but need different answers. Here an LSA semantic cache answered 11 of 20 near-misses wrongly at a 0.9 threshold, and there was no safe threshold.
+
+**Q: Traffic triples on launch day. What breaks first?**
+> The upstream rate limit, not the container. One worker scaled 14× from 1 to 16 clients with flat latency because the service only waits on the API. Cap concurrency per replica, shed with a fast 503 and `Retry-After` (33 of 37 shed in the overload test, none hung), and keep replicas × concurrency under the API limit.
+
+**Q: Cloud Run, ECS or Kubernetes for a new AI service?**
+> Cloud Run for a single stateless container with bursty traffic: lowest ops burden, per-instance concurrency matches the app's cap, and `--min-instances 1` removes the ~2.8 s cold start. ECS if the company is on AWS; Kubernetes only if a platform team already runs it.
+
+**Q: How do you rate-limit fairly?**
+> A token bucket per API key. Per IP fails behind a NAT: my own load test was throttled because 16 simulated clients shared one IP.

@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import json
 import os
+import threading
 import time
 from dataclasses import asdict, dataclass, field
 from datetime import UTC, datetime
@@ -92,8 +93,13 @@ class UsageTracker:
     def __init__(self, log_file: str | Path | None = None):
         self.records: list[CallRecord] = []
         self.log_file = Path(log_file) if log_file else None
+        self._lock = threading.Lock()
 
     def add(self, record: CallRecord) -> None:
+        with self._lock:
+            self._add(record)
+
+    def _add(self, record: CallRecord) -> None:
         self.records.append(record)
         if self.log_file:
             self.log_file.parent.mkdir(parents=True, exist_ok=True)
