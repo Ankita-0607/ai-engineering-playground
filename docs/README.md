@@ -10,6 +10,7 @@ Eight projects in this repo built and measured the parts of an AI product: promp
 | [Eval culture](eval-culture.md) | "How do you know it works?" Golden sets, judges, CI gates, and how to make a team care |
 | [ROI and unit economics](roi.md) | "Is it worth it?" Cost per request from measured numbers, the levers that move it, and how to frame value |
 | [AI incident response](incident-response.md) | "The model did something bad in production." Severity, runbook, postmortem, and a tabletop exercise from Project 8 |
+| [AI security](ai-security.md) | "How do you secure an agent that can act on accounts?" Threat model, defenses ranked by measured effect and cost, a launch review checklist, ownership and what to report |
 | [Question bank](question-bank.md) | 30 questions with short answers in situation → decision → evidence → trade-off form, each backed by a project |
 
 ## Seven lessons that held across the projects
