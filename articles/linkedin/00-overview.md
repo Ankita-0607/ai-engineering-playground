@@ -8,7 +8,7 @@ DRAFT LinkedIn post promoting Part 0. Not published.
 
 I built 8 AI projects and measured every call. The cheapest model was enough almost everywhere.
 
-[GUESS] I'm preparing for AI Engineering Manager interviews, and I wanted answers I'd measured myself rather than read about. So I built 8 small AI projects on one fictional SaaS product and tracked quality, cost and latency on every call.
+[GUESS] I wanted answers about AI engineering that I'd measured myself rather than read about. So I built 8 small AI projects on one fictional SaaS product and tracked quality, cost and latency on every call.
 
 What I found:
 

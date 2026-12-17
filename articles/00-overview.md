@@ -13,7 +13,7 @@ Review notes for Ankita (delete before pasting into Medium):
   It is a sum of measured numbers, not a separately measured figure.
 -->
 
-# I built 8 small AI projects to prepare for AI Engineering Manager interviews. Here's the map
+# I built 8 small AI projects and measured every call. Here's the map
 
 *Part 0 of **AI Engineering, Hands-On**: eight runnable projects, real numbers, and what a manager should take from each.*
 
@@ -21,7 +21,7 @@ Review notes for Ankita (delete before pasting into Medium):
 
 ## The question
 
-When an interviewer asks an AI Engineering Manager "would you use the biggest model here?", "how do you know your RAG system works?" or "how would someone attack your agent?", the strong answer is not a framework diagram. It is "I measured it, here is what happened, and here is what I'd do differently."
+When a team asks "should we use the biggest model here?", "how do we know our RAG system works?" or "how would someone attack our agent?", the useful answer is not a framework diagram. It is "I measured it, here is what happened, and here is what I'd do differently."
 
 [GUESS] I wanted to be able to give that answer from my own experience, not from blog posts. So I built eight small projects that cover an AI product end to end, measured each one for quality, cost and latency, and wrote down what I would tell a team or a leadership room. This series walks through them, one per week. [GUESS: cadence]
 
@@ -50,7 +50,7 @@ All model calls go through one small shared client that records cost and latency
 | 7 | DocsQA as a Service | What do caching, streaming and limits buy you under load? |
 | 8 | Red-Team Lab | How does an agent with real tools get attacked, and which defenses hold? |
 
-Each project is small enough to read in one sitting, runs its tests offline without an API key, and ends with a **Manager's Lens**: the trade-offs, the metrics I'd report, the risks, how I'd staff it, and interview questions with answers.
+Each project is small enough to read in one sitting, runs its tests offline without an API key, and ends with a **Manager's Lens**: the trade-offs, the metrics I'd report, the risks, how I'd staff it, and the hard questions with answers.
 
 ## Results: one headline per project
 
@@ -82,16 +82,16 @@ The whole series' live runs cost about $11 in API spend. [GUESS: confirm you're 
 
 **The risks I'd watch:** retrieval misses that look like model failures, graders that quietly mis-score, semantic caches that answer the wrong question confidently, and agents that trust instructions in content they read.
 
-**Interview questions this series prepares you for:**
-- "Would you use the biggest model here?" (Parts 1, 3 and 4)
-- "How do you know your RAG system works, and which part is failing?" (Parts 3 and 6)
+**Questions this series answers with data:**
+- "Should we use the biggest model here?" (Parts 1, 3 and 4)
+- "How do we know our RAG system works, and which part is failing?" (Parts 3 and 6)
 - "Agent, workflow or multi-agent?" (Parts 4 and 5)
-- "How would you stop a prompt injection?" (Part 8)
+- "How do we stop a prompt injection?" (Part 8)
 - "What does this cost per user, and what moves that number?" (Parts 7 and 9)
 
 ## What's next
 
-Part 1 is prompt engineering as an experiment: zero-shot vs few-shot vs model choice on 40 tickets, and why the biggest model didn't win. The last part turns all eight projects into an AI Engineering Manager interview playbook.
+Part 1 is prompt engineering as an experiment: zero-shot vs few-shot vs model choice on 40 tickets, and why the biggest model didn't win. The last part turns all eight projects into a playbook for leading AI engineering work.
 
 ## Try it
 
@@ -107,4 +107,4 @@ make test              # offline tests, no API key needed
 
 Add an `ANTHROPIC_API_KEY` to `.env` and run `make p1` to reproduce Project 1's grid yourself.
 
-[GUESS] If you're preparing for an AI engineering or AI leadership role, follow the series. I'd love to hear which of these results matches, or contradicts, what you've seen in production.
+[GUESS] If you build or lead AI products, follow the series. I'd love to hear which of these results matches, or contradicts, what you've seen in production.
